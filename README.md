@@ -42,6 +42,13 @@ php artisan test
 php artisan serve   # open the address shown; the setup wizard appears on first visit
 ```
 
+To explore with sample data instead of setting up your own business, run
+`php artisan bijak:demo` on an empty database and log in with `demo@bijak.test` /
+`bijak-demo`. Setting `APP_DEMO=true` shows those details on the login page; use it
+only on a public demo install.
+
+Project page: https://nirajbhusal.github.io/bijak/
+
 Useful commands: `php artisan bijak:sync` (push pending bills to CBMS) and
 `php artisan bijak:verify-audit` (check the audit log has not been altered).
 
