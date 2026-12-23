@@ -1,0 +1,148 @@
+<?php
+
+namespace App\Services;
+
+use App\Enums\DocumentType;
+use App\Enums\TaxCategory;
+use App\Models\Business;
+use App\Models\Document;
+use App\Support\FiscalYear;
+use App\Support\Money;
+use Illuminate\Support\Facades\DB;
+use InvalidArgumentException;
+
+/**
+ * The only way a bill comes into existence. In one transaction it computes tax,
+ * takes the next gapless number for the fiscal year, stores the document and logs it.
+ */
+class DocumentIssuer
+{
+    public const VAT_PERCENT = 13;
+
+    public function __construct(private AuditLogger $audit) {}
+
+    /**
+     * @param array{
+     *   type?: DocumentType, reference_document_id?: int, reason?: string,
+     *   party_id?: int, buyer_name?: string, buyer_pan?: string, payment_mode?: string, issued_by?: int,
+     *   lines: list<array{description: string, quantity: string, rate: string, discount?: string,
+     *                     unit?: string, item_id?: int, tax_category?: TaxCategory}>
+     * } $input
+     */
+    public function issue(Business $business, array $input): Document
+    {
+        $type = $input['type'] ?? DocumentType::Invoice;
+        $lines = $input['lines'] ?? [];
+        if ($lines === []) {
+            throw new InvalidArgumentException('A document needs at least one line.');
+        }
+        if (! empty($input['buyer_pan']) && ! preg_match('/^\d{9}$/', $input['buyer_pan'])) {
+            throw new InvalidArgumentException('Buyer PAN must be 9 digits.');
+        }
+
+        $reference = null;
+        if ($type !== DocumentType::Invoice) {
+            $reference = Document::query()
+                ->where('business_id', $business->id)
+                ->where('type', DocumentType::Invoice)
+                ->find($input['reference_document_id'] ?? null);
+            if (! $reference) {
+                throw new InvalidArgumentException('Credit and debit notes must refer to an invoice of this business.');
+            }
+            if (empty($input['reason'])) {
+                throw new InvalidArgumentException('Credit and debit notes need a reason.');
+            }
+        }
+
+        $totals = ['taxable' => 0, 'exempt' => 0, 'zero_rated' => 0];
+        $discountTotal = 0;
+        $rows = [];
+        foreach ($lines as $line) {
+            $category = $line['tax_category'] ?? TaxCategory::Taxable;
+            if (! $business->vat_registered && $category === TaxCategory::Taxable) {
+                $category = TaxCategory::Exempt; // a non-VAT business cannot charge VAT
+            }
+            $qty = Money::scale((string) $line['quantity'], 3);
+            $rate = Money::toPaisa($line['rate']);
+            $discount = Money::toPaisa($line['discount'] ?? '0');
+            $gross = Money::divRound($qty * $rate, 1000);
+            if ($qty === 0 || $discount > $gross) {
+                throw new InvalidArgumentException("Invalid quantity or discount on line '{$line['description']}'.");
+            }
+            $amount = $gross - $discount;
+            $totals[$category->value] += $amount;
+            $discountTotal += $discount;
+            $rows[] = [
+                'item_id' => $line['item_id'] ?? null,
+                'description' => $line['description'],
+                'unit' => $line['unit'] ?? 'pcs',
+                'quantity' => $line['quantity'],
+                'rate' => Money::format($rate),
+                'discount' => Money::format($discount),
+                'tax_category' => $category->value,
+                'amount' => Money::format($amount),
+            ];
+        }
+        $vat = Money::divRound($totals['taxable'] * self::VAT_PERCENT, 100);
+        $total = array_sum($totals) + $vat;
+
+        return DB::transaction(function () use ($business, $input, $type, $reference, $rows, $totals, $discountTotal, $vat, $total) {
+            $now = now();
+            $fiscalYear = FiscalYear::for($now);
+
+            DB::table('document_sequences')->insertOrIgnore([
+                'business_id' => $business->id, 'fiscal_year' => $fiscalYear, 'type' => $type->value,
+            ]);
+            // Row lock: concurrent counters wait here, and a rolled-back issue releases its number.
+            $sequence = DB::table('document_sequences')
+                ->where(['business_id' => $business->id, 'fiscal_year' => $fiscalYear, 'type' => $type->value])
+                ->lockForUpdate()->first();
+            $number = $sequence->last_number + 1;
+            DB::table('document_sequences')->where('id', $sequence->id)->update(['last_number' => $number]);
+
+            $document = Document::create([
+                'business_id' => $business->id,
+                'type' => $type,
+                'fiscal_year' => $fiscalYear,
+                'number' => $number,
+                'reference_document_id' => $reference?->id,
+                'reason' => $input['reason'] ?? null,
+                'party_id' => $input['party_id'] ?? null,
+                'buyer_name' => $input['buyer_name'] ?? null,
+                'buyer_pan' => $input['buyer_pan'] ?? null,
+                'issued_on' => $now->toDateString(),
+                'issued_on_bs' => FiscalYear::toBs($now),
+                'taxable_amount' => Money::format($totals['taxable']),
+                'exempt_amount' => Money::format($totals['exempt']),
+                'zero_rated_amount' => Money::format($totals['zero_rated']),
+                'discount_amount' => Money::format($discountTotal),
+                'vat_amount' => Money::format($vat),
+                'total_amount' => Money::format($total),
+                'payment_mode' => $input['payment_mode'] ?? 'cash',
+                'issued_by' => $input['issued_by'] ?? null,
+                'issued_at' => $now,
+            ]);
+            $document->lines()->createMany($rows);
+
+            $this->audit->record("{$type->value}.issued", $document, [
+                'fiscal_year' => $fiscalYear, 'number' => $number, 'total' => Money::format($total),
+            ], $business->id, $input['issued_by'] ?? null);
+
+            return $document->refresh();
+        });
+    }
+
+    /** Count a print. The first is the original; every later one must be labelled as a copy. */
+    public function recordPrint(Document $document, ?int $userId = null): string
+    {
+        return DB::transaction(function () use ($document, $userId) {
+            $count = DB::table('documents')->where('id', $document->id)->lockForUpdate()->value('print_count') + 1;
+            DB::table('documents')->where('id', $document->id)->update(['print_count' => $count]);
+            $document->print_count = $count;
+            $document->syncOriginalAttribute('print_count');
+            $this->audit->record('document.printed', $document, ['copy' => $count], $document->business_id, $userId);
+
+            return $count === 1 ? 'Tax Invoice' : 'Copy of Original ('.($count - 1).')';
+        });
+    }
+}

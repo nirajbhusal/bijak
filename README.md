@@ -1,1 +1,48 @@
-# bijak
+# Bijak (working name)
+
+Free, open-source e-billing software for Nepali businesses, built to meet the
+Inland Revenue Department's विद्युतीय बीजक कार्यविधि. No subscription: install it and use it.
+
+**Status: early.** The compliance core, setup wizard, login and a starter dashboard work; billing screens are not built yet.
+
+## What exists
+
+| Area | Where |
+|---|---|
+| Invoices, credit notes, debit notes with exact tax arithmetic (13% VAT, exempt, zero-rated) | `app/Services/DocumentIssuer.php` |
+| Gapless numbering per fiscal year (श्रावण–असार) and document type | same |
+| Issued bills cannot be edited or deleted — enforced by PostgreSQL triggers | `database/migrations/2026_12_22_000000_create_billing_core.php` |
+| Reprints counted and labelled "Copy of Original" | `DocumentIssuer::recordPrint` |
+| Tamper-evident (hash-chained) audit log | `app/Services/AuditLogger.php` |
+| CBMS sync with offline queue and retry | `app/Services/Cbms/` |
+| Bikram Sambat dates and fiscal year | `app/Support/FiscalYear.php` |
+| 20 business categories with feature flags | `app/Enums/BusinessCategory.php` |
+| First-run setup wizard, login and category-based dashboard | `app/Http/Controllers/`, `resources/views/` |
+
+The CBMS adapter follows the API used under the 2074 procedure. It must be
+re-checked against the specification published with the new procedure.
+
+## Not built yet
+
+Billing screens, receipts and payments, purchase register, TDS certificates,
+challan and VCTS, UBL and iXBRL export, users and roles, print templates, installer.
+
+## Run it
+
+Requires PHP 8.3+, Composer and PostgreSQL 14+.
+
+```bash
+composer install
+npm install && npm run build
+cp .env.example .env && php artisan key:generate   # then set DB_* in .env
+php artisan migrate
+php artisan test
+php artisan serve   # open the address shown; the setup wizard appears on first visit
+```
+
+Useful commands: `php artisan bijak:sync` (push pending bills to CBMS) and
+`php artisan bijak:verify-audit` (check the audit log has not been altered).
+
+## Licence
+
+AGPL-3.0-or-later. See `LICENSE`.

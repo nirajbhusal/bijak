@@ -1,0 +1,39 @@
+<?php
+
+namespace App\Models;
+
+use App\Enums\DocumentType;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+/** An issued invoice, credit note or debit note. Immutable once created (see DB triggers). */
+class Document extends Model
+{
+    public $timestamps = false;
+
+    protected $guarded = [];
+
+    protected $casts = [
+        'type' => DocumentType::class,
+        'issued_on' => 'date',
+        'issued_at' => 'datetime',
+        'synced_at' => 'datetime',
+        'synced_realtime' => 'boolean',
+    ];
+
+    public function business(): BelongsTo
+    {
+        return $this->belongsTo(Business::class);
+    }
+
+    public function lines(): HasMany
+    {
+        return $this->hasMany(DocumentLine::class);
+    }
+
+    public function reference(): BelongsTo
+    {
+        return $this->belongsTo(self::class, 'reference_document_id');
+    }
+}
