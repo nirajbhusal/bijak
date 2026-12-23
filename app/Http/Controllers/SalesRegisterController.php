@@ -76,8 +76,8 @@ class SalesRegisterController extends Controller
             'Printed_By' => (string) $bill->printer?->name,
             'Is_Realtime' => $bill->synced_realtime === null ? '' : ($bill->synced_realtime ? 'Yes' : 'No'),
             'Payment_Method' => (string) $bill->payment_mode,
-            'VAT_Refund_Amount' => '0.00',
-            'Transaction_Id' => '',
+            'VAT_Refund_Amount' => (string) $bill->vat_refund_amount,
+            'Transaction_Id' => (string) $bill->payment_reference,
         ];
     }
 }

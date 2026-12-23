@@ -6,6 +6,8 @@ use App\Enums\DocumentType;
 use App\Enums\TaxCategory;
 use App\Http\Requests\StoreBillRequest;
 use App\Models\Document;
+use App\Models\Item;
+use App\Models\Party;
 use App\Models\Payment;
 use App\Services\Cbms\CbmsSyncer;
 use App\Services\CreditNoteIssuer;
@@ -40,6 +42,8 @@ class BillController extends Controller
         return view('bills.create', [
             'vatRegistered' => $request->user()->business->vat_registered,
             'abbreviatedLimit' => config('bijak.abbreviated_invoice_up_to'),
+            'items' => Item::query()->where('business_id', $request->user()->business_id)->orderBy('name')->get(['name', 'code', 'price', 'tax_category']),
+            'customers' => Party::query()->where('business_id', $request->user()->business_id)->where('is_customer', true)->orderBy('name')->get(['name', 'pan', 'address']),
         ]);
     }
 
@@ -61,6 +65,8 @@ class BillController extends Controller
                 'buyer_address' => $data['buyer_address'] ?? null,
                 'abbreviated' => (bool) ($data['abbreviated'] ?? false),
                 'payment_mode' => $data['payment_mode'],
+                'payment_reference' => $data['payment_reference'] ?? null,
+                'payer_id' => $data['payer_id'] ?? null,
                 'issued_by' => $request->user()->id,
                 'lines' => $lines,
             ]);
@@ -87,7 +93,7 @@ class BillController extends Controller
             'payments' => $isInvoice ? Payment::query()->where('document_id', $bill->id)->whereNull('voided_at')->oldest('id')->get() : collect(),
             'outstanding' => $isInvoice ? $ledger->billOutstanding($bill) : 0,
             'paid' => $isInvoice ? $ledger->billPaid($bill) : 0,
-            'canCancel' => $isInvoice && $bill->cancelled_at === null && ! Document::query()->where('reference_document_id', $bill->id)->where('type', DocumentType::DebitNote)->exists()
+            'canCancel' => $request->user()->isOwner() && $isInvoice && $bill->cancelled_at === null && ! Document::query()->where('reference_document_id', $bill->id)->where('type', DocumentType::DebitNote)->exists()
                 && ! Payment::query()->where('document_id', $bill->id)->whereNull('voided_at')->exists() && collect($creditNotes->returnable($bill))->every(fn (array $state): bool => $state['returned'] === 0),
             'canReturn' => $isInvoice && collect($creditNotes->returnable($bill))->contains(fn (array $state): bool => $state['remaining'] > 0),
         ]);

@@ -60,6 +60,40 @@ if (form) {
         }
     });
 
+    // Saved items and customers: typing a saved name (or an item's code) fills the rest of the row.
+    const items = JSON.parse(form.dataset.items || '[]');
+    const customers = JSON.parse(form.dataset.customers || '[]');
+    const same = (a, b) => String(a ?? '').trim().toLowerCase() === String(b ?? '').trim().toLowerCase();
+    form.addEventListener('change', (event) => {
+        const field = event.target;
+        if (field.matches('[data-desc]') && field.value.trim() !== '') {
+            const item = items.find((saved) => same(saved.name, field.value) || same(saved.code, field.value));
+            if (item) {
+                const row = field.closest('[data-line]');
+                field.value = item.name;
+                row.querySelector('[data-rate]').value = item.price;
+                if (row.querySelector(`[data-tax] option[value="${item.tax_category}"]`)) {
+                    row.querySelector('[data-tax]').value = item.tax_category;
+                }
+                recalculate();
+            }
+        }
+        if (field.name === 'buyer_name') {
+            const customer = customers.find((saved) => same(saved.name, field.value));
+            if (customer) {
+                form.querySelector('[name="buyer_pan"]').value = customer.pan ?? '';
+                form.querySelector('[name="buyer_address"]').value = customer.address ?? '';
+            }
+        }
+    });
+
+    const mode = form.querySelector('[name="payment_mode"]');
+    const showDigital = () => {
+        form.querySelector('[data-digital]').hidden = !['wallet', 'card'].includes(mode.value);
+    };
+    mode.addEventListener('change', showDigital);
+    showDigital();
+
     form.addEventListener('input', recalculate);
     recalculate();
 }

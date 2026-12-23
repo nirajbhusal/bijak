@@ -40,6 +40,19 @@ return [
     |
     */
 
+    /*
+    |--------------------------------------------------------------------------
+    | VAT refund on digital payments
+    |--------------------------------------------------------------------------
+    |
+    | Share of the VAT recorded as refundable to the customer when a bill is
+    | paid through a digital payment device (Annex 8 of the 2074 procedure
+    | says ten percent). Set to 0 if the scheme is not in force.
+    |
+    */
+
+    'digital_vat_refund_percent' => (int) env('BIJAK_DIGITAL_VAT_REFUND_PERCENT', 10),
+
     'tds_payment_types' => [
         'rent' => ['label' => 'Rent', 'rate' => '10'],
         'service_vat' => ['label' => 'Service fee (payee is VAT registered)', 'rate' => '1.5'],

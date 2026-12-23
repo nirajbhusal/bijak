@@ -45,6 +45,7 @@
                                         @if ($owed[$purchase->id] > 0)
                                             <a href="{{ route('payments.create', ['direction' => 'made', 'purchase' => $purchase->id]) }}" class="font-medium text-teal-700 hover:underline">Pay</a>
                                         @endif
+                                        @if (auth()->user()->isOwner())
                                         <details class="text-left">
                                             <summary class="cursor-pointer text-red-800">Void</summary>
                                             <form method="POST" action="{{ route('purchases.void', $purchase) }}" class="mt-2 flex gap-2">
@@ -54,6 +55,7 @@
                                                 <button class="rounded-md bg-red-700 px-3 py-1 font-medium text-white">Void</button>
                                             </form>
                                         </details>
+                                        @endif
                                     </div>
                                 @endif
                             </td>

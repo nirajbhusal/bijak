@@ -18,6 +18,19 @@ class User extends Authenticatable
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
+    public const OWNER = 'owner';
+
+    public const CASHIER = 'cashier';
+
+    public const ROLES = [self::OWNER => 'Owner', self::CASHIER => 'Cashier'];
+
+    protected $attributes = ['role' => self::OWNER, 'active' => true];
+
+    public function isOwner(): bool
+    {
+        return $this->role === self::OWNER;
+    }
+
     /**
      * Get the attributes that should be cast.
      *
@@ -28,6 +41,7 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'active' => 'boolean',
         ];
     }
 

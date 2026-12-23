@@ -15,18 +15,20 @@
         </div>
     @endif
 
-    <form method="POST" action="{{ route('bills.store') }}" class="mt-6 flex flex-col gap-6" data-bill-form data-vat="{{ $vatRegistered ? 1 : 0 }}">
+    <form method="POST" action="{{ route('bills.store') }}" class="mt-6 flex flex-col gap-6" data-bill-form data-vat="{{ $vatRegistered ? 1 : 0 }}" data-items='@json($items)' data-customers='@json($customers)'>
+        <datalist id="saved-items">@foreach ($items as $item)<option value="{{ $item->name }}">@endforeach</datalist>
+        <datalist id="saved-customers">@foreach ($customers as $customer)<option value="{{ $customer->name }}">@endforeach</datalist>
         @csrf
 
         <section class="rounded-lg border border-slate-200 bg-white p-4 sm:p-6">
-            <h2 class="font-semibold">Items</h2>
+            <div class="flex flex-wrap items-baseline justify-between gap-2"><h2 class="font-semibold">Items</h2><a href="{{ route('items.index') }}" class="text-sm text-teal-700 hover:underline">Saved items</a></div>
             <div class="mt-3 hidden gap-2 text-xs font-medium text-slate-600 sm:grid sm:grid-cols-[1fr_5rem_7rem_6rem_8rem_7rem_2rem]">
                 <span>Item</span><span>Qty</span><span>Rate (Rs)</span><span>Discount</span><span>Tax</span><span class="text-right">Amount</span><span></span>
             </div>
             <div class="mt-1 flex flex-col gap-3 sm:gap-2" data-lines>
                 @foreach ($oldLines as $i => $line)
                     <div class="grid grid-cols-2 gap-2 sm:grid-cols-[1fr_5rem_7rem_6rem_8rem_7rem_2rem] sm:items-center" data-line>
-                        <input name="lines[{{ $i }}][description]" value="{{ $line['description'] ?? '' }}" aria-label="Item name" placeholder="Item name" class="{{ $input }} col-span-2 sm:col-span-1" required @if ($loop->first) autofocus @endif>
+                        <input name="lines[{{ $i }}][description]" value="{{ $line['description'] ?? '' }}" aria-label="Item name" placeholder="Item name or code" list="saved-items" autocomplete="off" data-desc class="{{ $input }} col-span-2 sm:col-span-1" required @if ($loop->first) autofocus @endif>
                         <input name="lines[{{ $i }}][quantity]" value="{{ $line['quantity'] ?? '1' }}" aria-label="Quantity" placeholder="Qty" inputmode="decimal" class="{{ $input }}" data-qty required>
                         <input name="lines[{{ $i }}][rate]" value="{{ $line['rate'] ?? '' }}" aria-label="Rate" placeholder="Rate" inputmode="decimal" class="{{ $input }}" data-rate required>
                         <input name="lines[{{ $i }}][discount]" value="{{ $line['discount'] ?? '' }}" aria-label="Discount" placeholder="Discount" inputmode="decimal" class="{{ $input }}" data-discount>
@@ -49,7 +51,7 @@
             <section class="rounded-lg border border-slate-200 bg-white p-4 sm:p-6">
                 <h2 class="font-semibold">Customer <span class="font-normal text-slate-500">(optional)</span></h2>
                 <div class="mt-3 flex flex-col gap-4">
-                    <x-field name="buyer_name" label="Name" />
+                    <x-field name="buyer_name" label="Name" list="saved-customers" autocomplete="off" />
                     <x-field name="buyer_pan" label="PAN" hint="9 digits, if the customer wants it on the bill" inputmode="numeric" maxlength="9" />
                     <x-field name="buyer_address" label="Address" autocomplete="off" />
                     @if ($vatRegistered && $abbreviatedLimit !== null)
@@ -68,6 +70,10 @@
                                 <option value="{{ $value }}" @selected(old('payment_mode', 'cash') === $value)>{{ $label }}</option>
                             @endforeach
                         </select>
+                    </div>
+                    <div class="grid gap-4 sm:grid-cols-2" data-digital hidden>
+                        <x-field name="payment_reference" label="Transaction no" hint="From the wallet, QR or card slip." autocomplete="off" />
+                        <x-field name="payer_id" label="Customer’s wallet ID (optional)" autocomplete="off" />
                     </div>
                 </div>
             </section>

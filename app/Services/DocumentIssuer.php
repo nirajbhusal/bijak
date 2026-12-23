@@ -121,6 +121,9 @@ class DocumentIssuer
             $number = $sequence->last_number + 1;
             DB::table('document_sequences')->where('id', $sequence->id)->update(['last_number' => $number]);
 
+            $digital = $type === DocumentType::Invoice && filled($input['payment_reference'] ?? null)
+                && in_array($input['payment_mode'] ?? 'cash', ['wallet', 'card'], true);
+
             $document = Document::create([
                 'business_id' => $business->id,
                 'type' => $type,
@@ -142,6 +145,9 @@ class DocumentIssuer
                 'vat_amount' => Money::format($vat),
                 'total_amount' => Money::format($total),
                 'payment_mode' => $input['payment_mode'] ?? 'cash',
+                'payment_reference' => $digital ? $input['payment_reference'] : null,
+                'payer_id' => $digital ? ($input['payer_id'] ?? null) : null,
+                'vat_refund_amount' => Money::format($digital ? Money::divRound($vat * config('bijak.digital_vat_refund_percent'), 100) : 0),
                 'issued_by' => $input['issued_by'] ?? null,
                 'issued_at' => $now,
             ]);

@@ -19,7 +19,7 @@ class AuthController extends Controller
     {
         $credentials = $request->validate(['email' => ['required', 'email'], 'password' => ['required', 'string']]);
 
-        if (! Auth::attempt($credentials, $request->boolean('remember'))) {
+        if (! Auth::attempt($credentials + ['active' => true], $request->boolean('remember'))) {
             $audit->record('login.failed', null, ['email' => $credentials['email'], 'ip' => $request->ip()]);
 
             return back()->withErrors(['email' => 'These details do not match our records.'])->onlyInput('email');

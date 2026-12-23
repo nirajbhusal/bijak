@@ -1,4 +1,5 @@
 @props(['action', 'what'])
+@if (auth()->user()->isOwner())
 <details class="mx-auto mt-6 max-w-2xl text-sm print:hidden">
     <summary class="cursor-pointer text-red-800">Void this {{ $what }}</summary>
     <form method="POST" action="{{ $action }}" class="mt-3 flex flex-wrap items-end gap-2">
@@ -13,3 +14,4 @@
         <p class="mt-1 text-red-700">{{ $message }}</p>
     @enderror
 </details>
+@endif

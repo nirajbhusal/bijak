@@ -7,6 +7,17 @@
     $noun = $isCreditNote ? 'Credit note' : ($isDebitNote ? 'Debit note' : 'Bill');
 @endphp
 <x-layouts.app title="{{ $noun }} #{{ $bill->number }} — Bijak">
+    @if ($bill->business->print_layout === '80mm')
+        <style>
+            @media print {
+                @page { size: 80mm auto; margin: 3mm; }
+                article { max-width: 74mm !important; font-size: 10.5px; }
+                article h1 { font-size: 14px; }
+                article table, article dl { font-size: 10.5px; }
+                article th:nth-child(4), article td:nth-child(4) { display: none; }
+            }
+        </style>
+    @endif
     <div class="flex flex-wrap items-center justify-between gap-3 print:hidden">
         <div class="flex items-center gap-3">
             <a href="{{ route('dashboard') }}" class="text-sm text-teal-700 hover:underline">← Dashboard</a>
@@ -40,7 +51,7 @@
     <article class="mx-auto mt-6 max-w-3xl rounded-lg border border-slate-200 bg-white p-6 sm:p-8 print:mt-0 print:border-0 print:p-0" @if ($printLabel) data-print-now @endif>
         <header class="text-center">
             <h1 class="text-xl font-semibold">{{ $bill->business->name }}</h1>
-            <p class="text-sm text-slate-600">{{ $bill->business->address }}</p>
+            <p class="text-sm text-slate-600">{{ $bill->business->address }}@if ($bill->business->phone) · {{ $bill->business->phone }}@endif</p>
             <p class="text-sm">{{ $bill->business->vat_registered ? 'VAT' : 'PAN' }} No: {{ $bill->business->pan }}</p>
             <p class="mt-3 font-semibold uppercase tracking-wide">{{ $heading }}</p>
             @if ($bill->cancelled_at)
@@ -66,7 +77,7 @@
             @if ($bill->buyer_pan)
                 <div><dt class="inline text-slate-600">Customer PAN:</dt> <dd class="inline">{{ $bill->buyer_pan }}</dd></div>
             @endif
-            <div @class(['col-span-2' => ! $bill->buyer_pan, 'text-right' => $bill->buyer_pan])><dt class="inline text-slate-600">Payment:</dt> <dd class="inline">{{ ucfirst($bill->payment_mode) }}</dd></div>
+            <div @class(['col-span-2' => ! $bill->buyer_pan, 'text-right' => $bill->buyer_pan])><dt class="inline text-slate-600">Payment:</dt> <dd class="inline">{{ ucfirst($bill->payment_mode) }}@if ($bill->payment_reference) · Txn {{ $bill->payment_reference }}@endif</dd></div>
         </dl>
 
         <table class="mt-6 w-full text-sm">

@@ -38,7 +38,7 @@
     @if (! $received && ! $payment->voided_at)
         <p class="mx-auto mt-6 max-w-2xl text-sm print:hidden"><a href="{{ route('tds.create', ['payment' => $payment->id]) }}" class="font-medium text-teal-700 hover:underline">Issue a TDS certificate for this payment</a></p>
     @endif
-    @unless ($payment->voided_at)
+    @if (! $payment->voided_at && auth()->user()->isOwner())
         <details class="mx-auto mt-6 max-w-2xl text-sm print:hidden">
             <summary class="cursor-pointer text-red-800">Void this {{ $received ? 'receipt' : 'payment' }}</summary>
             <form method="POST" action="{{ route('payments.void', $payment) }}" class="mt-3 flex flex-wrap items-end gap-2">
@@ -53,5 +53,5 @@
                 <p class="mt-1 text-red-700">{{ $message }}</p>
             @enderror
         </details>
-    @endunless
+    @endif
 </x-layouts.app>
