@@ -16,6 +16,14 @@ class CbmsSyncer
         if ($document->sync_status === 'synced') {
             return true;
         }
+        // The CBMS interface has nowhere to send a debit note, so it is never queued.
+        if ($document->type === DocumentType::DebitNote) {
+            if ($document->sync_status !== 'unsupported') {
+                $document->fill(['sync_status' => 'unsupported'])->save();
+            }
+
+            return false;
+        }
         if ($this->gateway instanceof NullCbmsGateway) {
             return false;
         }

@@ -15,7 +15,7 @@ class BackupService
     public const FORMAT = 'bijak-backup-1';
 
     /** Tables in an order that satisfies their foreign keys. */
-    private const TABLES = ['businesses', 'users', 'parties', 'items', 'document_sequences', 'documents', 'document_lines', 'audit_logs'];
+    private const TABLES = ['businesses', 'users', 'parties', 'items', 'document_sequences', 'documents', 'document_lines', 'purchases', 'payments', 'audit_logs'];
 
     public function directory(): string
     {

@@ -2,7 +2,9 @@
 
 namespace App\Services;
 
+use App\Enums\DocumentType;
 use App\Models\Document;
+use App\Models\Payment;
 use Illuminate\Support\Facades\DB;
 use InvalidArgumentException;
 
@@ -21,6 +23,13 @@ class BillCanceller
             $bill = Document::query()->whereKey($bill->id)->lockForUpdate()->firstOrFail();
             if ($bill->cancelled_at !== null) {
                 throw new InvalidArgumentException('This bill is already cancelled.');
+            }
+
+            if (Document::query()->where('reference_document_id', $bill->id)->where('type', DocumentType::DebitNote)->exists()) {
+                throw new InvalidArgumentException('This bill has a debit note, so it cannot be cancelled.');
+            }
+            if (Payment::query()->where('document_id', $bill->id)->whereNull('voided_at')->exists()) {
+                throw new InvalidArgumentException('A payment has been received against this bill. Void the payment first.');
             }
 
             $quantities = [];

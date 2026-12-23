@@ -6,9 +6,11 @@ use App\Enums\DocumentType;
 use App\Enums\TaxCategory;
 use App\Http\Requests\StoreBillRequest;
 use App\Models\Document;
+use App\Models\Payment;
 use App\Services\Cbms\CbmsSyncer;
 use App\Services\CreditNoteIssuer;
 use App\Services\DocumentIssuer;
+use App\Services\Ledger;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
@@ -19,7 +21,7 @@ class BillController extends Controller
 {
     public function index(Request $request): View
     {
-        $type = $request->query('type') === DocumentType::CreditNote->value ? DocumentType::CreditNote : DocumentType::Invoice;
+        $type = DocumentType::tryFrom((string) $request->query('type')) ?? DocumentType::Invoice;
 
         return view('bills.index', [
             'type' => $type,
@@ -71,7 +73,7 @@ class BillController extends Controller
         return redirect()->route('bills.show', $bill)->with('status', 'Bill issued.');
     }
 
-    public function show(Request $request, Document $bill, CreditNoteIssuer $creditNotes): View
+    public function show(Request $request, Document $bill, CreditNoteIssuer $creditNotes, Ledger $ledger): View
     {
         $this->ensureOwned($request, $bill);
 
@@ -81,7 +83,12 @@ class BillController extends Controller
             'bill' => $bill->load('lines', 'business', 'reference'),
             'printLabel' => $request->session()->get('printLabel'),
             'creditNotes' => $isInvoice ? $bill->creditNotes()->oldest('id')->get() : collect(),
-            'canCancel' => $isInvoice && $bill->cancelled_at === null && collect($creditNotes->returnable($bill))->every(fn (array $state): bool => $state['returned'] === 0),
+            'debitNotes' => $isInvoice ? Document::query()->where('reference_document_id', $bill->id)->where('type', DocumentType::DebitNote)->oldest('id')->get() : collect(),
+            'payments' => $isInvoice ? Payment::query()->where('document_id', $bill->id)->whereNull('voided_at')->oldest('id')->get() : collect(),
+            'outstanding' => $isInvoice ? $ledger->billOutstanding($bill) : 0,
+            'paid' => $isInvoice ? $ledger->billPaid($bill) : 0,
+            'canCancel' => $isInvoice && $bill->cancelled_at === null && ! Document::query()->where('reference_document_id', $bill->id)->where('type', DocumentType::DebitNote)->exists()
+                && ! Payment::query()->where('document_id', $bill->id)->whereNull('voided_at')->exists() && collect($creditNotes->returnable($bill))->every(fn (array $state): bool => $state['returned'] === 0),
             'canReturn' => $isInvoice && collect($creditNotes->returnable($bill))->contains(fn (array $state): bool => $state['remaining'] > 0),
         ]);
     }

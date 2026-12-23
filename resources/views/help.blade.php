@@ -5,6 +5,8 @@
         'print' => 'Printing and copies',
         'return' => 'Returns (credit notes)',
         'cancel' => 'Cancelling a bill',
+        'debit' => 'Charging more on a bill (debit notes)',
+        'money' => 'Payments and purchases',
         'reports' => 'Reports',
         'ird' => 'Sending bills to the IRD',
         'backup' => 'Backup and restore',
@@ -82,8 +84,24 @@
             <p>The bill is not deleted. It keeps its number, is marked CANCELLED, and a credit note for the full amount reverses it. Cancelling cannot be undone. A bill that already has returned items cannot be cancelled; return the remaining items instead.</p>
         </section>
 
+        <section id="debit">
+            <h2>6. {{ $sections['debit'] }}</h2>
+            <p>When a bill charged too little, open it and press <strong>Add a charge</strong>. Enter what the extra charge is for, the amount and the reason. A debit note with its own number is issued against the bill; the bill itself is not changed. The IRD’s central system has no entry for debit notes at present, so they are recorded in Bijak only.</p>
+        </section>
+
+        <section id="money">
+            <h2>7. {{ $sections['money'] }}</h2>
+            <ul>
+                <li><strong>Receive a payment</strong>: open a bill sold on credit and press <strong>Receive payment</strong>, or use Payments received on the dashboard for money not tied to one bill. A numbered receipt is made, which you can print.</li>
+                <li><strong>Enter a purchase</strong>: open Purchases and copy the supplier’s name, PAN, bill number, date and amounts from their bill. The same supplier bill cannot be entered twice.</li>
+                <li><strong>Pay a supplier</strong>: in Purchases press <strong>Pay</strong> beside the bill, or use Payments made for other payments.</li>
+                <li><strong>Purchase book</strong>: the month’s purchases with totals, for your VAT return.</li>
+            </ul>
+            <p>Dates are entered in Bikram Sambat as year-month-day, for example 2083-09-08. A payment or purchase cannot be edited or deleted. If one is wrong, void it with a reason and enter it again.</p>
+        </section>
+
         <section id="reports">
-            <h2>6. {{ $sections['reports'] }}</h2>
+            <h2>8. {{ $sections['reports'] }}</h2>
             <ul>
                 <li><strong>All bills</strong>: every bill and credit note, newest first.</li>
                 <li><strong>Sales register</strong>: one row per bill in the layout the IRD prescribes, by fiscal year, in the layout the procedure sets out.</li>
@@ -95,13 +113,13 @@
         </section>
 
         <section id="ird">
-            <h2>7. {{ $sections['ird'] }}</h2>
+            <h2>9. {{ $sections['ird'] }}</h2>
             <p>When the IRD connection is set up by whoever installed Bijak, each bill and credit note is sent to the IRD’s central billing system as it is issued. If the internet is down the bill is still issued, and Bijak keeps trying every five minutes. The dashboard shows how many are still waiting, and each bill shows its own status at the bottom.</p>
             <p>A credit note marked “needs checking” was sent but no clear answer came back. Ask your installer to confirm with the IRD before it is sent again.</p>
         </section>
 
         <section id="backup">
-            <h2>8. {{ $sections['backup'] }}</h2>
+            <h2>10. {{ $sections['backup'] }}</h2>
             <p>Bijak makes a backup every night and keeps the latest thirty. To make one yourself, open <strong>Backups</strong> on the dashboard and press <strong>Back up now</strong>.</p>
             <ul>
                 <li>Download a backup regularly and keep it on another device or drive. A backup that lives only on the billing computer is lost with it.</li>
@@ -115,7 +133,7 @@ php artisan bijak:restore path/to/bijak-backup.json.gz</code></pre>
         </section>
 
         <section id="rules">
-            <h2>9. {{ $sections['rules'] }}</h2>
+            <h2>11. {{ $sections['rules'] }}</h2>
             <ul>
                 <li>Edit or delete a bill or credit note after it is issued.</li>
                 <li>Skip or reuse a bill number.</li>
@@ -126,7 +144,7 @@ php artisan bijak:restore path/to/bijak-backup.json.gz</code></pre>
         </section>
 
         <section id="trouble">
-            <h2>10. {{ $sections['trouble'] }}</h2>
+            <h2>12. {{ $sections['trouble'] }}</h2>
             <ul>
                 <li><strong>“Waiting to reach IRD” keeps growing.</strong> Check the internet connection. If it is fine, the IRD login may be wrong or not set up; ask your installer.</li>
                 <li><strong>A bill has a mistake.</strong> Cancel it and issue a new one, or return the wrong items with a credit note.</li>

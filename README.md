@@ -3,7 +3,7 @@
 Free, open-source e-billing software for Nepali businesses, built to meet the
 Inland Revenue Department's विद्युतीय बीजक कार्यविधि. No subscription: install it and use it.
 
-**Status: early.** You can set up a business, issue and print bills, and issue credit notes for returns. Purchases and the rest are not built yet.
+**Status: early.** You can set up a business, issue and print bills, issue credit and debit notes, record payments in and out, and enter purchases. TDS certificates and challans are not built yet.
 
 ## What exists
 
@@ -30,7 +30,7 @@ re-checked against the specification published with the new procedure.
 
 ## Not built yet
 
-Debit note screen, saved items and customers, receipts and payments, purchase register, TDS certificates,
+Saved items and customers, TDS certificates,
 challan and VCTS, UBL and iXBRL export, users and roles, print templates, installer.
 
 ## Run it with Docker

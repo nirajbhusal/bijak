@@ -1,8 +1,10 @@
 @php
     $money = fn (string $amount): string => number_format((float) $amount, 2);
     $isCreditNote = $bill->type === \App\Enums\DocumentType::CreditNote;
-    $heading = $isCreditNote ? 'Credit Note' : ($bill->abbreviated ? 'Abbreviated Tax Invoice' : ($bill->business->vat_registered ? 'Tax Invoice' : 'Invoice'));
-    $noun = $isCreditNote ? 'Credit note' : 'Bill';
+    $isDebitNote = $bill->type === \App\Enums\DocumentType::DebitNote;
+    $isNote = $isCreditNote || $isDebitNote;
+    $heading = $isCreditNote ? 'Credit Note' : ($isDebitNote ? 'Debit Note' : ($bill->abbreviated ? 'Abbreviated Tax Invoice' : ($bill->business->vat_registered ? 'Tax Invoice' : 'Invoice')));
+    $noun = $isCreditNote ? 'Credit note' : ($isDebitNote ? 'Debit note' : 'Bill');
 @endphp
 <x-layouts.app title="{{ $noun }} #{{ $bill->number }} — Bijak">
     <div class="flex flex-wrap items-center justify-between gap-3 print:hidden">
@@ -21,6 +23,12 @@
             </form>
             @if ($canReturn)
                 <a href="{{ route('credit-notes.create', $bill) }}" class="rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium hover:bg-slate-100">Return items</a>
+            @endif
+            @if ($bill->type === \App\Enums\DocumentType::Invoice && ! $bill->cancelled_at)
+                <a href="{{ route('debit-notes.create', $bill) }}" class="rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium hover:bg-slate-100">Add a charge</a>
+                @if ($outstanding > 0)
+                    <a href="{{ route('payments.create', ['direction' => 'received', 'bill' => $bill->id]) }}" class="rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium hover:bg-slate-100">Receive payment</a>
+                @endif
             @endif
             @if ($canCancel)
                 <a href="{{ route('bills.cancel.create', $bill) }}" class="rounded-md border border-red-300 bg-white px-4 py-2 text-sm font-medium text-red-800 hover:bg-red-50">Cancel bill</a>
@@ -48,7 +56,7 @@
             <div class="text-right"><dt class="inline text-slate-600">Transaction date:</dt> <dd class="inline font-medium">{{ $bill->issued_on_bs }} BS</dd> <span class="text-slate-500">({{ $bill->issued_on->format('Y-m-d') }})</span></div>
             <div><dt class="inline text-slate-600">Customer:</dt> <dd class="inline">{{ $bill->buyer_name ?: 'Cash customer' }}</dd></div>
             <div class="text-right"><dt class="inline text-slate-600">Issue date:</dt> <dd class="inline">{{ $bill->issued_on_bs }} BS</dd> <span class="text-slate-500">· FY {{ $bill->fiscal_year }}</span></div>
-            @if ($isCreditNote)
+            @if ($isNote)
                 <div><dt class="inline text-slate-600">Against bill no:</dt> <dd class="inline font-medium">{{ $bill->reference->number }}</dd> <span class="text-slate-500">({{ $bill->reference->issued_on_bs }} BS)</span></div>
                 <div class="text-right"><dt class="inline text-slate-600">Reason:</dt> <dd class="inline">{{ $bill->reason }}</dd></div>
             @endif
@@ -101,7 +109,28 @@
         <p class="mt-4 text-sm"><span class="text-slate-600">In words:</span> {{ \App\Support\Money::inWords(\App\Support\Money::toPaisa($bill->total_amount)) }}</p>
         <p class="mt-12 ml-auto w-48 border-t border-slate-400 pt-1 text-center text-sm text-slate-600">Authorized Signature</p>
 
-        @if ($isCreditNote)
+        @if ($debitNotes->isNotEmpty() || $payments->isNotEmpty())
+            <section class="mt-6 rounded-md bg-slate-50 px-4 py-3 text-sm print:hidden">
+                <h2 class="font-medium">Charges added and payments received</h2>
+                <ul class="mt-1 flex flex-col gap-1">
+                    @foreach ($debitNotes as $note)
+                        <li class="flex justify-between gap-4">
+                            <a href="{{ route('bills.show', $note) }}" class="text-teal-700 hover:underline">Debit note #{{ $note->number }} · {{ $note->issued_on_bs }} · {{ $note->reason }}</a>
+                            <span class="tabular-nums">+ Rs {{ $money($note->total_amount) }}</span>
+                        </li>
+                    @endforeach
+                    @foreach ($payments as $payment)
+                        <li class="flex justify-between gap-4">
+                            <a href="{{ route('payments.show', $payment) }}" class="text-teal-700 hover:underline">Receipt #{{ $payment->number }} · {{ $payment->paid_on_bs }}</a>
+                            <span class="tabular-nums">Rs {{ $money($payment->amount) }} received</span>
+                        </li>
+                    @endforeach
+                    <li class="flex justify-between gap-4 border-t border-slate-200 pt-1 font-medium"><span>Still owed</span><span class="tabular-nums">Rs {{ \App\Support\Money::format($outstanding) }}</span></li>
+                </ul>
+            </section>
+        @endif
+
+        @if ($isNote)
             <p class="mt-6 text-sm print:hidden"><a href="{{ route('bills.show', $bill->reference) }}" class="text-teal-700 hover:underline">View original bill #{{ $bill->reference->number }}</a></p>
         @elseif ($creditNotes->isNotEmpty())
             <section class="mt-6 rounded-md bg-amber-50 px-4 py-3 text-sm print:hidden">
@@ -123,6 +152,8 @@
                 sent {{ $bill->synced_at?->format('Y-m-d H:i') }}
             @elseif ($bill->sync_status === 'uncertain')
                 needs checking — the IRD may or may not have recorded this credit note
+            @elseif ($bill->sync_status === 'unsupported')
+                not sent — the IRD’s system has no entry for debit notes
             @else
                 waiting to be sent
             @endif

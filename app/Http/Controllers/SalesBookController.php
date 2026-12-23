@@ -27,14 +27,14 @@ class SalesBookController extends Controller
 
         $bills = Document::query()
             ->where('business_id', $business->id)
-            ->where('type', DocumentType::Invoice)
+            ->whereIn('type', [DocumentType::Invoice, DocumentType::DebitNote])
             ->where('issued_on_bs', 'like', $month.'-%')
-            ->orderBy('fiscal_year')->orderBy('number')
+            ->orderBy('issued_on_bs')->orderBy('id')
             ->get();
 
         $rows = $bills->map(fn (Document $bill): array => [
             'date' => $bill->issued_on_bs,
-            'number' => $bill->number,
+            'number' => ($bill->type === DocumentType::DebitNote ? 'DN ' : '').$bill->number,
             'buyer_name' => $bill->buyer_name,
             'buyer_pan' => $bill->buyer_pan,
             'total_sales' => Money::toPaisa($bill->taxable_amount) + Money::toPaisa($bill->exempt_amount) + Money::toPaisa($bill->zero_rated_amount),
