@@ -132,6 +132,17 @@ class ListsRolesAndSettingsTest extends TestCase
         $this->get(route('items.index'))->assertDontSee('Tea');
     }
 
+    public function test_the_screens_switch_to_nepali_and_back(): void
+    {
+        $this->actingAs($this->owner)->get(route('dashboard'))->assertSee('Sales today')->assertSee('नेपाली');
+        $this->post(route('language'), ['locale' => 'ne'])->assertRedirect();
+        $this->get(route('dashboard'))->assertSee('आजको बिक्री')->assertSee('करकट्टी प्रमाणपत्र')->assertDontSee('Sales today')->assertSee('lang="ne"', false);
+        $this->get(route('bills.create'))->assertSee('बिल जारी गर्नुहोस्')->assertSee('भ्याट १३%');
+        $this->post(route('language'), ['locale' => 'fr'])->assertSessionHasErrors('locale');
+        $this->post(route('language'), ['locale' => 'en']);
+        $this->get(route('dashboard'))->assertSee('Sales today');
+    }
+
     public function test_settings_change_the_address_phone_and_bill_paper(): void
     {
         $this->actingAs($this->owner)->put(route('settings.update'), ['address' => 'Jhamsikhel, Lalitpur', 'phone' => '01-5550000', 'print_layout' => '80mm'])->assertSessionHasNoErrors();

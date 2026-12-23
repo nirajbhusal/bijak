@@ -31,7 +31,7 @@ re-checked against the specification published with the new procedure.
 ## Not built yet
 
 A run against the IRD test server, sending digital payment data to payment providers, VCTS for challans,
-UBL and iXBRL export, Nepali text in PDF downloads, Nepali screens, stock tracking, installer.
+iXBRL export, Nepali on the remaining screens and on printed bills.
 
 ## Run it with Docker
 

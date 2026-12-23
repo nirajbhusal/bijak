@@ -22,7 +22,10 @@ use App\Http\Controllers\TdsCertificateController;
 use App\Http\Controllers\UserController;
 use App\Http\Middleware\EnsureInstalled;
 use App\Http\Middleware\EnsureOwner;
+use App\Http\Middleware\SetLocale;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Validation\Rule;
 
 Route::middleware(EnsureInstalled::class)->group(function () {
     Route::get('/setup', [SetupController::class, 'show'])->name('setup.show');
@@ -94,6 +97,11 @@ Route::middleware(EnsureInstalled::class)->group(function () {
             Route::get('/settings', [SettingsController::class, 'edit'])->name('settings.edit');
             Route::put('/settings', [SettingsController::class, 'update'])->name('settings.update');
         });
+        Route::post('/language', function (Request $request) {
+            $request->session()->put('locale', $request->validate(['locale' => ['required', Rule::in(array_keys(SetLocale::LOCALES))]])['locale']);
+
+            return back();
+        })->name('language');
         Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     });
 });

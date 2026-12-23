@@ -20,7 +20,7 @@
     @endif
     <div class="flex flex-wrap items-center justify-between gap-3 print:hidden">
         <div class="flex items-center gap-3">
-            <a href="{{ route('dashboard') }}" class="text-sm text-teal-700 hover:underline">← Dashboard</a>
+            <a href="{{ route('dashboard') }}" class="text-sm text-teal-700 hover:underline">{{ __('← Dashboard') }}</a>
             @if (session('status'))
                 <span role="status" class="rounded-md bg-teal-50 px-3 py-1 text-sm text-teal-800">{{ session('status') }}</span>
             @endif
@@ -29,22 +29,22 @@
             <form method="POST" action="{{ route('bills.print', $bill) }}">
                 @csrf
                 <button class="rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium hover:bg-slate-100">
-                    {{ $bill->print_count ? 'Print a copy' : 'Print' }}
+                    {{ __($bill->print_count ? 'Print a copy' : 'Print') }}
                 </button>
             </form>
             @if ($canReturn)
-                <a href="{{ route('credit-notes.create', $bill) }}" class="rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium hover:bg-slate-100">Return items</a>
+                <a href="{{ route('credit-notes.create', $bill) }}" class="rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium hover:bg-slate-100">{{ __('Return items') }}</a>
             @endif
             @if ($bill->type === \App\Enums\DocumentType::Invoice && ! $bill->cancelled_at)
-                <a href="{{ route('debit-notes.create', $bill) }}" class="rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium hover:bg-slate-100">Add a charge</a>
+                <a href="{{ route('debit-notes.create', $bill) }}" class="rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium hover:bg-slate-100">{{ __('Add a charge') }}</a>
                 @if ($outstanding > 0)
-                    <a href="{{ route('payments.create', ['direction' => 'received', 'bill' => $bill->id]) }}" class="rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium hover:bg-slate-100">Receive payment</a>
+                    <a href="{{ route('payments.create', ['direction' => 'received', 'bill' => $bill->id]) }}" class="rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium hover:bg-slate-100">{{ __('Receive payment') }}</a>
                 @endif
             @endif
             @if ($canCancel)
-                <a href="{{ route('bills.cancel.create', $bill) }}" class="rounded-md border border-red-300 bg-white px-4 py-2 text-sm font-medium text-red-800 hover:bg-red-50">Cancel bill</a>
+                <a href="{{ route('bills.cancel.create', $bill) }}" class="rounded-md border border-red-300 bg-white px-4 py-2 text-sm font-medium text-red-800 hover:bg-red-50">{{ __('Cancel bill') }}</a>
             @endif
-            <a href="{{ route('bills.create') }}" class="rounded-md bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800">+ New bill</a>
+            <a href="{{ route('bills.create') }}" class="rounded-md bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800">{{ __('+ New bill') }}</a>
         </div>
     </div>
 

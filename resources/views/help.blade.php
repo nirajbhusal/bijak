@@ -115,11 +115,12 @@
         <section id="lists">
             <h2>9. {{ $sections['lists'] }}</h2>
             <ul>
-                <li><strong>Items</strong>: save each thing you sell with its price and tax. On a new bill, type the start of the name and pick it, or type or scan its code, and the price and tax fill in. Changing a saved price does not change bills already issued.</li>
+                <li><strong>Items</strong>: save each thing you sell with its price and tax. On a new bill, type the start of the name and pick it, or type or scan its code, and the price and tax fill in. Changing a saved price does not change bills already issued. Selling a saved item lowers its stock and a return raises it; press <strong>Stock</strong> beside an item to enter goods received, or a minus number to correct the count.</li>
                 <li><strong>Customers</strong>: save regular customers. Typing the name on a new bill fills in the PAN and address.</li>
                 <li><strong>Users</strong>: the owner gives each person their own login. A cashier can issue bills, returns, receipts, purchases and challans. Only an owner can cancel bills, void records, make backups, see the activity log, and change users or settings. To stop someone using Bijak, switch their login off; they are never deleted, because their name stays on the records they made.</li>
                 <li><strong>Settings</strong>: the owner can change the address and phone printed on bills, and choose the bill paper: an A4 or A5 sheet, or an 80 mm thermal roll.</li>
                 <li><strong>Digital payments</strong>: when a bill is paid by wallet, QR or card, enter the transaction number from the slip. The Digital payments report lists these bills with the VAT refund figure, ready to export.</li>
+                <li><strong>Language</strong>: the button at the top switches the main screens between English and Nepali. Printed bills and the reports stay in English.</li>
             </ul>
         </section>
 
@@ -132,7 +133,7 @@
                 <li><strong>Cancelled bills</strong>: every cancelled bill with the reason, time and user.</li>
                 <li><strong>Activity log</strong>: every login, bill, print, return, cancellation, backup and IRD delivery.</li>
             </ul>
-            <p>Every report can be downloaded as CSV, Excel, XML or PDF, and the Sales book, Cancelled bills and Activity log also have a Print button.</p>
+            <p>Each bill can also be downloaded as a UBL 2.1 XML file, from the link under the bill, for accounting software that reads that format. Every report can be downloaded as CSV, Excel, XML or PDF, and the Sales book, Cancelled bills and Activity log also have a Print button.</p>
         </section>
 
         <section id="ird">
