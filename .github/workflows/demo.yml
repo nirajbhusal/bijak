@@ -22,12 +22,12 @@ jobs:
         ports: ['5432:5432']
         options: --health-cmd "pg_isready -U bijak" --health-interval 5s --health-timeout 5s --health-retries 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.3'
           extensions: pdo_pgsql, gd, sodium, mbstring
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
       - run: composer install --no-interaction --prefer-dist
@@ -38,7 +38,7 @@ jobs:
   demo:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Build the image and start the demo
         run: APP_DEMO=true docker compose up -d --build
       - name: Wait until it answers
