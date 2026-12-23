@@ -2,7 +2,7 @@
     <a href="{{ route('dashboard') }}" class="text-sm text-teal-700 hover:underline">{{ __('← Dashboard') }}</a>
     <div class="mt-2 flex flex-wrap items-end justify-between gap-3">
         <div>
-            <h1 class="text-2xl font-semibold">{{ __('Backups') }} <span class="text-base font-normal text-slate-500">· ब्याकअप</span></h1>
+            <h1 class="text-2xl font-semibold">{{ __('Backups') }}</h1>
             <p class="mt-1 max-w-2xl text-sm text-slate-600">{{ __('A backup holds every bill, credit note and the activity log. One is made automatically every night. Download a copy regularly and keep it away from this computer, for as long as the law asks you to keep your accounts.') }}</p>
         </div>
         <form method="POST" action="{{ route('backups.store') }}">

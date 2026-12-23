@@ -3,7 +3,7 @@
 @endphp
 <x-layouts.app :title="__('Return items').' — Bijak'">
     <a href="{{ route('bills.show', $bill) }}" class="text-sm text-teal-700 hover:underline">{{ __('← Bill #:n', ['n' => $bill->number]) }}</a>
-    <h1 class="mt-2 text-2xl font-semibold">{{ __('Return items') }} <span class="text-base font-normal text-slate-500">· क्रेडिट नोट</span></h1>
+    <h1 class="mt-2 text-2xl font-semibold">{{ __('Return items') }}</h1>
     <p class="mt-1 text-slate-600">
         {{ __('Against bill #:n of :date BS', ['n' => $bill->number, 'date' => $bill->issued_on_bs]) }} · {{ $bill->buyer_name ?: __('Cash customer') }} · Rs {{ number_format((float) $bill->total_amount, 2) }}
     </p>

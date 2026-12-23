@@ -1,7 +1,7 @@
 <x-layouts.app :title="__('Purchases').' — Bijak'">
     <a href="{{ route('dashboard') }}" class="text-sm text-teal-700 hover:underline">{{ __('← Dashboard') }}</a>
     <div class="mt-2 flex flex-wrap items-center justify-between gap-3">
-        <h1 class="text-2xl font-semibold">{{ __('Purchases') }} <span class="text-base font-normal text-slate-500">· खरिद</span></h1>
+        <h1 class="text-2xl font-semibold">{{ __('Purchases') }}</h1>
         <div class="flex flex-wrap gap-2">
             <a href="{{ route('reports.purchase-book') }}" class="rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium hover:bg-slate-100">{{ __('Purchase book') }}</a>
             <a href="{{ route('purchases.create') }}" class="rounded-md bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800">{{ __('+ Enter a purchase') }}</a>

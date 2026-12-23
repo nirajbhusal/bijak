@@ -2,7 +2,7 @@
     <div class="flex flex-wrap items-end justify-between gap-3">
         <div>
             <a href="{{ route('dashboard') }}" class="text-sm text-teal-700 hover:underline print:hidden">{{ __('← Dashboard') }}</a>
-            <h1 class="mt-2 text-2xl font-semibold">{{ __('Cancelled bills') }} <span class="text-base font-normal text-slate-500">· रद्द गरिएका बिल</span></h1>
+            <h1 class="mt-2 text-2xl font-semibold">{{ __('Cancelled bills') }}</h1>
         </div>
         <div class="flex flex-wrap items-center gap-2"><x-export-links route="reports.cancelled-bills" />
         <button type="button" onclick="window.print()" class="rounded-md bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800 print:hidden">{{ __('Print') }}</button></div>

@@ -1,6 +1,6 @@
 <x-layouts.app :title="__('Enter a purchase').' — Bijak'">
     <a href="{{ route('purchases.index') }}" class="text-sm text-teal-700 hover:underline">{{ __('← Purchases') }}</a>
-    <h1 class="mt-2 text-2xl font-semibold">{{ __('Enter a purchase') }} <span class="text-base font-normal text-slate-500">· खरिद विवरण</span></h1>
+    <h1 class="mt-2 text-2xl font-semibold">{{ __('Enter a purchase') }}</h1>
     <p class="mt-1 text-sm text-slate-600">{{ __('Copy the figures from the supplier’s bill.') }}</p>
     <form method="POST" action="{{ route('purchases.store') }}" class="mt-6 grid max-w-2xl gap-4 sm:grid-cols-2">
         @csrf

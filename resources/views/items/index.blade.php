@@ -1,7 +1,7 @@
 @php($input = 'mt-1 block w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-base')
 <x-layouts.app :title="__('Items').' — Bijak'">
     <a href="{{ route('dashboard') }}" class="text-sm text-teal-700 hover:underline">{{ __('← Dashboard') }}</a>
-    <h1 class="mt-2 text-2xl font-semibold">{{ __('Items') }} <span class="text-base font-normal text-slate-500">· सामानको सूची</span></h1>
+    <h1 class="mt-2 text-2xl font-semibold">{{ __('Items') }}</h1>
     <p class="mt-1 max-w-2xl text-sm text-slate-600">{{ __('Save what you sell once. On a new bill, start typing the name, or type or scan the code, and the price and tax fill in. Selling a saved item lowers its stock and a return raises it; use “Stock” to record goods received or to correct the count.') }}</p>
     @if ($errors->stock->any())
         <p role="alert" class="mt-4 rounded-md bg-red-50 px-4 py-3 text-sm text-red-800">{{ $errors->stock->first() }}</p>

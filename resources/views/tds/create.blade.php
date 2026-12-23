@@ -1,7 +1,7 @@
 @php($input = 'mt-1 block w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-base')
 <x-layouts.app :title="__('New TDS certificate').' — Bijak'">
     <a href="{{ route('tds.index') }}" class="text-sm text-teal-700 hover:underline">{{ __('← TDS certificates') }}</a>
-    <h1 class="mt-2 text-2xl font-semibold">{{ __('New TDS certificate') }} <span class="text-base font-normal text-slate-500">· करकट्टी प्रमाणपत्र</span></h1>
+    <h1 class="mt-2 text-2xl font-semibold">{{ __('New TDS certificate') }}</h1>
     <p class="mt-1 max-w-2xl text-sm text-slate-600">{{ __('For tax you held back from a payment. The rate shown for each kind of payment is only a starting point; rates change and depend on who is paid, so check it and change it if needed.') }}</p>
     <form method="POST" action="{{ route('tds.store') }}" class="mt-6 grid max-w-2xl gap-4 sm:grid-cols-2">
         @csrf

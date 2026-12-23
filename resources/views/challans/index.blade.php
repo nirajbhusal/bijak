@@ -1,7 +1,7 @@
 <x-layouts.app :title="__('Challans').' — Bijak'">
     <a href="{{ route('dashboard') }}" class="text-sm text-teal-700 hover:underline">{{ __('← Dashboard') }}</a>
     <div class="mt-2 flex flex-wrap items-center justify-between gap-3">
-        <h1 class="text-2xl font-semibold">{{ __('Challans') }} <span class="text-base font-normal text-slate-500">· चलान</span></h1>
+        <h1 class="text-2xl font-semibold">{{ __('Challans') }}</h1>
         <a href="{{ route('challans.create') }}" class="rounded-md bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800">{{ __('+ New challan') }}</a>
     </div>
     @if ($challans->isEmpty())

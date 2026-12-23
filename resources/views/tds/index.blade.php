@@ -1,7 +1,7 @@
 <x-layouts.app :title="__('TDS certificates').' — Bijak'">
     <a href="{{ route('dashboard') }}" class="text-sm text-teal-700 hover:underline">{{ __('← Dashboard') }}</a>
     <div class="mt-2 flex flex-wrap items-center justify-between gap-3">
-        <h1 class="text-2xl font-semibold">{{ __('TDS certificates') }} <span class="text-base font-normal text-slate-500">· करकट्टी प्रमाणपत्र</span></h1>
+        <h1 class="text-2xl font-semibold">{{ __('TDS certificates') }}</h1>
         <div class="flex flex-wrap items-center gap-2">
             <x-export-links route="tds.index" />
             <a href="{{ route('tds.create') }}" class="rounded-md bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800">{{ __('+ New certificate') }}</a>

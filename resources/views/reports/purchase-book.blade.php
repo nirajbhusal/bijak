@@ -15,7 +15,7 @@
         </div>
     </div>
     <div class="mt-6 text-center">
-        <h1 class="text-xl font-semibold">{{ __('Purchase Book') }} <span class="text-base font-normal text-slate-500">· खरिद खाता</span></h1>
+        <h1 class="text-xl font-semibold">{{ __('Purchase Book') }}</h1>
         <p class="mt-1 text-sm">{{ __('Name of firm:') }} <strong>{{ $business->name }}</strong> · PAN: <strong>{{ $business->pan }}</strong></p>
         <p class="text-sm">{{ __('Month') }} <strong>{{ substr($month, 5) }}</strong>, {{ __('year') }} <strong>{{ substr($month, 0, 4) }}</strong> BS</p>
     </div>

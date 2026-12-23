@@ -1,6 +1,6 @@
 <x-layouts.app :title="__('Settings').' — Bijak'">
     <a href="{{ route('dashboard') }}" class="text-sm text-teal-700 hover:underline">{{ __('← Dashboard') }}</a>
-    <h1 class="mt-2 text-2xl font-semibold">{{ __('Settings') }} <span class="text-base font-normal text-slate-500">· सेटिङ</span></h1>
+    <h1 class="mt-2 text-2xl font-semibold">{{ __('Settings') }}</h1>
     @if (session('status'))
         <p role="status" class="mt-4 rounded-md bg-teal-50 px-4 py-3 text-sm text-teal-800">{{ session('status') }}</p>
     @endif

@@ -1,7 +1,7 @@
 @php($input = 'mt-1 block w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-base')
 <x-layouts.app :title="__('New challan').' — Bijak'">
     <a href="{{ route('challans.index') }}" class="text-sm text-teal-700 hover:underline">{{ __('← Challans') }}</a>
-    <h1 class="mt-2 text-2xl font-semibold">{{ __('New challan') }} <span class="text-base font-normal text-slate-500">· चलान</span></h1>
+    <h1 class="mt-2 text-2xl font-semibold">{{ __('New challan') }}</h1>
     <p class="mt-1 max-w-2xl text-sm text-slate-600">{{ __('A challan travels with goods that leave before their bill is issued. It lists what was sent, without prices. It is not a bill: issue the bill separately.') }}</p>
     <form method="POST" action="{{ route('challans.store') }}" class="mt-6 flex max-w-3xl flex-col gap-5">
         @csrf

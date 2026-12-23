@@ -1,7 +1,7 @@
 @php($input = 'mt-1 block w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-base')
 <x-layouts.app :title="__('Users').' — Bijak'">
     <a href="{{ route('dashboard') }}" class="text-sm text-teal-700 hover:underline">{{ __('← Dashboard') }}</a>
-    <h1 class="mt-2 text-2xl font-semibold">{{ __('Users') }} <span class="text-base font-normal text-slate-500">· प्रयोगकर्ता</span></h1>
+    <h1 class="mt-2 text-2xl font-semibold">{{ __('Users') }}</h1>
     <p class="mt-1 max-w-2xl text-sm text-slate-600">{{ __('Give each person their own login, so the records show who did what. A cashier can issue bills, returns, receipts, purchases and challans. Only an owner can cancel bills, void records, make backups, see the activity log, and change users or settings.') }}</p>
     @if (session('status'))
         <p role="status" class="mt-4 rounded-md bg-teal-50 px-4 py-3 text-sm text-teal-800">{{ session('status') }}</p>

@@ -2,7 +2,7 @@
     <div class="flex flex-wrap items-end justify-between gap-3">
         <div>
             <a href="{{ route('dashboard') }}" class="text-sm text-teal-700 hover:underline">{{ __('← Dashboard') }}</a>
-            <h1 class="mt-2 text-2xl font-semibold">{{ __('Sales register') }} <span class="text-base font-normal text-slate-500">· बिक्री खाता</span></h1>
+            <h1 class="mt-2 text-2xl font-semibold">{{ __('Sales register') }}</h1>
             <p class="mt-1 text-sm text-slate-600">{{ __('One row per bill, in the column layout the IRD asks billing software to show. Rows cannot be edited.') }}</p>
         </div>
         <div class="flex flex-wrap items-end gap-3">

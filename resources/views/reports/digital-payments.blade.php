@@ -12,7 +12,7 @@
             <x-export-links route="reports.digital-payments" :params="['month' => $month]" />
         </div>
     </div>
-    <h1 class="mt-4 text-2xl font-semibold">{{ __('Digital payments') }} <span class="text-base font-normal text-slate-500">· विद्युतीय भुक्तानी</span></h1>
+    <h1 class="mt-4 text-2xl font-semibold">{{ __('Digital payments') }}</h1>
     <p class="mt-1 max-w-3xl text-sm text-slate-600">{{ __('Bills paid by wallet, QR or card where a transaction number was entered, in the fields the e-billing procedure lists for the VAT refund on digital payments (Annex 8). Bijak keeps this data and lets you export it; it does not send it to the payment provider.') }}</p>
     <div class="relative mt-6 overflow-x-auto rounded-lg border border-slate-200 bg-white" tabindex="0" role="region" aria-label="{{ __('Digital payments table') }}">
         <table class="w-full whitespace-nowrap text-sm">
