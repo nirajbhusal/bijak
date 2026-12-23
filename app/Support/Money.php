@@ -44,4 +44,42 @@ final class Money
     {
         return sprintf('%d.%03d', intdiv($thousandths, 1000), $thousandths % 1000);
     }
+
+    /**
+     * Spell an amount in paisa the way a Nepali bill writes it, e.g. "Six thousand fifty-six rupees and eighty paisa only".
+     */
+    public static function inWords(int $paisa): string
+    {
+        $rupees = intdiv(abs($paisa), 100);
+        $rest = abs($paisa) % 100;
+        $words = self::numberInWords($rupees).' '.($rupees === 1 ? 'rupee' : 'rupees');
+        if ($rest > 0) {
+            $words .= ' and '.self::numberInWords($rest).' paisa';
+        }
+
+        return ucfirst($words).' only';
+    }
+
+    private static function numberInWords(int $number): string
+    {
+        $small = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve',
+            'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+        $tens = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+
+        if ($number < 20) {
+            return $small[$number];
+        }
+        if ($number < 100) {
+            return $tens[intdiv($number, 10)].($number % 10 ? '-'.$small[$number % 10] : '');
+        }
+        foreach ([10000000 => 'crore', 100000 => 'lakh', 1000 => 'thousand', 100 => 'hundred'] as $size => $name) {
+            if ($number >= $size) {
+                $remainder = $number % $size;
+
+                return self::numberInWords(intdiv($number, $size)).' '.$name.($remainder ? ' '.self::numberInWords($remainder) : '');
+            }
+        }
+
+        return '';
+    }
 }

@@ -10,6 +10,8 @@ use App\Services\Cbms\CbmsSyncer;
 use App\Services\Cbms\HttpCbmsGateway;
 use App\Services\CreditNoteIssuer;
 use App\Services\DocumentIssuer;
+use App\Support\FiscalYear;
+use App\Support\Money;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\Http;
@@ -176,5 +178,45 @@ class ComplianceTest extends TestCase
         $this->assertDatabaseHas('audit_logs', ['action' => 'login.failed', 'user_id' => null]);
         $this->assertDatabaseHas('audit_logs', ['action' => 'login', 'user_id' => $this->owner->id]);
         $this->assertDatabaseHas('audit_logs', ['action' => 'logout', 'user_id' => $this->owner->id]);
+    }
+
+    public function test_bill_shows_the_amount_in_words_and_a_signature_line(): void
+    {
+        $bill = $this->bill('2680.00', 'Ram');
+
+        $this->actingAs($this->owner)->get(route('bills.show', $bill))
+            ->assertOk()
+            ->assertSee('Six thousand fifty-six rupees and eighty paisa only')
+            ->assertSee('Authorized Signature');
+    }
+
+    public function test_amounts_are_spelled_with_lakh_and_crore(): void
+    {
+        $this->assertSame('One crore twenty-three lakh forty-five thousand six hundred seventy-eight rupees only', Money::inWords(1234567800));
+        $this->assertSame('One rupee and five paisa only', Money::inWords(105));
+        $this->assertSame('Zero rupees only', Money::inWords(0));
+    }
+
+    public function test_sales_book_totals_one_bs_month(): void
+    {
+        $this->bill('1000.00');
+        $this->bill('500.00');
+        $month = substr(FiscalYear::toBs(now()), 0, 7);
+
+        $this->actingAs($this->owner)->get(route('reports.sales-book', ['month' => $month]))
+            ->assertOk()
+            ->assertSee('Himal Hardware')
+            ->assertSeeInOrder(['Total amount', '3000.00', '390.00']);
+        $this->get(route('reports.sales-book', ['month' => '2070-01']))->assertOk()->assertSee('No bills in 2070-01');
+    }
+
+    public function test_activity_log_report_lists_only_this_business(): void
+    {
+        $this->bill();
+        $other = Business::create(['name' => 'Other Shop', 'pan' => '111222333', 'category' => 'retail']);
+        $stranger = User::factory()->create(['business_id' => $other->id]);
+
+        $this->actingAs($this->owner)->get(route('reports.activity'))->assertOk()->assertSee('Document #');
+        $this->actingAs($stranger)->get(route('reports.activity'))->assertOk()->assertSee('Nothing recorded yet.');
     }
 }

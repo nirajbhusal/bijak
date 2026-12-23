@@ -28,6 +28,8 @@
         <a href="{{ route('bills.create') }}" class="rounded-md bg-teal-700 px-5 py-3 text-base font-semibold text-white hover:bg-teal-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2">+ New bill</a>
         <a href="{{ route('bills.index') }}" class="rounded-md border border-slate-300 bg-white px-5 py-3 text-base font-medium hover:bg-slate-100">All bills</a>
         <a href="{{ route('reports.sales-register') }}" class="rounded-md border border-slate-300 bg-white px-5 py-3 text-base font-medium hover:bg-slate-100">Sales register</a>
+        <a href="{{ route('reports.sales-book') }}" class="rounded-md border border-slate-300 bg-white px-5 py-3 text-base font-medium hover:bg-slate-100">Sales book</a>
+        <a href="{{ route('reports.activity') }}" class="rounded-md border border-slate-300 bg-white px-5 py-3 text-base font-medium hover:bg-slate-100">Activity log</a>
     </div>
 
     @if ($recentBills->isNotEmpty())

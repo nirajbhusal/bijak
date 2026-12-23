@@ -153,7 +153,13 @@
             <tr><th scope="row">No editing or deleting of issued bills</th><td><span class="pill ok">Built</span></td><td>Enforced by the database, not only the application.</td></tr>
             <tr><th scope="row">Activity log</th><td><span class="pill ok">Built</span></td><td>Tamper-evident; covers logins, bills, prints, returns and IRD delivery.</td></tr>
             <tr><th scope="row">Reprints marked as copies</th><td><span class="pill ok">Built</span></td><td>With print count, time and user.</td></tr>
-            <tr><th scope="row">Sales register in the IRD layout</th><td><span class="pill part">Partly</span></td><td>Built from the column list of the 2074 procedure; to be checked against the current annex.</td></tr>
+            <tr><th scope="row">Sales register in the IRD layout (Annex 5)</th><td><span class="pill ok">Built</span></td><td>All twenty fields of Annex 5 of the 2074 procedure, on screen and as CSV.</td></tr>
+            <tr><th scope="row">Bill and Sales Book formats (Annex 6)</th><td><span class="pill part">Partly</span></td><td>Amount in words, signature line and the monthly Sales Book are built. Buyer address and the abbreviated tax invoice title are not.</td></tr>
+            <tr><th scope="row">Activity log report on screen and in print</th><td><span class="pill ok">Built</span></td><td></td></tr>
+            <tr><th scope="row">Export to Excel, XML and PDF</th><td><span class="pill part">Partly</span></td><td>CSV download and browser print only.</td></tr>
+            <tr><th scope="row">Backup and restore from inside the software</th><td><span class="pill no">Not yet</span></td><td>Backups are taken with database tools for now.</td></tr>
+            <tr><th scope="row">User manual and built-in help</th><td><span class="pill no">Not yet</span></td><td></td></tr>
+            <tr><th scope="row">Digital payment VAT refund data (Annex 8)</th><td><span class="pill no">Not yet</span></td><td></td></tr>
             <tr><th scope="row">Automatic reporting to CBMS</th><td><span class="pill part">Partly</span></td><td>Queue, retry and offline handling are built. Not yet run against the IRD test server.</td></tr>
             <tr><th scope="row">Reporting to VCTS</th><td><span class="pill no">Not yet</span></td><td></td></tr>
             <tr><th scope="row">UBL and iXBRL formats</th><td><span class="pill no">Not yet</span></td><td>Waiting for the published profile.</td></tr>
@@ -161,7 +167,7 @@
           </tbody>
         </table>
       </div>
-      <p class="note">The official text of the current procedure and its technical annexes was not available while this was built, so every item still has to be checked against it clause by clause.</p>
+      <p class="note">Checked against the text of the Electronic Billing Procedure, 2074 (fourth amendment). The procedure reported to have replaced it, and the new draft, have not been checked yet.</p>
     </div>
   </section>
 
@@ -211,7 +217,7 @@ php artisan serve</code></pre>
         <div class="card"><h3>Built</h3><ul class="checks done">
             <li>Invoices and credit notes</li>
             <li>Immutable records, gapless numbering, activity log</li>
-            <li>Sales register with CSV export</li>
+            <li>Sales register, monthly Sales Book and activity log report</li>
             <li>Offline queue for the central billing system</li>
             <li>Setup by business type, login, dashboard</li>
             <li>One-command Docker install and demo mode</li>

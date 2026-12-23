@@ -1,9 +1,11 @@
 <?php
 
+use App\Http\Controllers\ActivityLogController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BillController;
 use App\Http\Controllers\CreditNoteController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\SalesBookController;
 use App\Http\Controllers\SalesRegisterController;
 use App\Http\Controllers\SetupController;
 use App\Http\Middleware\EnsureInstalled;
@@ -28,6 +30,8 @@ Route::middleware(EnsureInstalled::class)->group(function () {
         Route::get('/bills/{bill}/credit-note', [CreditNoteController::class, 'create'])->name('credit-notes.create')->whereNumber('bill');
         Route::post('/bills/{bill}/credit-note', [CreditNoteController::class, 'store'])->name('credit-notes.store')->whereNumber('bill');
         Route::get('/reports/sales-register', SalesRegisterController::class)->name('reports.sales-register');
+        Route::get('/reports/sales-book', SalesBookController::class)->name('reports.sales-book');
+        Route::get('/reports/activity', ActivityLogController::class)->name('reports.activity');
         Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     });
 });

@@ -39,9 +39,9 @@
 
         <dl class="mt-6 grid grid-cols-2 gap-x-6 gap-y-1 text-sm">
             <div><dt class="inline text-slate-600">{{ $noun }} no:</dt> <dd class="inline font-medium">{{ $bill->number }}</dd></div>
-            <div class="text-right"><dt class="inline text-slate-600">Date:</dt> <dd class="inline font-medium">{{ $bill->issued_on_bs }} BS</dd> <span class="text-slate-500">({{ $bill->issued_on->format('Y-m-d') }})</span></div>
+            <div class="text-right"><dt class="inline text-slate-600">Transaction date:</dt> <dd class="inline font-medium">{{ $bill->issued_on_bs }} BS</dd> <span class="text-slate-500">({{ $bill->issued_on->format('Y-m-d') }})</span></div>
             <div><dt class="inline text-slate-600">Customer:</dt> <dd class="inline">{{ $bill->buyer_name ?: 'Cash customer' }}</dd></div>
-            <div class="text-right"><dt class="inline text-slate-600">Fiscal year:</dt> <dd class="inline">{{ $bill->fiscal_year }}</dd></div>
+            <div class="text-right"><dt class="inline text-slate-600">Issue date:</dt> <dd class="inline">{{ $bill->issued_on_bs }} BS</dd> <span class="text-slate-500">· FY {{ $bill->fiscal_year }}</span></div>
             @if ($isCreditNote)
                 <div><dt class="inline text-slate-600">Against bill no:</dt> <dd class="inline font-medium">{{ $bill->reference->number }}</dd> <span class="text-slate-500">({{ $bill->reference->issued_on_bs }} BS)</span></div>
                 <div class="text-right"><dt class="inline text-slate-600">Reason:</dt> <dd class="inline">{{ $bill->reason }}</dd></div>
@@ -78,6 +78,7 @@
         </table>
 
         <dl class="ml-auto mt-4 flex w-full max-w-xs flex-col gap-1 border-t border-slate-300 pt-3 text-sm">
+            <div class="flex justify-between"><dt class="text-slate-600">Discount</dt><dd class="tabular-nums">{{ $money($bill->discount_amount) }}</dd></div>
             @if ($bill->business->vat_registered)
                 <div class="flex justify-between"><dt class="text-slate-600">Taxable amount</dt><dd class="tabular-nums">{{ $money($bill->taxable_amount) }}</dd></div>
                 <div class="flex justify-between"><dt class="text-slate-600">Non-taxable amount</dt><dd class="tabular-nums">{{ $money($bill->nonTaxableAmount()) }}</dd></div>
@@ -85,6 +86,9 @@
             @endif
             <div class="flex justify-between text-base font-semibold"><dt>Total Rs</dt><dd class="tabular-nums">{{ $money($bill->total_amount) }}</dd></div>
         </dl>
+
+        <p class="mt-4 text-sm"><span class="text-slate-600">In words:</span> {{ \App\Support\Money::inWords(\App\Support\Money::toPaisa($bill->total_amount)) }}</p>
+        <p class="mt-12 ml-auto w-48 border-t border-slate-400 pt-1 text-center text-sm text-slate-600">Authorized Signature</p>
 
         @if ($isCreditNote)
             <p class="mt-6 text-sm print:hidden"><a href="{{ route('bills.show', $bill->reference) }}" class="text-teal-700 hover:underline">View original bill #{{ $bill->reference->number }}</a></p>
