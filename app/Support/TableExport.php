@@ -3,13 +3,15 @@
 namespace App\Support;
 
 use Illuminate\Http\Response;
+use Illuminate\Support\Facades\File;
+use Mpdf\Mpdf;
 use RuntimeException;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 use ZipArchive;
 
 /**
  * Sends a report table as a CSV, Excel, XML or PDF download, as the e-billing procedure asks.
- * Everything is written by hand so that no extra package is needed.
+ * CSV, Excel and XML are written by hand; PDF uses mPDF so that Nepali text is drawn correctly.
  */
 class TableExport
 {
@@ -108,89 +110,34 @@ class TableExport
     }
 
     /**
-     * A plain table on landscape A4. The built-in PDF fonts cover Latin text only,
-     * so characters outside it (Devanagari names, for example) print as "?".
+     * A landscape A4 table with the header repeated on every page. Nepali text is shaped properly.
      *
      * @param  list<string>  $headers
      * @param  list<list<string>>  $rows
      */
     public static function pdf(string $title, array $headers, array $rows): string
     {
-        $latin = fn (string $text): string => str_replace(['\\', '(', ')'], ['\\\\', '\\(', '\\)'], mb_convert_encoding($text, 'Windows-1252', 'UTF-8'));
-        $pageWidth = 842;
-        $pageHeight = 595;
-        $margin = 28;
-        $columns = max(1, count($headers));
+        $temp = storage_path('framework/cache/mpdf');
+        File::ensureDirectoryExists($temp);
+        $pdf = new Mpdf([
+            'format' => 'A4-L', 'tempDir' => $temp, 'default_font' => 'freesans',
+            'margin_left' => 8, 'margin_right' => 8, 'margin_top' => 10, 'margin_bottom' => 12,
+        ]);
+        $pdf->autoScriptToLang = true;
+        $pdf->autoLangToFont = true;
+        $pdf->shrink_tables_to_fit = 2.5;
+        $pdf->SetTitle($title);
+        $pdf->SetCreator('Bijak');
+        $pdf->SetFooter('{PAGENO} / {nbpg}');
 
-        // Share the width by how long each column's content is, within sensible limits.
-        $lengths = array_map(fn (string $header): int => mb_strlen($header), $headers);
-        foreach ($rows as $row) {
-            foreach ($row as $index => $value) {
-                $lengths[$index] = min(40, max($lengths[$index] ?? 0, mb_strlen($value)));
-            }
-        }
-        $usable = $pageWidth - 2 * $margin;
-        $total = max(1, array_sum($lengths) + 2 * $columns);
-        // Shrink the type on wide tables until every column fits its longest value.
-        $size = max(4.5, min(8, round($usable / ($total * 0.56), 1)));
-        $charWidth = $size * 0.56;
-        $lineHeight = $size + 5;
-        $widths = array_map(fn (int $length): float => ($length + 2) / $total * $usable, $lengths);
+        $cell = fn (string $tag, string $value): string => "<{$tag}".(preg_match('/^-?[\d,]+\.\d{2}$/', $value) ? ' align="right"' : '').'>'.e($value)."</{$tag}>";
+        $row = fn (string $tag, array $values): string => '<tr>'.implode('', array_map(fn ($value): string => $cell($tag, (string) $value), $values)).'</tr>';
 
-        $line = function (array $cells, float $y, string $font) use ($widths, $margin, $size, $charWidth, $latin): string {
-            $x = $margin;
-            $out = '';
-            foreach ($cells as $index => $value) {
-                $fits = max(1, (int) floor($widths[$index] / $charWidth) - 1);
-                $text = mb_strlen($value) > $fits ? mb_substr($value, 0, max(1, $fits - 1)).'.' : $value;
-                $out .= sprintf("BT /%s %s Tf %.2f %.2f Td (%s) Tj ET\n", $font, $size, $x, $y, $latin($text));
-                $x += $widths[$index];
-            }
+        $pdf->WriteHTML('<style>h1{font-size:12pt;margin:0 0 6pt}table{border-collapse:collapse;width:100%;font-size:8pt}'
+            .'th{background:#e2e8f0;text-align:left}th,td{border:0.2mm solid #94a3b8;padding:1.2mm 1.5mm}</style>'
+            .'<h1>'.e($title).'</h1><table><thead>'.$row('th', $headers).'</thead><tbody>'
+            .implode('', array_map(fn (array $values): string => $row('td', $values), $rows)).'</tbody></table>');
 
-            return $out;
-        };
-
-        $perPage = (int) floor(($pageHeight - 2 * $margin - 40) / $lineHeight);
-        $chunks = array_chunk($rows, max(1, $perPage)) ?: [[]];
-        $streams = [];
-        foreach ($chunks as $number => $chunk) {
-            $y = $pageHeight - $margin - 12;
-            $stream = sprintf("BT /F2 12 Tf %d %.2f Td (%s) Tj ET\n", $margin, $y, $latin($title));
-            $stream .= sprintf("BT /F1 7 Tf %d %.2f Td (%s) Tj ET\n", $pageWidth - $margin - 60, $y, 'Page '.($number + 1).' of '.count($chunks));
-            $y -= 24;
-            $stream .= $line($headers, $y, 'F2');
-            $stream .= sprintf("%d %.2f m %d %.2f l S\n", $margin, $y - 4, $pageWidth - $margin, $y - 4);
-            foreach ($chunk as $row) {
-                $y -= $lineHeight;
-                $stream .= $line($row, $y, 'F1');
-            }
-            $streams[] = $stream;
-        }
-
-        // Objects: 1 catalog, 2 pages, 3 and 4 fonts, then a page and its content stream for each page.
-        $objects = [1 => '<< /Type /Catalog /Pages 2 0 R >>', 3 => '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>', 4 => '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>'];
-        $kids = [];
-        foreach ($streams as $index => $stream) {
-            $page = 5 + $index * 2;
-            $kids[] = "{$page} 0 R";
-            $objects[$page] = "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 {$pageWidth} {$pageHeight}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ".($page + 1).' 0 R >>';
-            $objects[$page + 1] = '<< /Length '.strlen($stream)." >>\nstream\n{$stream}endstream";
-        }
-        $objects[2] = '<< /Type /Pages /Kids ['.implode(' ', $kids).'] /Count '.count($kids).' >>';
-        ksort($objects);
-
-        $pdf = "%PDF-1.4\n";
-        $offsets = [];
-        foreach ($objects as $id => $body) {
-            $offsets[$id] = strlen($pdf);
-            $pdf .= "{$id} 0 obj\n{$body}\nendobj\n";
-        }
-        $start = strlen($pdf);
-        $pdf .= 'xref'."\n".'0 '.(count($objects) + 1)."\n0000000000 65535 f \n";
-        foreach ($offsets as $offset) {
-            $pdf .= sprintf("%010d 00000 n \n", $offset);
-        }
-
-        return $pdf.'trailer'."\n".'<< /Size '.(count($objects) + 1).' /Root 1 0 R >>'."\nstartxref\n{$start}\n%%EOF\n";
+        return $pdf->Output('', 'S');
     }
 }

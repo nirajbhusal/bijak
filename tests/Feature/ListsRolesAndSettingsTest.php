@@ -9,6 +9,7 @@ use App\Models\Party;
 use App\Models\User;
 use App\Services\DocumentIssuer;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
 class ListsRolesAndSettingsTest extends TestCase
@@ -45,7 +46,33 @@ class ListsRolesAndSettingsTest extends TestCase
         $this->assertSame('85.50', $item->fresh()->price);
 
         $this->delete(route('items.destroy', $item))->assertRedirect();
-        $this->assertSame(0, Item::count());
+        $this->assertFalse($item->fresh()->active);
+        $this->get(route('items.index'))->assertDontSee('Masala tea');
+        $this->get(route('bills.create'))->assertDontSee('8901');
+    }
+
+    public function test_stock_falls_on_a_sale_rises_on_a_return_and_can_be_received_or_corrected(): void
+    {
+        $item = Item::create(['business_id' => $this->owner->business_id, 'name' => 'Cake', 'price' => '240', 'tax_category' => 'taxable']);
+        $onHand = fn (): string => (string) $item->stockMovements()->sum('quantity');
+
+        $this->actingAs($this->cashier)->post(route('items.stock', $item), ['quantity' => '10', 'note' => 'Opening'])->assertSessionHasNoErrors();
+        $this->post(route('items.stock', $item), ['quantity' => '0'])->assertSessionHasErrorsIn('stock', 'quantity');
+        $this->post(route('bills.store'), ['payment_mode' => 'cash', 'lines' => [
+            ['description' => ' cake ', 'quantity' => '3', 'rate' => '240', 'tax_category' => 'taxable'],
+            ['description' => 'Something unsaved', 'quantity' => '5', 'rate' => '10', 'tax_category' => 'taxable'],
+        ]])->assertRedirect();
+        $this->assertSame('7.000', $onHand());
+
+        $bill = Document::sole();
+        $this->post(route('credit-notes.store', $bill), ['reason' => 'Stale', 'quantities' => [$bill->lines[0]->id => '1']])->assertSessionHasNoErrors();
+        $this->assertSame('8.000', $onHand());
+        $this->post(route('items.stock', $item), ['quantity' => '-0.5', 'note' => 'Broken'])->assertSessionHasNoErrors();
+        $this->assertSame('7.500', $onHand());
+        $this->get(route('items.index'))->assertOk()->assertSee('7.5');
+
+        $this->expectExceptionMessage('bijak:');
+        DB::table('stock_movements')->where('item_id', $item->id)->update(['quantity' => '99']);
     }
 
     public function test_saved_customers_can_be_added_and_removed_without_touching_old_bills(): void

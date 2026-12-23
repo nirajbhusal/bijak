@@ -68,6 +68,7 @@ Route::middleware(EnsureInstalled::class)->group(function () {
         Route::get('/items', [ItemController::class, 'index'])->name('items.index');
         Route::post('/items', [ItemController::class, 'store'])->name('items.store');
         Route::put('/items/{item}', [ItemController::class, 'update'])->name('items.update')->whereNumber('item');
+        Route::post('/items/{item}/stock', [ItemController::class, 'stock'])->name('items.stock')->whereNumber('item');
         Route::get('/customers', [CustomerController::class, 'index'])->name('customers.index');
         Route::post('/customers', [CustomerController::class, 'store'])->name('customers.store');
         Route::put('/customers/{customer}', [CustomerController::class, 'update'])->name('customers.update')->whereNumber('customer');

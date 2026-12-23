@@ -132,7 +132,7 @@
                 <li><strong>Cancelled bills</strong>: every cancelled bill with the reason, time and user.</li>
                 <li><strong>Activity log</strong>: every login, bill, print, return, cancellation, backup and IRD delivery.</li>
             </ul>
-            <p>Every report can be downloaded as CSV, Excel, XML or PDF, and the Sales book, Cancelled bills and Activity log also have a Print button. The downloaded PDF shows English letters and numbers only; if your customer names are in Nepali, print the report or use the Excel file instead.</p>
+            <p>Every report can be downloaded as CSV, Excel, XML or PDF, and the Sales book, Cancelled bills and Activity log also have a Print button.</p>
         </section>
 
         <section id="ird">

@@ -6,6 +6,7 @@ use App\Enums\DocumentType;
 use App\Enums\TaxCategory;
 use App\Models\Business;
 use App\Models\Document;
+use App\Models\StockMovement;
 use App\Support\FiscalYear;
 use App\Support\Money;
 use Illuminate\Support\Facades\DB;
@@ -152,6 +153,20 @@ class DocumentIssuer
                 'issued_at' => $now,
             ]);
             $document->lines()->createMany($rows);
+
+            // Selling a saved item takes it out of stock; a credit note puts it back.
+            $direction = match ($type) {
+                DocumentType::Invoice => -1, DocumentType::CreditNote => 1, default => 0
+            };
+            foreach ($direction === 0 ? [] : $rows as $row) {
+                if ($row['item_id'] !== null) {
+                    StockMovement::create([
+                        'business_id' => $business->id, 'item_id' => $row['item_id'], 'document_id' => $document->id,
+                        'quantity' => Money::formatQuantity($direction * Money::scale((string) $row['quantity'], 3)),
+                        'kind' => $direction < 0 ? 'sale' : 'return', 'created_by' => $input['issued_by'] ?? null, 'created_at' => $now,
+                    ]);
+                }
+            }
 
             $this->audit->record("{$type->value}.issued", $document, [
                 'fiscal_year' => $fiscalYear, 'number' => $number, 'total' => Money::format($total),

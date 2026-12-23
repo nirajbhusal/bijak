@@ -2,7 +2,10 @@
 <x-layouts.app title="Items — Bijak">
     <a href="{{ route('dashboard') }}" class="text-sm text-teal-700 hover:underline">← Dashboard</a>
     <h1 class="mt-2 text-2xl font-semibold">Items <span class="text-base font-normal text-slate-500">· सामानको सूची</span></h1>
-    <p class="mt-1 max-w-2xl text-sm text-slate-600">Save what you sell once. On a new bill, start typing the name, or type or scan the code, and the price and tax fill in.</p>
+    <p class="mt-1 max-w-2xl text-sm text-slate-600">Save what you sell once. On a new bill, start typing the name, or type or scan the code, and the price and tax fill in. Selling a saved item lowers its stock and a return raises it; use <strong>Stock</strong> to record goods received or to correct the count.</p>
+    @if ($errors->stock->any())
+        <p role="alert" class="mt-4 rounded-md bg-red-50 px-4 py-3 text-sm text-red-800">{{ $errors->stock->first() }}</p>
+    @endif
     @if (session('status'))
         <p role="status" class="mt-4 rounded-md bg-teal-50 px-4 py-3 text-sm text-teal-800">{{ session('status') }}</p>
     @endif
@@ -38,7 +41,7 @@
         <div class="relative mt-6 overflow-x-auto rounded-lg border border-slate-200 bg-white">
             <table class="w-full text-sm">
                 <thead class="border-b border-slate-200 text-left text-slate-600">
-                    <tr><th class="px-3 py-2 font-medium">Name</th><th class="px-3 py-2 font-medium">Code</th><th class="px-3 py-2 font-medium">Unit</th><th class="px-3 py-2 font-medium">Tax</th><th class="px-3 py-2 text-right font-medium">Price Rs</th><th class="px-3 py-2"><span class="sr-only">Actions</span></th></tr>
+                    <tr><th class="px-3 py-2 font-medium">Name</th><th class="px-3 py-2 font-medium">Code</th><th class="px-3 py-2 font-medium">Unit</th><th class="px-3 py-2 font-medium">Tax</th><th class="px-3 py-2 text-right font-medium">Price Rs</th><th class="px-3 py-2 text-right font-medium">In stock</th><th class="px-3 py-2"><span class="sr-only">Actions</span></th></tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">
                     @foreach ($items as $item)
@@ -46,8 +49,20 @@
                             <td class="px-3 py-2 font-medium">{{ $item->name }}</td><td class="px-3 py-2">{{ $item->code ?: '—' }}</td><td class="px-3 py-2">{{ $item->unit }}</td>
                             <td class="px-3 py-2">{{ ['taxable' => 'VAT 13%', 'exempt' => 'Exempt', 'zero_rated' => 'Zero rated'][$item->tax_category] ?? $item->tax_category }}</td>
                             <td class="px-3 py-2 text-right tabular-nums">{{ number_format((float) $item->price, 2) }}</td>
+                            <td @class(['px-3 py-2 text-right tabular-nums', 'font-semibold text-red-700' => (float) $item->on_hand < 0])>{{ rtrim(rtrim(number_format((float) $item->on_hand, 3, '.', ''), '0'), '.') }}</td>
                             <td class="px-3 py-2">
-                                <div class="flex justify-end gap-3">
+                                <div class="flex flex-wrap items-start justify-end gap-3">
+                                    <details>
+                                        <summary class="cursor-pointer font-medium text-teal-700">Stock<span class="sr-only"> of {{ $item->name }}</span></summary>
+                                        <form method="POST" action="{{ route('items.stock', $item) }}" class="mt-2 flex flex-wrap gap-2">
+                                            @csrf
+                                            <label class="sr-only" for="stock-{{ $item->id }}">Quantity received for {{ $item->name }}</label>
+                                            <input id="stock-{{ $item->id }}" name="quantity" required inputmode="decimal" placeholder="+ in / − out" autocomplete="off" class="w-28 rounded-md border border-slate-300 px-2 py-1">
+                                            <label class="sr-only" for="note-{{ $item->id }}">Note</label>
+                                            <input id="note-{{ $item->id }}" name="note" placeholder="Note" autocomplete="off" class="w-32 rounded-md border border-slate-300 px-2 py-1">
+                                            <button class="rounded-md bg-teal-700 px-3 py-1 font-medium text-white">Save</button>
+                                        </form>
+                                    </details>
                                     <a href="{{ route('items.index', ['edit' => $item->id]) }}" class="font-medium text-teal-700 hover:underline">Edit<span class="sr-only"> {{ $item->name }}</span></a>
                                     @if (auth()->user()->isOwner())
                                         <form method="POST" action="{{ route('items.destroy', $item) }}">@csrf @method('DELETE')<button class="text-red-800 hover:underline">Remove<span class="sr-only"> {{ $item->name }}</span></button></form>

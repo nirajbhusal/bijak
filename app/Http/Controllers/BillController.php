@@ -42,7 +42,7 @@ class BillController extends Controller
         return view('bills.create', [
             'vatRegistered' => $request->user()->business->vat_registered,
             'abbreviatedLimit' => config('bijak.abbreviated_invoice_up_to'),
-            'items' => Item::query()->where('business_id', $request->user()->business_id)->orderBy('name')->get(['name', 'code', 'price', 'tax_category']),
+            'items' => Item::query()->where('business_id', $request->user()->business_id)->where('active', true)->orderBy('name')->get(['name', 'code', 'price', 'tax_category']),
             'customers' => Party::query()->where('business_id', $request->user()->business_id)->where('is_customer', true)->orderBy('name')->get(['name', 'pan', 'address']),
         ]);
     }
@@ -50,7 +50,10 @@ class BillController extends Controller
     public function store(StoreBillRequest $request, DocumentIssuer $issuer, CbmsSyncer $syncer): RedirectResponse
     {
         $data = $request->validated();
+        $saved = Item::query()->where('business_id', $request->user()->business_id)->where('active', true)->pluck('id', 'name')
+            ->mapWithKeys(fn (int $id, string $name): array => [mb_strtolower(trim($name)) => $id]);
         $lines = array_map(fn (array $line): array => [
+            'item_id' => $saved[mb_strtolower(trim($line['description']))] ?? null,
             'description' => $line['description'],
             'quantity' => $line['quantity'],
             'rate' => $line['rate'],
