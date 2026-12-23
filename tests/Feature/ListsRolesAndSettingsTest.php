@@ -138,6 +138,10 @@ class ListsRolesAndSettingsTest extends TestCase
         $this->post(route('language'), ['locale' => 'ne'])->assertRedirect();
         $this->get(route('dashboard'))->assertSee('आजको बिक्री')->assertSee('करकट्टी प्रमाणपत्र')->assertDontSee('Sales today')->assertSee('lang="ne"', false);
         $this->get(route('bills.create'))->assertSee('बिल जारी गर्नुहोस्')->assertSee('भ्याट १३%');
+        $this->get(route('items.index'))->assertSee('सामान थप्नुहोस्')->assertSee('मौज्दात')->assertDontSee('Add an item');
+        $this->get(route('tds.create'))->assertSee('सेवा शुल्क (पाउने भ्याटमा दर्ता)')->assertSee('प्रमाणपत्र जारी गर्नुहोस्');
+        $this->get(route('payments.index', ['direction' => 'made']))->assertSee('अहिलेसम्म भुक्तानी गरिएको छैन।');
+        $this->post(route('customers.store'), ['name' => 'Sita Traders'])->assertSessionHas('status', 'ग्राहक सेभ भयो।');
         $this->post(route('language'), ['locale' => 'fr'])->assertSessionHasErrors('locale');
         $this->post(route('language'), ['locale' => 'en']);
         $this->get(route('dashboard'))->assertSee('Sales today');

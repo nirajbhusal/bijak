@@ -57,7 +57,7 @@ class BillCancellationController extends Controller
         }
         $syncer->sync($note);
 
-        return redirect()->route('bills.show', $bill)->with('status', "Bill cancelled. Credit note #{$note->number} reverses it.");
+        return redirect()->route('bills.show', $bill)->with('status', __('Bill cancelled. Credit note #:n reverses it.', ['n' => $note->number]));
     }
 
     private function ensureCancellable(Request $request, Document $bill): void

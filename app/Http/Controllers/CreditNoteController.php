@@ -34,7 +34,7 @@ class CreditNoteController extends Controller
 
         $syncer->sync($note);
 
-        return redirect()->route('bills.show', $note)->with('status', 'Credit note issued.');
+        return redirect()->route('bills.show', $note)->with('status', __('Credit note issued.'));
     }
 
     private function ensureReturnableBill(Request $request, Document $bill): void

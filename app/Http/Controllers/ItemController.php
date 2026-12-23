@@ -28,7 +28,7 @@ class ItemController extends Controller
     {
         Item::create($this->validated($request) + ['business_id' => $request->user()->business_id]);
 
-        return redirect()->route('items.index')->with('status', 'Item saved.');
+        return redirect()->route('items.index')->with('status', __('Item saved.'));
     }
 
     public function update(Request $request, Item $item): RedirectResponse
@@ -36,7 +36,7 @@ class ItemController extends Controller
         abort_unless($item->business_id === $request->user()->business_id, 404);
         $item->update($this->validated($request, $item));
 
-        return redirect()->route('items.index')->with('status', 'Item updated.');
+        return redirect()->route('items.index')->with('status', __('Item updated.'));
     }
 
     public function destroy(Request $request, Item $item): RedirectResponse
@@ -45,7 +45,7 @@ class ItemController extends Controller
         // Bills already issued point at the item, so it is hidden rather than deleted.
         $item->update(['active' => false]);
 
-        return redirect()->route('items.index')->with('status', 'Item removed. Bills already issued are not affected.');
+        return redirect()->route('items.index')->with('status', __('Item removed. Bills already issued are not affected.'));
     }
 
     /** Stock received, or a correction after counting: a positive or negative quantity with a note. */
@@ -62,7 +62,7 @@ class ItemController extends Controller
             'kind' => str_starts_with($data['quantity'], '-') ? 'adjustment' : 'received', 'created_by' => $request->user()->id, 'created_at' => now(),
         ]);
 
-        return redirect()->route('items.index')->with('status', "Stock of {$item->name} updated.");
+        return redirect()->route('items.index')->with('status', __('Stock of :name updated.', ['name' => $item->name]));
     }
 
     /** @return array<string, mixed> */

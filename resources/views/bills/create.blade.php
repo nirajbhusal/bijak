@@ -2,7 +2,7 @@
     $oldLines = array_values(old('lines', [['description' => '', 'quantity' => '1', 'rate' => '', 'discount' => '', 'tax_category' => 'taxable']]));
     $input = 'block w-full rounded-md border border-slate-300 px-2.5 py-2 text-base focus:border-teal-600 focus:outline-none focus:ring-1 focus:ring-teal-600';
 @endphp
-<x-layouts.app title="New bill — Bijak">
+<x-layouts.app :title="__('New bill').' — Bijak'">
     <h1 class="text-2xl font-semibold">{{ __('New bill') }}</h1>
 
     @if ($errors->any())
@@ -28,7 +28,7 @@
             <div class="mt-1 flex flex-col gap-3 sm:gap-2" data-lines>
                 @foreach ($oldLines as $i => $line)
                     <div class="grid grid-cols-2 gap-2 sm:grid-cols-[1fr_5rem_7rem_6rem_8rem_7rem_2rem] sm:items-center" data-line>
-                        <input name="lines[{{ $i }}][description]" value="{{ $line['description'] ?? '' }}" aria-label="Item name" placeholder="{{ __('Item name or code') }}" list="saved-items" autocomplete="off" data-desc class="{{ $input }} col-span-2 sm:col-span-1" required @if ($loop->first) autofocus @endif>
+                        <input name="lines[{{ $i }}][description]" value="{{ $line['description'] ?? '' }}" aria-label="{{ __('Item name') }}" placeholder="{{ __('Item name or code') }}" list="saved-items" autocomplete="off" data-desc class="{{ $input }} col-span-2 sm:col-span-1" required @if ($loop->first) autofocus @endif>
                         <input name="lines[{{ $i }}][quantity]" value="{{ $line['quantity'] ?? '1' }}" aria-:label="__('Quantity')" placeholder="{{ __('Qty') }}" inputmode="decimal" class="{{ $input }}" data-qty required>
                         <input name="lines[{{ $i }}][rate]" value="{{ $line['rate'] ?? '' }}" aria-:label="__('Rate')" placeholder="{{ __('Rate') }}" inputmode="decimal" class="{{ $input }}" data-rate required>
                         <input name="lines[{{ $i }}][discount]" value="{{ $line['discount'] ?? '' }}" aria-:label="__('Discount')" placeholder="{{ __('Discount') }}" inputmode="decimal" class="{{ $input }}" data-discount>
@@ -59,7 +59,7 @@
                             <label class="flex items-start gap-2 text-sm">
                                 <input type="checkbox" name="abbreviated" value="1" @checked(old('abbreviated')) class="mt-1 size-4 rounded border-slate-400 text-teal-700"
                                     @error('abbreviated') aria-invalid="true" @enderror>
-                                <span><span class="font-medium text-slate-700">{{ __('Abbreviated tax invoice') }}</span><br><span class="text-xs text-slate-500">For a retail sale of up to Rs {{ number_format((float) $abbreviatedLimit) }} to a customer without a PAN. VAT is included in the total, not shown separately.</span></span>
+                                <span><span class="font-medium text-slate-700">{{ __('Abbreviated tax invoice') }}</span><br><span class="text-xs text-slate-500">{{ __('For a retail sale of up to Rs :limit to a customer without a PAN. VAT is included in the total, not shown separately.', ['limit' => number_format((float) $abbreviatedLimit)]) }}</span></span>
                             </label>
                         </div>
                     @endif

@@ -120,7 +120,7 @@
                 <li><strong>Users</strong>: the owner gives each person their own login. A cashier can issue bills, returns, receipts, purchases and challans. Only an owner can cancel bills, void records, make backups, see the activity log, and change users or settings. To stop someone using Bijak, switch their login off; they are never deleted, because their name stays on the records they made.</li>
                 <li><strong>Settings</strong>: the owner can change the address and phone printed on bills, and choose the bill paper: an A4 or A5 sheet, or an 80 mm thermal roll.</li>
                 <li><strong>Digital payments</strong>: when a bill is paid by wallet, QR or card, enter the transaction number from the slip. The Digital payments report lists these bills with the VAT refund figure, ready to export.</li>
-                <li><strong>Language</strong>: the button at the top switches the main screens between English and Nepali. Printed bills and the reports stay in English.</li>
+                <li><strong>Language</strong>: the button at the top switches every screen between English and Nepali. Printed bills, receipts and certificates, the column headings the IRD sets for reports, and error messages for a wrongly filled field stay in English.</li>
             </ul>
         </section>
 

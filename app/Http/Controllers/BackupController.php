@@ -21,7 +21,7 @@ class BackupController extends Controller
         $name = $backups->create();
         $audit->record('backup.created', null, ['file' => $name], $request->user()->business_id, $request->user()->id);
 
-        return redirect()->route('backups.index')->with('status', 'Backup made. Download it and keep a copy somewhere other than this computer.');
+        return redirect()->route('backups.index')->with('status', __('Backup made. Download it and keep a copy somewhere other than this computer.'));
     }
 
     public function download(Request $request, string $name, BackupService $backups, AuditLogger $audit): BinaryFileResponse

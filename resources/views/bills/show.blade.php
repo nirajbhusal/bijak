@@ -25,7 +25,7 @@
                 <span role="status" class="rounded-md bg-teal-50 px-3 py-1 text-sm text-teal-800">{{ session('status') }}</span>
             @endif
         </div>
-        <div class="flex gap-3">
+        <div class="flex flex-wrap gap-3">
             <form method="POST" action="{{ route('bills.print', $bill) }}">
                 @csrf
                 <button class="rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium hover:bg-slate-100">

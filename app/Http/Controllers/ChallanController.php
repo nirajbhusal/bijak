@@ -51,7 +51,7 @@ class ChallanController extends Controller
             throw ValidationException::withMessages(['lines' => $e->getMessage()]);
         }
 
-        return redirect()->route('challans.show', $challan)->with('status', 'Challan issued.');
+        return redirect()->route('challans.show', $challan)->with('status', __('Challan issued.'));
     }
 
     public function show(Request $request, Challan $challan): View
@@ -72,6 +72,6 @@ class ChallanController extends Controller
             return back()->withErrors(['reason' => $e->getMessage()]);
         }
 
-        return redirect()->route('challans.show', $challan)->with('status', 'Challan voided.');
+        return redirect()->route('challans.show', $challan)->with('status', __('Challan voided.'));
     }
 }

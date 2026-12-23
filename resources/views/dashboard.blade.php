@@ -3,7 +3,7 @@
         <div>
             <h1 class="text-2xl font-semibold">{{ $business->name }}</h1>
             <p class="text-sm text-slate-600">
-                {{ $business->category->label() }} · PAN {{ $business->pan }} · {{ $business->vat_registered ? __('VAT registered') : __('PAN only') }}
+                {{ app()->getLocale() === 'ne' ? $business->category->labelNe() : $business->category->label() }} · PAN {{ $business->pan }} · {{ $business->vat_registered ? __('VAT registered') : __('PAN only') }}
             </p>
         </div>
         <p class="text-sm text-slate-600">{{ $todayBs }} BS · {{ __('Fiscal year') }} {{ $fiscalYear }}</p>
@@ -75,7 +75,7 @@
         <ul class="mt-3 grid gap-2 sm:grid-cols-3">
             @foreach ($features as $tool)
                 <li class="flex items-center justify-between rounded-md border border-dashed border-slate-300 bg-white px-3 py-2 text-sm">
-                    {{ $tool }} <span class="text-xs text-slate-500">{{ __('Coming soon') }}</span>
+                    {{ __($tool) }} <span class="text-xs text-slate-500">{{ __('Coming soon') }}</span>
                 </li>
             @endforeach
         </ul>

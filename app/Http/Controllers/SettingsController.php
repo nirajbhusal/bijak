@@ -27,6 +27,6 @@ class SettingsController extends Controller
         $business->update($data);
         $audit->record('business.settings_changed', $business, $data, $business->id, $request->user()->id);
 
-        return redirect()->route('settings.edit')->with('status', 'Settings saved.');
+        return redirect()->route('settings.edit')->with('status', __('Settings saved.'));
     }
 }

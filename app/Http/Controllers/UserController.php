@@ -31,7 +31,7 @@ class UserController extends Controller
         $user->forceFill(['business_id' => $request->user()->business_id, 'role' => $data['role']])->save();
         $audit->record('user.added', $user, ['email' => $user->email, 'role' => $user->role], $user->business_id, $request->user()->id);
 
-        return redirect()->route('users.index')->with('status', "{$user->name} can now log in.");
+        return redirect()->route('users.index')->with('status', __(':name can now log in.', ['name' => $user->name]));
     }
 
     public function update(Request $request, User $user, AuditLogger $audit): RedirectResponse
@@ -52,6 +52,6 @@ class UserController extends Controller
         $user->forceFill(['role' => $data['role'], 'active' => $data['active']] + (filled($data['password'] ?? null) ? ['password' => $data['password']] : []))->save();
         $audit->record('user.changed', $user, ['role' => $user->role, 'active' => $user->active, 'password_reset' => filled($data['password'] ?? null)], $user->business_id, $request->user()->id);
 
-        return redirect()->route('users.index')->with('status', "{$user->name} updated.");
+        return redirect()->route('users.index')->with('status', __(':name updated.', ['name' => $user->name]));
     }
 }

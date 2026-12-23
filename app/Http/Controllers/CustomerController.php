@@ -25,7 +25,7 @@ class CustomerController extends Controller
     {
         Party::create($this->validated($request) + ['business_id' => $request->user()->business_id, 'is_customer' => true]);
 
-        return redirect()->route('customers.index')->with('status', 'Customer saved.');
+        return redirect()->route('customers.index')->with('status', __('Customer saved.'));
     }
 
     public function update(Request $request, Party $customer): RedirectResponse
@@ -33,7 +33,7 @@ class CustomerController extends Controller
         abort_unless($customer->business_id === $request->user()->business_id, 404);
         $customer->update($this->validated($request, $customer));
 
-        return redirect()->route('customers.index')->with('status', 'Customer updated.');
+        return redirect()->route('customers.index')->with('status', __('Customer updated.'));
     }
 
     public function destroy(Request $request, Party $customer): RedirectResponse
@@ -42,7 +42,7 @@ class CustomerController extends Controller
         // Old bills keep the name printed on them; only the saved shortcut goes away.
         $customer->update(['is_customer' => false]);
 
-        return redirect()->route('customers.index')->with('status', 'Customer removed. Bills already issued are not affected.');
+        return redirect()->route('customers.index')->with('status', __('Customer removed. Bills already issued are not affected.'));
     }
 
     /** @return array<string, mixed> */

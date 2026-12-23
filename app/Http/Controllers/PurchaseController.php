@@ -53,7 +53,7 @@ class PurchaseController extends Controller
             throw ValidationException::withMessages(['bill_number' => $e->getMessage()]);
         }
 
-        return redirect()->route('purchases.index')->with('status', 'Purchase entered.');
+        return redirect()->route('purchases.index')->with('status', __('Purchase entered.'));
     }
 
     public function void(Request $request, Purchase $purchase, PurchaseRecorder $recorder): RedirectResponse
@@ -67,7 +67,7 @@ class PurchaseController extends Controller
             return back()->withErrors(['void' => $e->getMessage()]);
         }
 
-        return redirect()->route('purchases.index')->with('status', 'Purchase voided.');
+        return redirect()->route('purchases.index')->with('status', __('Purchase voided.'));
     }
 
     /** The monthly purchase book, in the same layout as the sales book. */

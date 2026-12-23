@@ -67,7 +67,7 @@ class TdsCertificateController extends Controller
             throw ValidationException::withMessages(['paid_on_bs' => $e->getMessage()]);
         }
 
-        return redirect()->route('tds.show', $certificate)->with('status', 'TDS certificate issued.');
+        return redirect()->route('tds.show', $certificate)->with('status', __('TDS certificate issued.'));
     }
 
     public function show(Request $request, TdsCertificate $certificate): View
@@ -88,6 +88,6 @@ class TdsCertificateController extends Controller
             return back()->withErrors(['reason' => $e->getMessage()]);
         }
 
-        return redirect()->route('tds.show', $certificate)->with('status', 'Certificate voided.');
+        return redirect()->route('tds.show', $certificate)->with('status', __('Certificate voided.'));
     }
 }

@@ -80,7 +80,7 @@ class PaymentController extends Controller
             throw ValidationException::withMessages(['amount' => $e->getMessage()]);
         }
 
-        return redirect()->route('payments.show', $payment)->with('status', $payment->isReceived() ? 'Payment received.' : 'Payment recorded.');
+        return redirect()->route('payments.show', $payment)->with('status', __($payment->isReceived() ? 'Payment received.' : 'Payment recorded.'));
     }
 
     public function show(Request $request, Payment $payment): View
@@ -101,7 +101,7 @@ class PaymentController extends Controller
             return back()->withErrors(['reason' => $e->getMessage()]);
         }
 
-        return redirect()->route('payments.show', $payment)->with('status', 'Payment voided.');
+        return redirect()->route('payments.show', $payment)->with('status', __('Payment voided.'));
     }
 
     private function direction(Request $request): string

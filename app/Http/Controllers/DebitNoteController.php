@@ -63,7 +63,7 @@ class DebitNoteController extends Controller
         }
         $syncer->sync($note);
 
-        return redirect()->route('bills.show', $note)->with('status', 'Debit note issued.');
+        return redirect()->route('bills.show', $note)->with('status', __('Debit note issued.'));
     }
 
     private function ensureBill(Request $request, Document $bill): void

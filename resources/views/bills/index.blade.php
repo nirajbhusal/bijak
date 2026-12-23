@@ -10,7 +10,7 @@
             <h1 class="text-2xl font-semibold">{{ __($titles[$type->value]) }}</h1>
             @foreach ($titles as $value => $title)
                 @unless ($value === $type->value)
-                    <a href="{{ route('bills.index', $value === 'invoice' ? [] : ['type' => $value]) }}" class="text-sm text-teal-700 hover:underline">Show {{ strtolower($title) }}</a>
+                    <a href="{{ route('bills.index', $value === 'invoice' ? [] : ['type' => $value]) }}" class="text-sm text-teal-700 hover:underline">{{ __('Show '.strtolower($title)) }}</a>
                 @endunless
             @endforeach
         </div>

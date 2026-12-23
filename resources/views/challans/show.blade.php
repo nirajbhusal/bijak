@@ -1,12 +1,12 @@
 <x-layouts.app title="Challan #{{ $challan->number }} — Bijak">
     <div class="flex flex-wrap items-center justify-between gap-3 print:hidden">
         <div class="flex items-center gap-3">
-            <a href="{{ route('challans.index') }}" class="text-sm text-teal-700 hover:underline">← Challans</a>
+            <a href="{{ route('challans.index') }}" class="text-sm text-teal-700 hover:underline">{{ __('← Challans') }}</a>
             @if (session('status'))
                 <span role="status" class="rounded-md bg-teal-50 px-3 py-1 text-sm text-teal-800">{{ session('status') }}</span>
             @endif
         </div>
-        <button type="button" onclick="window.print()" class="rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium hover:bg-slate-100">Print</button>
+        <button type="button" onclick="window.print()" class="rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium hover:bg-slate-100">{{ __('Print') }}</button>
     </div>
     <article class="mx-auto mt-6 max-w-2xl rounded-lg border border-slate-200 bg-white p-6 sm:p-8 print:mt-0 print:border-0 print:p-0">
         <header class="text-center">

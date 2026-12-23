@@ -1,4 +1,4 @@
-<x-layouts.app title="Log in — Bijak">
+<x-layouts.app :title="__('Log in').' — Bijak'">
     <div class="mx-auto max-w-sm rounded-lg border border-slate-200 bg-white p-6">
         <h1 class="text-xl font-semibold">{{ __('Log in') }}</h1>
         @if (config('app.demo'))

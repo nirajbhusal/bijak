@@ -81,7 +81,7 @@ class BillController extends Controller
 
         $syncer->sync($bill);
 
-        return redirect()->route('bills.show', $bill)->with('status', 'Bill issued.');
+        return redirect()->route('bills.show', $bill)->with('status', __('Bill issued.'));
     }
 
     /** The bill as a UBL 2.1 XML file, for accounting software that reads the format. */
