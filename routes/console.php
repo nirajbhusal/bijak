@@ -1,6 +1,7 @@
 <?php
 
 use App\Services\AuditLogger;
+use App\Services\BackupService;
 use App\Services\Cbms\CbmsSyncer;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
@@ -21,6 +22,14 @@ Artisan::command('bijak:verify-audit', function (AuditLogger $audit) {
     return $broken ? 1 : 0;
 })->purpose('Verify the audit log hash chain');
 
+Artisan::command('bijak:backup {--keep=30 : How many backups to keep}', function (BackupService $backups, AuditLogger $audit) {
+    $name = $backups->create();
+    $audit->record('backup.created', null, ['file' => $name, 'automatic' => true]);
+    $backups->prune(max(1, (int) $this->option('keep')));
+    $this->info("Backup written to {$backups->directory()}/{$name}");
+})->purpose('Back up the database and activity log to storage/app/backups');
+
+Schedule::command('bijak:backup')->dailyAt('23:30')->withoutOverlapping();
 Schedule::command('bijak:sync')->everyFiveMinutes()->withoutOverlapping();
 
 // A public demo install starts clean every night (Nepal time).

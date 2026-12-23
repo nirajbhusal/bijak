@@ -19,6 +19,9 @@ Inland Revenue Department's विद्युतीय बीजक कार�
 | 20 business categories with feature flags | `app/Enums/BusinessCategory.php` |
 | New bill screen, printable bill with counted reprints, bill list | `app/Http/Controllers/BillController.php`, `resources/views/bills/` |
 | Credit notes tied to the original bill lines, so returns cannot exceed the sale | `app/Services/CreditNoteIssuer.php`, `resources/views/credit-notes/` |
+| Bill cancellation with a reason and a cancelled-bills report | `app/Services/BillCanceller.php` |
+| Backups (one press, nightly, `bijak:restore`) | `app/Services/BackupService.php` |
+| User manual inside the app | `resources/views/help.blade.php` |
 | Sales register in the IRD column layout, with CSV export | `app/Http/Controllers/SalesRegisterController.php` |
 | First-run setup wizard, login and category-based dashboard | `app/Http/Controllers/`, `resources/views/` |
 

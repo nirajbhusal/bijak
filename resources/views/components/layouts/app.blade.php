@@ -14,6 +14,7 @@
             @auth
                 <form method="POST" action="{{ route('logout') }}" class="flex items-center gap-3 text-sm">
                     @csrf
+                    <a href="{{ route('help') }}" class="rounded-md px-2 py-1.5 font-medium text-teal-700 hover:bg-slate-100">Help</a>
                     <span class="text-slate-600">{{ auth()->user()->name }}</span>
                     <button class="rounded-md border border-slate-300 px-3 py-1.5 hover:bg-slate-100">Log out</button>
                 </form>

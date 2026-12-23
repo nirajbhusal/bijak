@@ -22,6 +22,9 @@
             @if ($canReturn)
                 <a href="{{ route('credit-notes.create', $bill) }}" class="rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium hover:bg-slate-100">Return items</a>
             @endif
+            @if ($canCancel)
+                <a href="{{ route('bills.cancel.create', $bill) }}" class="rounded-md border border-red-300 bg-white px-4 py-2 text-sm font-medium text-red-800 hover:bg-red-50">Cancel bill</a>
+            @endif
             <a href="{{ route('bills.create') }}" class="rounded-md bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800">+ New bill</a>
         </div>
     </div>
@@ -32,6 +35,9 @@
             <p class="text-sm text-slate-600">{{ $bill->business->address }}</p>
             <p class="text-sm">{{ $bill->business->vat_registered ? 'VAT' : 'PAN' }} No: {{ $bill->business->pan }}</p>
             <p class="mt-3 font-semibold uppercase tracking-wide">{{ $heading }}</p>
+            @if ($bill->cancelled_at)
+                <p class="mx-auto mt-2 w-fit border-2 border-red-700 px-3 py-1 text-sm font-bold uppercase tracking-wide text-red-700">Cancelled · {{ $bill->cancel_reason }}</p>
+            @endif
             @if ($printLabel && $printLabel !== 'original')
                 <p class="text-sm font-medium">{{ $printLabel }}</p>
             @endif

@@ -21,6 +21,7 @@ class Document extends Model
         'issued_at' => 'datetime',
         'synced_at' => 'datetime',
         'printed_at' => 'datetime',
+        'cancelled_at' => 'datetime',
         'synced_realtime' => 'boolean',
     ];
 
@@ -61,5 +62,11 @@ class Document extends Model
     public function printer(): BelongsTo
     {
         return $this->belongsTo(User::class, 'printed_by');
+    }
+
+    /** The user who cancelled the bill. */
+    public function canceller(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'cancelled_by');
     }
 }

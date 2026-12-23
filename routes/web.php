@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\ActivityLogController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BackupController;
+use App\Http\Controllers\BillCancellationController;
 use App\Http\Controllers\BillController;
 use App\Http\Controllers\CreditNoteController;
 use App\Http\Controllers\DashboardController;
@@ -32,6 +34,13 @@ Route::middleware(EnsureInstalled::class)->group(function () {
         Route::get('/reports/sales-register', SalesRegisterController::class)->name('reports.sales-register');
         Route::get('/reports/sales-book', SalesBookController::class)->name('reports.sales-book');
         Route::get('/reports/activity', ActivityLogController::class)->name('reports.activity');
+        Route::get('/bills/{bill}/cancel', [BillCancellationController::class, 'create'])->name('bills.cancel.create')->whereNumber('bill');
+        Route::post('/bills/{bill}/cancel', [BillCancellationController::class, 'store'])->name('bills.cancel.store')->whereNumber('bill');
+        Route::get('/reports/cancelled-bills', [BillCancellationController::class, 'index'])->name('reports.cancelled-bills');
+        Route::get('/backups', [BackupController::class, 'index'])->name('backups.index');
+        Route::post('/backups', [BackupController::class, 'store'])->name('backups.store')->middleware('throttle:6,1');
+        Route::get('/backups/{name}', [BackupController::class, 'download'])->name('backups.download');
+        Route::view('/help', 'help')->name('help');
         Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     });
 });

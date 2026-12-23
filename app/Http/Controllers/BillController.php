@@ -76,6 +76,7 @@ class BillController extends Controller
             'bill' => $bill->load('lines', 'business', 'reference'),
             'printLabel' => $request->session()->get('printLabel'),
             'creditNotes' => $isInvoice ? $bill->creditNotes()->oldest('id')->get() : collect(),
+            'canCancel' => $isInvoice && $bill->cancelled_at === null && collect($creditNotes->returnable($bill))->every(fn (array $state): bool => $state['returned'] === 0),
             'canReturn' => $isInvoice && collect($creditNotes->returnable($bill))->contains(fn (array $state): bool => $state['remaining'] > 0),
         ]);
     }

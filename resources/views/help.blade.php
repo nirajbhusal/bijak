@@ -1,0 +1,137 @@
+@php
+    $sections = [
+        'start' => 'Getting started',
+        'bill' => 'Issuing a bill',
+        'print' => 'Printing and copies',
+        'return' => 'Returns (credit notes)',
+        'cancel' => 'Cancelling a bill',
+        'reports' => 'Reports',
+        'ird' => 'Sending bills to the IRD',
+        'backup' => 'Backup and restore',
+        'rules' => 'What Bijak will not let you do',
+        'trouble' => 'Common problems',
+    ];
+@endphp
+<x-layouts.app title="Help — Bijak">
+    <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+            <a href="{{ route('dashboard') }}" class="text-sm text-teal-700 hover:underline print:hidden">← Dashboard</a>
+            <h1 class="mt-2 text-2xl font-semibold">Bijak user manual <span class="text-base font-normal text-slate-500">· प्रयोगकर्ता निर्देशिका</span></h1>
+            <p class="mt-1 text-sm text-slate-600">How to use Bijak day to day. Press Print to keep a paper copy.</p>
+        </div>
+        <button type="button" onclick="window.print()" class="rounded-md bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800 print:hidden">Print</button>
+    </div>
+
+    <nav aria-label="Manual contents" class="mt-6 rounded-lg border border-slate-200 bg-white p-4 print:hidden">
+        <ol class="grid list-decimal gap-x-8 gap-y-1 pl-5 text-sm sm:grid-cols-2">
+            @foreach ($sections as $id => $title)
+                <li><a href="#{{ $id }}" class="text-teal-700 hover:underline">{{ $title }}</a></li>
+            @endforeach
+        </ol>
+    </nav>
+
+    <div class="mt-6 flex max-w-3xl flex-col gap-8 text-base leading-relaxed [&_h2]:text-xl [&_h2]:font-semibold [&_li]:mt-1.5 [&_ol]:mt-2 [&_ol]:list-decimal [&_ol]:pl-6 [&_p]:mt-2 [&_ul]:mt-2 [&_ul]:list-disc [&_ul]:pl-6">
+        <section id="start">
+            <h2>1. {{ $sections['start'] }}</h2>
+            <p>The first time Bijak is opened it shows the setup screen. Fill it in once:</p>
+            <ol>
+                <li>Enter the business name exactly as on your PAN certificate, the nine-digit PAN, and the address.</li>
+                <li>Say whether you are registered for VAT. If yes, bills are titled “Tax Invoice” and show 13% VAT. If no, they are titled “Invoice” and carry no VAT.</li>
+                <li>Pick your type of business.</li>
+                <li>Create your own login with an email and a password.</li>
+            </ol>
+            <p>After that, open Bijak and log in. The dashboard shows today’s sales, the number of bills, and how many bills are waiting to reach the IRD.</p>
+        </section>
+
+        <section id="bill">
+            <h2>2. {{ $sections['bill'] }}</h2>
+            <ol>
+                <li>On the dashboard press <strong>+ New bill</strong>.</li>
+                <li>Type each item: description, quantity and rate. Add a discount on the line if there is one. Use <strong>Add item</strong> for more lines.</li>
+                <li>For each item choose whether it is taxable, exempt or zero rated (VAT-registered businesses only).</li>
+                <li>Enter the customer’s name, and their PAN if they are a registered business. A bill above Rs {{ number_format((float) config('bijak.buyer_name_required_above')) }} must carry the customer’s name.</li>
+                <li>Choose how the customer paid, check the total, and press <strong>Issue bill</strong>.</li>
+            </ol>
+            <p>The bill gets the next number for the fiscal year. Numbers start again from 1 on Shrawan 1 and never skip.</p>
+        </section>
+
+        <section id="print">
+            <h2>3. {{ $sections['print'] }}</h2>
+            <p>Open the bill and press <strong>Print</strong>. The first print is the original. Every later print is marked “Copy of Original” with its number, and Bijak records who printed it and when. Sign the bill on the “Authorized Signature” line.</p>
+        </section>
+
+        <section id="return">
+            <h2>4. {{ $sections['return'] }}</h2>
+            <p>When a customer brings goods back:</p>
+            <ol>
+                <li>Open the original bill and press <strong>Return items</strong>.</li>
+                <li>Enter the quantity returned for each item, and the reason.</li>
+                <li>Press <strong>Issue credit note</strong>.</li>
+            </ol>
+            <p>The credit note has its own number and refers to the original bill. You cannot return more than was sold.</p>
+        </section>
+
+        <section id="cancel">
+            <h2>5. {{ $sections['cancel'] }}</h2>
+            <p>Use this when a whole bill was made by mistake.</p>
+            <ol>
+                <li>Open the bill and press <strong>Cancel bill</strong>.</li>
+                <li>Write the reason and confirm.</li>
+            </ol>
+            <p>The bill is not deleted. It keeps its number, is marked CANCELLED, and a credit note for the full amount reverses it. Cancelling cannot be undone. A bill that already has returned items cannot be cancelled; return the remaining items instead.</p>
+        </section>
+
+        <section id="reports">
+            <h2>6. {{ $sections['reports'] }}</h2>
+            <ul>
+                <li><strong>All bills</strong>: every bill and credit note, newest first.</li>
+                <li><strong>Sales register</strong>: one row per bill in the layout the IRD prescribes, by fiscal year, with a CSV download that opens in Excel.</li>
+                <li><strong>Sales book</strong>: the month’s sales with totals. Enter the month as year-month in Bikram Sambat, for example 2083-09.</li>
+                <li><strong>Cancelled bills</strong>: every cancelled bill with the reason, time and user.</li>
+                <li><strong>Activity log</strong>: every login, bill, print, return, cancellation, backup and IRD delivery.</li>
+            </ul>
+            <p>Each report has a Print button. To save one as a PDF, choose “Save as PDF” in the print window.</p>
+        </section>
+
+        <section id="ird">
+            <h2>7. {{ $sections['ird'] }}</h2>
+            <p>When the IRD connection is set up by whoever installed Bijak, each bill and credit note is sent to the IRD’s central billing system as it is issued. If the internet is down the bill is still issued, and Bijak keeps trying every five minutes. The dashboard shows how many are still waiting, and each bill shows its own status at the bottom.</p>
+            <p>A credit note marked “needs checking” was sent but no clear answer came back. Ask your installer to confirm with the IRD before it is sent again.</p>
+        </section>
+
+        <section id="backup">
+            <h2>8. {{ $sections['backup'] }}</h2>
+            <p>Bijak makes a backup every night and keeps the latest thirty. To make one yourself, open <strong>Backups</strong> on the dashboard and press <strong>Back up now</strong>.</p>
+            <ul>
+                <li>Download a backup regularly and keep it on another device or drive. A backup that lives only on the billing computer is lost with it.</li>
+                <li>Keep the yearly backups for as long as the law requires you to keep your accounts.</li>
+                <li>A backup contains all your business data and login details. Store it safely.</li>
+            </ul>
+            <p>To restore, a backup is loaded into a new, empty install. This is done from the command line by whoever installed Bijak:</p>
+            <pre class="mt-2 overflow-x-auto rounded-md bg-slate-900 p-3 text-sm text-slate-100"><code>php artisan migrate
+php artisan bijak:restore path/to/bijak-backup.json.gz</code></pre>
+            <p>The restore checks the activity log afterwards and reports if the file was altered.</p>
+        </section>
+
+        <section id="rules">
+            <h2>9. {{ $sections['rules'] }}</h2>
+            <ul>
+                <li>Edit or delete a bill or credit note after it is issued.</li>
+                <li>Skip or reuse a bill number.</li>
+                <li>Return more than was sold, or cancel a bill twice.</li>
+                <li>Change or delete an entry in the activity log.</li>
+            </ul>
+            <p>These limits are required by the IRD’s e-billing procedure and are enforced by the database itself.</p>
+        </section>
+
+        <section id="trouble">
+            <h2>10. {{ $sections['trouble'] }}</h2>
+            <ul>
+                <li><strong>“Waiting to reach IRD” keeps growing.</strong> Check the internet connection. If it is fine, the IRD login may be wrong or not set up; ask your installer.</li>
+                <li><strong>A bill has a mistake.</strong> Cancel it and issue a new one, or return the wrong items with a credit note.</li>
+                <li><strong>The date looks wrong.</strong> Bijak uses Nepal time and the Bikram Sambat calendar. Check the clock on the computer or server.</li>
+                <li><strong>Forgotten password.</strong> There is no reset screen yet; ask your installer to set a new one.</li>
+            </ul>
+        </section>
+    </div>
+</x-layouts.app>

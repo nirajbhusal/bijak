@@ -70,7 +70,7 @@ class SalesRegisterController extends Controller
             'Total_Amount' => (string) $bill->total_amount,
             'Sync_with_IRD' => $bill->sync_status === 'synced' ? 'Yes' : 'No',
             'Is_Bill_Printed' => $bill->print_count > 0 ? 'Yes' : 'No',
-            'Is_Bill_Active' => $fullyReturned ? 'No' : 'Yes',
+            'Is_Bill_Active' => $fullyReturned || $bill->cancelled_at !== null ? 'No' : 'Yes',
             'Printed_Time' => (string) $bill->printed_at?->format('Y-m-d H:i:s'),
             'Entered_By' => (string) $bill->issuer?->name,
             'Printed_By' => (string) $bill->printer?->name,
