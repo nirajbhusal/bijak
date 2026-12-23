@@ -102,6 +102,27 @@ class ExportAndBillFormatTest extends TestCase
         $this->assertStringContainsString('FreeSans', $pdf);
     }
 
+    public function test_a_bill_downloads_as_ubl_xml_with_matching_totals(): void
+    {
+        $bill = app(DocumentIssuer::class)->issue($this->owner->business, [
+            'buyer_name' => 'Ram & Sons', 'buyer_pan' => '987654321',
+            'lines' => [['description' => 'Cement <50kg>', 'quantity' => '2', 'rate' => '1000.00', 'discount' => '100']],
+        ]);
+
+        $response = $this->actingAs($this->owner)->get(route('bills.ubl', $bill))->assertOk()->assertHeader('Content-Type', 'application/xml');
+        $xml = simplexml_load_string($response->getContent());
+        $cbc = $xml->children('urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2');
+        $cac = $xml->children('urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2');
+
+        $this->assertSame('Invoice', $xml->getName());
+        $this->assertSame($bill->fiscal_year.'/1', (string) $cbc->ID);
+        $this->assertSame('380', (string) $cbc->InvoiceTypeCode);
+        $this->assertSame('2147.00', (string) $cac->LegalMonetaryTotal->children($cbc->getNamespaces()['cbc'] ?? 'urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2')->PayableAmount);
+        $this->assertStringContainsString('<cbc:Name>Cement &lt;50kg&gt;</cbc:Name>', $response->getContent());
+        $this->assertStringContainsString('<cbc:TaxAmount currencyID="NPR">247.00</cbc:TaxAmount>', $response->getContent());
+        $this->assertStringContainsString('<cbc:LineExtensionAmount currencyID="NPR">1900.00</cbc:LineExtensionAmount>', $response->getContent());
+    }
+
     public function test_an_unknown_export_format_shows_the_report_page(): void
     {
         $this->actingAs($this->owner)->get(route('reports.sales-register', ['format' => 'exe']))->assertOk()->assertSee('Sales register');

@@ -35,6 +35,9 @@ UBL and iXBRL export, Nepali text in PDF downloads, Nepali screens, stock tracki
 
 ## Run it with Docker
 
+The quickest way, on Linux or macOS with Docker installed: `sh install.sh` (or `sh install.sh --demo`).
+It creates a database password, builds, starts Bijak and tells you the address. Or do it by hand:
+
 ```bash
 docker compose up -d                  # your own business: open http://localhost:8080 and complete setup
 APP_DEMO=true docker compose up -d    # or a demo with sample data and a visible demo login

@@ -157,7 +157,8 @@
             </section>
         @endif
 
-        <p class="mt-6 text-xs text-slate-500 print:hidden">
+        <p class="mt-6 text-xs print:hidden"><a href="{{ route('bills.ubl', $bill) }}" class="text-teal-700 hover:underline">Download as UBL 2.1 XML</a></p>
+        <p class="mt-2 text-xs text-slate-500 print:hidden">
             IRD status:
             @if ($bill->sync_status === 'synced')
                 sent {{ $bill->synced_at?->format('Y-m-d H:i') }}

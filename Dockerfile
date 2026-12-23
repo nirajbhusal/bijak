@@ -17,6 +17,10 @@ RUN npm run build
 
 # Ships with FrankenPHP, the PostgreSQL driver and OPcache; listens on 8080 as an unprivileged user.
 FROM serversideup/php:8.3-frankenphp
+# The PDF export (mPDF) needs the GD extension.
+USER root
+RUN install-php-extensions gd
+USER www-data
 COPY --chown=www-data:www-data --from=vendor /app /var/www/html
 COPY --chown=www-data:www-data --from=assets /app/public/build /var/www/html/public/build
 COPY --chmod=755 docker/entrypoint.sh /usr/local/bin/bijak-entrypoint

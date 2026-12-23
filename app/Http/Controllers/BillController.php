@@ -13,8 +13,10 @@ use App\Services\Cbms\CbmsSyncer;
 use App\Services\CreditNoteIssuer;
 use App\Services\DocumentIssuer;
 use App\Services\Ledger;
+use App\Services\UblExporter;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 use InvalidArgumentException;
@@ -80,6 +82,15 @@ class BillController extends Controller
         $syncer->sync($bill);
 
         return redirect()->route('bills.show', $bill)->with('status', 'Bill issued.');
+    }
+
+    /** The bill as a UBL 2.1 XML file, for accounting software that reads the format. */
+    public function ubl(Request $request, Document $bill, UblExporter $exporter): Response
+    {
+        abort_unless($bill->business_id === $request->user()->business_id, 404);
+        $name = "bijak-{$bill->type->value}-".str_replace('.', '-', $bill->fiscal_year)."-{$bill->number}.xml";
+
+        return response($exporter->export($bill), 200, ['Content-Type' => 'application/xml', 'Content-Disposition' => "attachment; filename=\"{$name}\""]);
     }
 
     public function show(Request $request, Document $bill, CreditNoteIssuer $creditNotes, Ledger $ledger): View

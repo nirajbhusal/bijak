@@ -39,6 +39,7 @@ Route::middleware(EnsureInstalled::class)->group(function () {
         Route::get('/bills/new', [BillController::class, 'create'])->name('bills.create');
         Route::post('/bills', [BillController::class, 'store'])->name('bills.store');
         Route::get('/bills/{bill}', [BillController::class, 'show'])->name('bills.show')->whereNumber('bill');
+        Route::get('/bills/{bill}/ubl', [BillController::class, 'ubl'])->name('bills.ubl')->whereNumber('bill');
         Route::post('/bills/{bill}/print', [BillController::class, 'print'])->name('bills.print')->whereNumber('bill');
         Route::get('/bills/{bill}/credit-note', [CreditNoteController::class, 'create'])->name('credit-notes.create')->whereNumber('bill');
         Route::post('/bills/{bill}/credit-note', [CreditNoteController::class, 'store'])->name('credit-notes.store')->whereNumber('bill');
