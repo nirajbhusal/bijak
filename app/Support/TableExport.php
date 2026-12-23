@@ -121,9 +121,6 @@ class TableExport
         $pageHeight = 595;
         $margin = 28;
         $columns = max(1, count($headers));
-        $size = $columns > 12 ? 5.5 : 8;
-        $charWidth = $size * 0.58;
-        $lineHeight = $size + 5;
 
         // Share the width by how long each column's content is, within sensible limits.
         $lengths = array_map(fn (string $header): int => mb_strlen($header), $headers);
@@ -134,13 +131,17 @@ class TableExport
         }
         $usable = $pageWidth - 2 * $margin;
         $total = max(1, array_sum($lengths) + 2 * $columns);
+        // Shrink the type on wide tables until every column fits its longest value.
+        $size = max(4.5, min(8, round($usable / ($total * 0.56), 1)));
+        $charWidth = $size * 0.56;
+        $lineHeight = $size + 5;
         $widths = array_map(fn (int $length): float => ($length + 2) / $total * $usable, $lengths);
 
         $line = function (array $cells, float $y, string $font) use ($widths, $margin, $size, $charWidth, $latin): string {
             $x = $margin;
             $out = '';
             foreach ($cells as $index => $value) {
-                $fits = max(1, (int) floor(($widths[$index] - 4) / $charWidth));
+                $fits = max(1, (int) floor($widths[$index] / $charWidth) - 1);
                 $text = mb_strlen($value) > $fits ? mb_substr($value, 0, max(1, $fits - 1)).'.' : $value;
                 $out .= sprintf("BT /%s %s Tf %.2f %.2f Td (%s) Tj ET\n", $font, $size, $x, $y, $latin($text));
                 $x += $widths[$index];
