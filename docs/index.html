@@ -4,11 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bijak (बीजक) — free, open-source e-billing for Nepali businesses</title>
-<meta name="description" content="Bijak is free, open-source billing software for Nepali shops, built around the Inland Revenue Department's draft e-billing procedure. No subscription.">
-<meta property="og:title" content="Bijak (बीजक) — free, open-source e-billing for Nepal">
+<meta name="description" content="Bijak is free, open-source billing software for Nepali shops, built around the Inland Revenue Department&#x27;s e-billing procedure. No subscription.">
+<meta property="og:title" content="Bijak (बीजक) — free, open-source e-billing for Nepali businesses">
 <meta property="og:description" content="Tax invoices, credit notes, VAT and Bikram Sambat dates, with no subscription. Early stage; contributors welcome.">
 <meta property="og:image" content="https://nirajbhusal.github.io/bijak/img/dashboard.png">
 <meta property="og:type" content="website">
+<meta name="theme-color" content="#042f2e">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="stylesheet" href="style.css">
 <link rel="alternate" hreflang="ne" href="https://nirajbhusal.github.io/bijak/ne/">
 <link rel="alternate" hreflang="en" href="https://nirajbhusal.github.io/bijak/">
@@ -18,16 +20,15 @@
 
 <header class="site">
   <div class="wrap">
-    <a class="brand" href="#top">बीजक <span>Bijak</span></a>
+    <a class="brand" href="#top"><img src="logo.svg" width="32" height="32" alt=""><b lang="ne">बीजक</b> <span>Bijak</span></a>
     <nav aria-label="Sections">
       <ul>
-        <li class="opt"><a href="#works">What works</a></li>
-        <li class="opt"><a href="#screens">Screens</a></li>
+        <li class="opt"><a href="#works">Features</a></li>
+        <li class="opt"><a href="#compliance">Compliance</a></li>
         <li><a href="#demo">Demo</a></li>
-        <li class="opt"><a href="#roadmap">Roadmap</a></li>
         <li class="opt"><a href="#contribute">Contribute</a></li>
         <li><a class="lang" href="ne/" lang="ne" hreflang="ne">नेपाली</a></li>
-        <li><a href="https://github.com/nirajbhusal/bijak">GitHub</a></li>
+        <li><a class="gh" href="https://github.com/nirajbhusal/bijak">GitHub</a></li>
       </ul>
     </nav>
   </div>
@@ -36,78 +37,150 @@
 <main id="main">
   <div class="hero" id="top">
     <div class="wrap">
-      <div>
-        <p class="eyebrow">Free and open source · निःशुल्क र खुला स्रोत</p>
-        <h1>Billing software for Nepali shops, with no subscription.</h1>
-        <p class="lede">Bijak (बीजक) issues tax invoices and credit notes the way the Inland Revenue Department's e-billing procedure expects. Install it yourself and keep your own data.</p>
-        <div class="actions">
-          <a class="btn primary" href="#demo">Try the demo</a>
-          <a class="btn ghost" href="https://github.com/nirajbhusal/bijak">View the code</a>
-        </div>
-        <p class="status"><strong>Early stage.</strong> Bijak is not yet listed with the IRD, so it cannot be used for real billing today. It is built from the draft of the new procedure and will be updated when the final text is published.</p>
+      <p class="eyebrow">Free and open source · निःशुल्क र खुला स्रोत</p>
+      <h1>Legal bills for every Nepali shop. <em>No monthly fee.</em></h1>
+      <p class="lede">Bijak (बीजक) is billing software built around the Inland Revenue Department's e-billing procedure. Install it yourself, keep your own data, and pay nothing for the software.</p>
+      <div class="actions">
+        <a class="btn primary" href="#demo">Try the demo</a>
+        <a class="btn ghost" href="https://github.com/nirajbhusal/bijak">View the code on GitHub</a>
       </div>
-      <div class="shot"><img src="img/dashboard.png" width="1650" height="1214" alt="Bijak dashboard for a cafe showing today's sales of Rs 8,407.20, six bills, a New bill button and the latest bills."></div>
+      <ul class="chips" aria-label="At a glance"><li>AGPL-3.0 licence</li><li>Runs on your own PC or server</li><li>Works offline</li><li>20 business types</li></ul>
+      <div class="hero-shot">
+        <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <img src="img/dashboard.png" width="1650" height="1050" alt="Bijak dashboard for a cafe showing today&#x27;s sales, six bills, and buttons for a new bill, all bills and the sales register.">
+      </div>
     </div>
   </div>
 
-  <section class="alt" id="about">
+  <div class="notice">
+    <div class="wrap"><p><strong>Early stage.</strong> Bijak is not yet listed with the IRD, so it cannot be used for real billing today. It is being built in the open so that it can get there.</p></div>
+  </div>
+
+  <section id="about">
     <div class="wrap">
-      <h2>Why this exists</h2>
-      <p class="intro">Nepal's e-billing rules are being revised. Software as a service is being recognised, listed software must be re-listed, and bills are to reach the IRD's central systems automatically. A kirana shop or tea stall should not need a monthly fee to follow those rules.</p>
+      <p class="kicker">Why this exists</p>
+      <h2>Following the rules should not cost a subscription</h2>
+      <p class="intro">Nepal's e-billing rules are being revised: listed software must be re-listed, and bills are to reach the IRD's central systems automatically. A kirana shop or tea stall should be able to comply without a monthly bill of its own.</p>
       <div class="grid three">
-        <div class="card"><h3>No subscription</h3><p>The code is free under the AGPL-3.0 licence. You pay only for the computer or hosting you run it on.</p></div>
-        <div class="card"><h3>Your data stays yours</h3><p>It runs on your own PC or server with a standard PostgreSQL database you can back up and export.</p></div>
-        <div class="card"><h3>Compliance in the foundation</h3><p>The database itself refuses to edit or delete an issued bill, so the rule holds even if the application has a bug.</p></div>
+        <div class="card"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3h4"/></svg><h3>No subscription</h3><p>The code is free under the AGPL-3.0 licence. You pay only for the computer or hosting you run it on.</p></div>
+        <div class="card"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/></svg><h3>Your data stays yours</h3><p>It runs on your own PC or server, on a standard PostgreSQL database you can back up and export.</p></div>
+        <div class="card"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><h3>Compliance in the foundation</h3><p>The database itself refuses to edit or delete an issued bill, so the rule holds even if the application has a bug.</p></div>
       </div>
+    </div>
+  </section>
+
+  <section class="alt" id="how">
+    <div class="wrap">
+      <p class="kicker">How it works</p>
+      <h2>From install to first bill in minutes</h2>
+      <ol class="steps">
+        <li><span class="num">1</span><h3>Set up once</h3><p>Enter the business name, PAN and address, and pick your type of business. The dashboard is arranged for it.</p></li>
+        <li><span class="num">2</span><h3>Bill your customers</h3><p>Add items, and the VAT and total are worked out as you type. Print the bill; every copy is counted.</p></li>
+        <li><span class="num">3</span><h3>Keep your records straight</h3><p>Returns go through credit notes, the sales register is always ready, and bills queue for the IRD when the internet is down.</p></li>
+      </ol>
     </div>
   </section>
 
   <section id="works">
     <div class="wrap">
+      <p class="kicker">Features</p>
       <h2>What works today</h2>
-      <p class="intro">Everything below is built, covered by automated tests, and in the repository now.</p>
+      <p class="intro">Everything here is built, covered by automated tests, and in the repository now.</p>
       <div class="grid three">
-        <div class="card"><h3>Two-minute setup</h3><p>Enter the business name, PAN and address, then pick one of 20 business types, from kirana and cafe to pharmacy and hardware.</p></div>
-        <div class="card"><h3>Tax invoices</h3><p>13% VAT, exempt and zero-rated items, line discounts, and plain invoices for PAN-only businesses.</p></div>
-        <div class="card"><h3>Bikram Sambat built in</h3><p>BS dates on every bill, and bill numbers that restart on Shrawan 1 with no gaps.</p></div>
-        <div class="card"><h3>Bills that cannot be altered</h3><p>Once issued, a bill is locked. Mistakes are corrected with a credit note, never by editing.</p></div>
-        <div class="card"><h3>Credit notes for returns</h3><p>Returns are tied to the original bill lines, so you can never credit more than was sold.</p></div>
-        <div class="card"><h3>Counted reprints</h3><p>Every print is recorded, and the second onward is marked “Copy of Original”.</p></div>
-        <div class="card"><h3>Tamper-evident activity log</h3><p>Each action is chained to the one before it, and one command checks that nothing was changed.</p></div>
-        <div class="card"><h3>Works when the internet is down</h3><p>Bills are issued locally and queued, then sent to the IRD when the connection returns.</p></div>
-        <div class="card"><h3>English and नेपाली</h3><p>Key screens carry Nepali labels. Full translation is on the roadmap.</p></div>
+        <div class="card flat"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg><h3>Two-minute setup</h3><p>One screen, then a dashboard arranged for one of 20 business types, from kirana and cafe to pharmacy and hardware.</p></div>
+        <div class="card flat"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><h3>Tax invoices</h3><p>13% VAT, exempt and zero-rated items, line discounts, and plain invoices for PAN-only businesses.</p></div>
+        <div class="card flat"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg><h3>Bikram Sambat built in</h3><p>BS dates on every bill, and bill numbers that restart on Shrawan 1 with no gaps.</p></div>
+        <div class="card flat"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><h3>Bills that cannot be altered</h3><p>Once issued, a bill is locked. Mistakes are corrected with a credit note, never by editing.</p></div>
+        <div class="card flat"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7L4 12l5 5"/><path d="M4 12h10a6 6 0 0 1 0 12"/></svg><h3>Credit notes for returns</h3><p>Returns are tied to the original bill lines, so you can never credit more than was sold.</p></div>
+        <div class="card flat"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 14h10v6H7z"/></svg><h3>Counted reprints</h3><p>Every print is recorded with who and when, and the second onward is marked “Copy of Original”.</p></div>
+        <div class="card flat"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 10h16M4 14.5h16M10 5v14"/></svg><h3>Sales register</h3><p>Every bill in the IRD's column layout, on screen or as a CSV download.</p></div>
+        <div class="card flat"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1"/><path d="M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></svg><h3>Tamper-evident activity log</h3><p>Logins, bills, prints and returns are chained together, and one command checks nothing was changed.</p></div>
+        <div class="card flat"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4 4 0 0 1 0-8 5 5 0 0 1 9.6-1.4A4.5 4.5 0 0 1 17 18z"/><path d="M4 4l16 16"/></svg><h3>Works when the internet is down</h3><p>Bills are issued locally and queued, then sent to the IRD when the connection returns.</p></div>
       </div>
-      <p class="note">The link to the IRD's central billing system follows the older published interface and has only been tested against a stand-in, not the live system.</p>
     </div>
   </section>
 
   <section class="alt" id="screens">
     <div class="wrap">
+      <p class="kicker">Screens</p>
       <h2>What it looks like</h2>
-      <div class="grid two">
-        <figure><div class="shot"><img loading="lazy" src="img/setup.png" width="1650" height="1695" alt="Setup screen with business details, VAT question and a grid of business types with Cafe selected."></div><figcaption><strong>Setup.</strong> The business type decides which tools appear on the dashboard.</figcaption></figure>
-        <figure><div class="shot"><img loading="lazy" src="img/new-bill.png" width="1650" height="1178" alt="New bill screen with two items, customer details and a running total."></div><figcaption><strong>New bill.</strong> The total updates as items are typed.</figcaption></figure>
-        <figure><div class="shot"><img loading="lazy" src="img/bill.png" width="1650" height="1140" alt="A tax invoice for Everest Trading showing items, discount, VAT and total."></div><figcaption><strong>Tax invoice.</strong> Ready to print, with BS and AD dates.</figcaption></figure>
-        <figure><div class="shot"><img loading="lazy" src="img/credit-note.png" width="1650" height="1167" alt="A credit note referring to the original bill number with the reason for return."></div><figcaption><strong>Credit note.</strong> Names the original bill and the reason for the return.</figcaption></figure>
+      <div class="feature-row">
+        <div class="feature-text"><p class="kicker">Step 1</p><h3>Set up by business type</h3><p>Twenty business types, each with Nepali labels. The choice decides which tools the dashboard offers.</p></div>
+        <div class="shot"><img loading="lazy" src="img/setup.png" width="1650" height="1695" alt="Setup screen with business details, a VAT question and a grid of business types with Cafe selected."></div>
       </div>
+      <div class="feature-row">
+        <div class="feature-text"><p class="kicker">Step 2</p><h3>Issue a bill</h3><p>Type the items; taxable amount, VAT and total update as you go. Customer details and payment method are one glance away.</p></div>
+        <div class="shot"><img loading="lazy" src="img/new-bill.png" width="1650" height="1178" alt="New bill screen with two items, customer details and a running total."></div>
+      </div>
+      <div class="feature-row">
+        <div class="feature-text"><p class="kicker">Step 3</p><h3>Print a proper tax invoice</h3><p>Business details, BS and AD dates, fiscal year and the VAT breakdown. Reprints are labelled automatically.</p></div>
+        <div class="shot"><img loading="lazy" src="img/bill.png" width="1650" height="1140" alt="A tax invoice showing items, discount, VAT and total."></div>
+      </div>
+      <div class="feature-row">
+        <div class="feature-text"><p class="kicker">Returns</p><h3>Correct with a credit note</h3><p>Pick what came back and why. The amount and VAT come from the original bill.</p></div>
+        <div class="shot"><img loading="lazy" src="img/credit-note.png" width="1650" height="1167" alt="A credit note referring to the original bill number with the reason for return."></div>
+      </div>
+      <div class="feature-row">
+        <div class="feature-text"><p class="kicker">Reports</p><h3>Sales register, ready for inspection</h3><p>One row per bill in the IRD's column layout, with a CSV download.</p></div>
+        <div class="shot"><img loading="lazy" src="img/sales-register.png" width="1650" height="930" alt="Sales register table with fiscal year, bill number, customer, amounts and tax columns."></div>
+      </div>
+      
     </div>
   </section>
 
-  <section id="demo">
+  <section id="compliance">
     <div class="wrap">
-      <h2>Try the demo</h2>
+      <p class="kicker">Compliance</p>
+      <h2>Where Bijak stands against the procedure</h2>
+      <p class="intro">The draft procedure names eight functions billing software must have. This table is kept honest: “built” means working and tested, nothing more.</p>
+      <div class="progress" role="img" aria-label="2 of the 8 required functions are built">
+        <div class="track"><div class="fill" style="width:25%"></div></div>
+        <p>2 of the 8 required functions are built</p>
+      </div>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Where Bijak stands against the procedure">
+        <table>
+          <thead><tr><th scope="col">Requirement</th><th scope="col">Status</th><th scope="col">Detail</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Issue invoices (बीजक)</th><td><span class="pill ok">Built</span></td><td>Tax invoices and plain invoices, gapless numbering per fiscal year.</td></tr>
+            <tr><th scope="row">Issue credit notes</th><td><span class="pill ok">Built</span></td><td>For returned goods. Price corrections without a return are not covered yet.</td></tr>
+            <tr><th scope="row">Issue debit notes</th><td><span class="pill no">Not yet</span></td><td>The numbering and storage exist; there is no screen.</td></tr>
+            <tr><th scope="row">Record payments received</th><td><span class="pill no">Not yet</span></td><td></td></tr>
+            <tr><th scope="row">Enter purchases</th><td><span class="pill no">Not yet</span></td><td></td></tr>
+            <tr><th scope="row">Enter payments made</th><td><span class="pill no">Not yet</span></td><td></td></tr>
+            <tr><th scope="row">Issue TDS certificates</th><td><span class="pill no">Not yet</span></td><td></td></tr>
+            <tr><th scope="row">Enter challans</th><td><span class="pill no">Not yet</span></td><td></td></tr>
+            <tr><th scope="row">No editing or deleting of issued bills</th><td><span class="pill ok">Built</span></td><td>Enforced by the database, not only the application.</td></tr>
+            <tr><th scope="row">Activity log</th><td><span class="pill ok">Built</span></td><td>Tamper-evident; covers logins, bills, prints, returns and IRD delivery.</td></tr>
+            <tr><th scope="row">Reprints marked as copies</th><td><span class="pill ok">Built</span></td><td>With print count, time and user.</td></tr>
+            <tr><th scope="row">Sales register in the IRD layout</th><td><span class="pill part">Partly</span></td><td>Built from the column list of the 2074 procedure; to be checked against the current annex.</td></tr>
+            <tr><th scope="row">Automatic reporting to CBMS</th><td><span class="pill part">Partly</span></td><td>Queue, retry and offline handling are built. Not yet run against the IRD test server.</td></tr>
+            <tr><th scope="row">Reporting to VCTS</th><td><span class="pill no">Not yet</span></td><td></td></tr>
+            <tr><th scope="row">UBL and iXBRL formats</th><td><span class="pill no">Not yet</span></td><td>Waiting for the published profile.</td></tr>
+            <tr><th scope="row">Listing with the IRD</th><td><span class="pill no">Not yet</span></td><td>Needs an applicant and a successful test report.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">The official text of the current procedure and its technical annexes was not available while this was built, so every item still has to be checked against it clause by clause.</p>
+    </div>
+  </section>
+
+  <section class="dark" id="demo">
+    <div class="wrap">
+      <p class="kicker">Demo</p>
+      <h2>Try it in five minutes</h2>
       <p class="intro">The demo is a sample cafe with six bills and one return already issued. There is no hosted demo yet, so for now it runs on your own computer or server.</p>
       <div class="demo">
         <div>
           <h3>With Docker (one command)</h3>
           <p class="note">Needs only Docker. The database is included.</p>
-<pre tabindex="0" aria-label="Commands to run the demo with Docker"><code>git clone https://github.com/nirajbhusal/bijak
+<pre tabindex="0" lang="en" aria-label="With Docker (one command)"><code>git clone https://github.com/nirajbhusal/bijak
 cd bijak
 APP_DEMO=true docker compose up -d</code></pre>
           <p class="note">Open <code>http://localhost:8080</code>. The demo data resets itself every night. Leave out <code>APP_DEMO=true</code> to start with your own business instead.</p>
-          <h3 style="margin-top:1.75rem">Without Docker</h3>
-          <p class="note">Needs PHP 8.3+, Composer, Node.js and PostgreSQL 14+.</p>
-<pre tabindex="0" aria-label="Commands to run the demo without Docker"><code>composer install
+          <details>
+            <summary>Without Docker</summary>
+            <p class="note">Needs PHP 8.3+, Composer, Node.js and PostgreSQL 14+.</p>
+<pre tabindex="0" lang="en" aria-label="Without Docker"><code>composer install
 npm install &amp;&amp; npm run build
 cp .env.example .env
 php artisan key:generate
@@ -115,38 +188,34 @@ php artisan key:generate
 php artisan migrate
 php artisan bijak:demo
 php artisan serve</code></pre>
+          </details>
         </div>
-        <div class="card">
+        <div class="login-card">
           <h3>Demo login</h3>
           <dl class="creds">
-            <dt>Email</dt><dd>demo@bijak.test</dd>
-            <dt>Password</dt><dd>bijak-demo</dd>
+            <dt>Email</dt><dd lang="en">demo@bijak.test</dd>
+            <dt>Password</dt><dd lang="en">bijak-demo</dd>
           </dl>
-          <img loading="lazy" src="img/login.png" width="750" height="630" alt="Login screen showing the demo email and password." style="margin-top:1rem;border:1px solid var(--line);border-radius:0.5rem">
           <p class="note">This login exists only on a demo install. A normal install has no built-in account: the setup screen asks you to create your own.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="alt" id="roadmap">
+  <section id="roadmap">
     <div class="wrap">
-      <h2>Roadmap</h2>
-      <p class="intro">The draft procedure lists the minimum a billing system must do. This is where Bijak stands against it.</p>
+      <p class="kicker">Roadmap</p>
+      <h2>Built, and what comes next</h2>
       <div class="grid two">
-        <div class="card">
-          <h3>Built</h3>
-          <ul class="checks done">
-            <li>Issue invoices (बीजक)</li>
-            <li>Issue credit notes (क्रेडिट नोट)</li>
-            <li>Immutable records, gapless numbering, audit log</li>
+        <div class="card"><h3>Built</h3><ul class="checks done">
+            <li>Invoices and credit notes</li>
+            <li>Immutable records, gapless numbering, activity log</li>
+            <li>Sales register with CSV export</li>
             <li>Offline queue for the central billing system</li>
             <li>Setup by business type, login, dashboard</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h3>Not built yet</h3>
-          <ul class="checks todo">
+            <li>One-command Docker install and demo mode</li>
+        </ul></div>
+        <div class="card"><h3>Not built yet</h3><ul class="checks todo">
             <li>Debit notes and price corrections</li>
             <li>Saved items and customers, barcode, quick sale</li>
             <li>Payments received and payments made</li>
@@ -155,27 +224,34 @@ php artisan serve</code></pre>
             <li>Challans and vehicle tracking (VCTS)</li>
             <li>UBL and iXBRL exports</li>
             <li>Staff accounts and roles</li>
-            <li>One-click installer and full Nepali translation</li>
-            <li>IRD listing</li>
-          </ul>
-        </div>
+            <li>Full Nepali translation of the software</li>
+            <li>IRD test report and listing</li>
+        </ul></div>
       </div>
     </div>
   </section>
 
-  <section id="contribute">
+  <section class="alt" id="contribute">
     <div class="wrap">
+      <p class="kicker">Contribute</p>
       <h2>Help build it</h2>
       <p class="intro">Bijak is one person's project so far. It needs people who know code, tax rules, and what a shop counter is really like.</p>
       <div class="grid two">
-        <div class="card"><h3>Developers</h3><p>Laravel, PHP, PostgreSQL and Tailwind. Pick anything from the “not built yet” list, or review what is there.</p></div>
-        <div class="card"><h3>Accountants and tax practitioners</h3><p>Check the VAT, credit note and numbering rules against the procedure, and tell us what a real audit asks for.</p></div>
-        <div class="card"><h3>Shop owners</h3><p>Try the demo and say what is missing for your kind of business. That decides what gets built first.</p></div>
-        <div class="card"><h3>People who know the IRD systems</h3><p>Experience with the central billing system, VCTS or software listing would save months of guesswork.</p></div>
+        <div class="card"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg><h3>Developers</h3><p>Laravel, PHP, PostgreSQL and Tailwind. Pick anything from the “not built yet” list, or review what is there.</p></div>
+        <div class="card"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><h3>Accountants and tax practitioners</h3><p>Check the VAT, credit note and numbering rules against the procedure, and say what a real audit asks for.</p></div>
+        <div class="card"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/></svg><h3>Shop owners</h3><p>Try the demo and say what is missing for your kind of business. That decides what gets built first.</p></div>
+        <div class="card"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c3 3 3 13 0 16M12 4c-3 3-3 13 0 16"/></svg><h3>People who know the IRD systems</h3><p>Experience with the central billing system, VCTS or software listing would save months of guesswork.</p></div>
       </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap">
+      <h2>Free billing software only happens if people build it together.</h2>
+      <p>Open an issue with an idea, a correction or a question. Every one of them helps.</p>
       <div class="actions">
-        <a class="btn primary" href="https://github.com/nirajbhusal/bijak/issues">Open an issue</a>
-        <a class="btn ghost" href="https://github.com/nirajbhusal/bijak">Read the code</a>
+        <a class="btn light" href="https://github.com/nirajbhusal/bijak/issues">Open an issue</a>
+        <a class="btn outline" href="https://github.com/nirajbhusal/bijak">Read the code</a>
       </div>
     </div>
   </section>
@@ -183,7 +259,7 @@ php artisan serve</code></pre>
 
 <footer>
   <div class="wrap">
-    <span>Bijak (बीजक) · AGPL-3.0-or-later</span>
+    <span class="brand"><img src="logo.svg" width="24" height="24" alt="">बीजक (Bijak) · AGPL-3.0-or-later</span>
     <span>Not affiliated with the Inland Revenue Department of Nepal.</span>
     <a href="https://github.com/nirajbhusal/bijak">github.com/nirajbhusal/bijak</a>
   </div>

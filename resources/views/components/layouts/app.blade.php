@@ -4,12 +4,13 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ $title ?? 'Bijak' }}</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen bg-slate-50 text-slate-900 antialiased print:bg-white">
     <header class="border-b border-slate-200 bg-white print:hidden">
         <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
-            <a href="/" class="text-lg font-semibold text-teal-700">बीजक <span class="font-normal text-slate-500">Bijak</span></a>
+            <a href="/" class="flex items-center gap-2 text-lg font-semibold text-teal-700"><img src="/logo.svg" width="28" height="28" alt="">बीजक <span class="font-normal text-slate-500">Bijak</span></a>
             @auth
                 <form method="POST" action="{{ route('logout') }}" class="flex items-center gap-3 text-sm">
                     @csrf
