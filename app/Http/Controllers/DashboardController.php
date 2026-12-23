@@ -26,6 +26,7 @@ class DashboardController extends Controller
             'invoicesToday' => (clone $today)->count(),
             'salesToday' => (string) ((clone $today)->sum('total_amount') ?: '0.00'),
             'pendingSync' => Document::query()->where('business_id', $business->id)->where('sync_status', '!=', 'synced')->count(),
+            'recentBills' => (clone $today)->latest('id')->limit(5)->get(),
             'features' => array_map(BusinessCategory::featureLabel(...), $business->category->features()),
         ]);
     }

@@ -6,8 +6,8 @@
     <title>{{ $title ?? 'Bijak' }}</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-screen bg-slate-50 text-slate-900 antialiased">
-    <header class="border-b border-slate-200 bg-white">
+<body class="min-h-screen bg-slate-50 text-slate-900 antialiased print:bg-white">
+    <header class="border-b border-slate-200 bg-white print:hidden">
         <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
             <a href="/" class="text-lg font-semibold text-teal-700">बीजक <span class="font-normal text-slate-500">Bijak</span></a>
             @auth

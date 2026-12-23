@@ -1,0 +1,90 @@
+@php
+    $money = fn (string $amount): string => number_format((float) $amount, 2);
+    $heading = $bill->business->vat_registered ? 'Tax Invoice' : 'Invoice';
+@endphp
+<x-layouts.app title="Bill #{{ $bill->number }} — Bijak">
+    <div class="flex flex-wrap items-center justify-between gap-3 print:hidden">
+        <div class="flex items-center gap-3">
+            <a href="{{ route('dashboard') }}" class="text-sm text-teal-700 hover:underline">← Dashboard</a>
+            @if (session('status'))
+                <span role="status" class="rounded-md bg-teal-50 px-3 py-1 text-sm text-teal-800">{{ session('status') }}</span>
+            @endif
+        </div>
+        <div class="flex gap-3">
+            <form method="POST" action="{{ route('bills.print', $bill) }}">
+                @csrf
+                <button class="rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium hover:bg-slate-100">
+                    {{ $bill->print_count ? 'Print a copy' : 'Print' }}
+                </button>
+            </form>
+            <a href="{{ route('bills.create') }}" class="rounded-md bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800">+ New bill</a>
+        </div>
+    </div>
+
+    <article class="mx-auto mt-6 max-w-3xl rounded-lg border border-slate-200 bg-white p-6 sm:p-8 print:mt-0 print:border-0 print:p-0" @if ($printLabel) data-print-now @endif>
+        <header class="text-center">
+            <h1 class="text-xl font-semibold">{{ $bill->business->name }}</h1>
+            <p class="text-sm text-slate-600">{{ $bill->business->address }}</p>
+            <p class="text-sm">{{ $bill->business->vat_registered ? 'VAT' : 'PAN' }} No: {{ $bill->business->pan }}</p>
+            <p class="mt-3 font-semibold uppercase tracking-wide">{{ $heading }}</p>
+            @if ($printLabel && $printLabel !== 'original')
+                <p class="text-sm font-medium">{{ $printLabel }}</p>
+            @endif
+        </header>
+
+        <dl class="mt-6 grid grid-cols-2 gap-x-6 gap-y-1 text-sm">
+            <div><dt class="inline text-slate-600">Bill no:</dt> <dd class="inline font-medium">{{ $bill->number }}</dd></div>
+            <div class="text-right"><dt class="inline text-slate-600">Date:</dt> <dd class="inline font-medium">{{ $bill->issued_on_bs }} BS</dd> <span class="text-slate-500">({{ $bill->issued_on->format('Y-m-d') }})</span></div>
+            <div><dt class="inline text-slate-600">Customer:</dt> <dd class="inline">{{ $bill->buyer_name ?: 'Cash customer' }}</dd></div>
+            <div class="text-right"><dt class="inline text-slate-600">Fiscal year:</dt> <dd class="inline">{{ $bill->fiscal_year }}</dd></div>
+            @if ($bill->buyer_pan)
+                <div><dt class="inline text-slate-600">Customer PAN:</dt> <dd class="inline">{{ $bill->buyer_pan }}</dd></div>
+            @endif
+            <div @class(['col-span-2' => ! $bill->buyer_pan, 'text-right' => $bill->buyer_pan])><dt class="inline text-slate-600">Payment:</dt> <dd class="inline">{{ ucfirst($bill->payment_mode) }}</dd></div>
+        </dl>
+
+        <table class="mt-6 w-full text-sm">
+            <thead class="border-y border-slate-300 text-left text-slate-600">
+                <tr>
+                    <th class="py-2 pr-2 font-medium">#</th>
+                    <th class="py-2 pr-2 font-medium">Item</th>
+                    <th class="py-2 pr-2 text-right font-medium">Qty</th>
+                    <th class="py-2 pr-2 text-right font-medium">Rate</th>
+                    <th class="py-2 pr-2 text-right font-medium">Discount</th>
+                    <th class="py-2 text-right font-medium">Amount</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+                @foreach ($bill->lines as $line)
+                    <tr>
+                        <td class="py-2 pr-2 text-slate-500">{{ $loop->iteration }}</td>
+                        <td class="py-2 pr-2">{{ $line->description }}@if ($line->tax_category !== 'taxable' && $bill->business->vat_registered) <span class="text-xs text-slate-500">({{ $line->tax_category === 'exempt' ? 'exempt' : 'zero rated' }})</span>@endif</td>
+                        <td class="py-2 pr-2 text-right tabular-nums">{{ rtrim(rtrim($line->quantity, '0'), '.') }}</td>
+                        <td class="py-2 pr-2 text-right tabular-nums">{{ $money($line->rate) }}</td>
+                        <td class="py-2 pr-2 text-right tabular-nums">{{ $money($line->discount) }}</td>
+                        <td class="py-2 text-right tabular-nums">{{ $money($line->amount) }}</td>
+                    </tr>
+                @endforeach
+            </tbody>
+        </table>
+
+        <dl class="ml-auto mt-4 flex w-full max-w-xs flex-col gap-1 border-t border-slate-300 pt-3 text-sm">
+            @if ($bill->business->vat_registered)
+                <div class="flex justify-between"><dt class="text-slate-600">Taxable amount</dt><dd class="tabular-nums">{{ $money($bill->taxable_amount) }}</dd></div>
+                <div class="flex justify-between"><dt class="text-slate-600">Non-taxable amount</dt><dd class="tabular-nums">{{ $money($bill->nonTaxableAmount()) }}</dd></div>
+                <div class="flex justify-between"><dt class="text-slate-600">VAT 13%</dt><dd class="tabular-nums">{{ $money($bill->vat_amount) }}</dd></div>
+            @endif
+            <div class="flex justify-between text-base font-semibold"><dt>Total Rs</dt><dd class="tabular-nums">{{ $money($bill->total_amount) }}</dd></div>
+        </dl>
+
+        <p class="mt-6 text-xs text-slate-500 print:hidden">
+            IRD status:
+            @if ($bill->sync_status === 'synced')
+                sent {{ $bill->synced_at?->format('Y-m-d H:i') }}
+            @else
+                waiting to be sent
+            @endif
+            · printed {{ $bill->print_count }} {{ Str::plural('time', $bill->print_count) }}
+        </p>
+    </article>
+</x-layouts.app>

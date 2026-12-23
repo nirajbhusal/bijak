@@ -115,7 +115,7 @@ class BillingCoreTest extends TestCase
         $issuer = app(DocumentIssuer::class);
         $doc = $this->issue();
 
-        $this->assertSame('Tax Invoice', $issuer->recordPrint($doc));
+        $this->assertSame('original', $issuer->recordPrint($doc));
         $this->assertSame('Copy of Original (1)', $issuer->recordPrint($doc));
         $this->assertSame(2, $doc->fresh()->print_count);
     }

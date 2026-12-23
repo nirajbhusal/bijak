@@ -142,7 +142,7 @@ class DocumentIssuer
             $document->syncOriginalAttribute('print_count');
             $this->audit->record('document.printed', $document, ['copy' => $count], $document->business_id, $userId);
 
-            return $count === 1 ? 'Tax Invoice' : 'Copy of Original ('.($count - 1).')';
+            return $count === 1 ? 'original' : 'Copy of Original ('.($count - 1).')';
         });
     }
 }

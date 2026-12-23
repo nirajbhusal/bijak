@@ -1,0 +1,86 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Enums\DocumentType;
+use App\Enums\TaxCategory;
+use App\Http\Requests\StoreBillRequest;
+use App\Models\Document;
+use App\Services\Cbms\CbmsSyncer;
+use App\Services\DocumentIssuer;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Validation\ValidationException;
+use Illuminate\View\View;
+use InvalidArgumentException;
+
+class BillController extends Controller
+{
+    public function index(Request $request): View
+    {
+        return view('bills.index', [
+            'bills' => Document::query()
+                ->where('business_id', $request->user()->business_id)
+                ->where('type', DocumentType::Invoice)
+                ->latest('id')
+                ->simplePaginate(50),
+        ]);
+    }
+
+    public function create(Request $request): View
+    {
+        return view('bills.create', ['vatRegistered' => $request->user()->business->vat_registered]);
+    }
+
+    public function store(StoreBillRequest $request, DocumentIssuer $issuer, CbmsSyncer $syncer): RedirectResponse
+    {
+        $data = $request->validated();
+        $lines = array_map(fn (array $line): array => [
+            'description' => $line['description'],
+            'quantity' => $line['quantity'],
+            'rate' => $line['rate'],
+            'discount' => $line['discount'] ?? '0',
+            'tax_category' => TaxCategory::from($line['tax_category']),
+        ], array_values($data['lines']));
+
+        try {
+            $bill = $issuer->issue($request->user()->business, [
+                'buyer_name' => $data['buyer_name'] ?? null,
+                'buyer_pan' => $data['buyer_pan'] ?? null,
+                'payment_mode' => $data['payment_mode'],
+                'issued_by' => $request->user()->id,
+                'lines' => $lines,
+            ]);
+        } catch (InvalidArgumentException $e) {
+            throw ValidationException::withMessages(['lines' => $e->getMessage()]);
+        }
+
+        $syncer->sync($bill);
+
+        return redirect()->route('bills.show', $bill)->with('status', 'Bill issued.');
+    }
+
+    public function show(Request $request, Document $bill): View
+    {
+        $this->ensureOwned($request, $bill);
+
+        return view('bills.show', [
+            'bill' => $bill->load('lines', 'business'),
+            'printLabel' => $request->session()->get('printLabel'),
+        ]);
+    }
+
+    /** Count the print before the page is sent to the printer, so every copy is recorded. */
+    public function print(Request $request, Document $bill, DocumentIssuer $issuer): RedirectResponse
+    {
+        $this->ensureOwned($request, $bill);
+
+        return redirect()->route('bills.show', $bill)
+            ->with('printLabel', $issuer->recordPrint($bill, $request->user()->id));
+    }
+
+    private function ensureOwned(Request $request, Document $bill): void
+    {
+        abort_unless($bill->business_id === $request->user()->business_id, 404);
+    }
+}

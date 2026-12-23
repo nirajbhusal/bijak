@@ -24,11 +24,32 @@
         </div>
     </dl>
 
+    <div class="mt-6 flex flex-wrap gap-3">
+        <a href="{{ route('bills.create') }}" class="rounded-md bg-teal-700 px-5 py-3 text-base font-semibold text-white hover:bg-teal-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2">+ New bill</a>
+        <a href="{{ route('bills.index') }}" class="rounded-md border border-slate-300 bg-white px-5 py-3 text-base font-medium hover:bg-slate-100">All bills</a>
+    </div>
+
+    @if ($recentBills->isNotEmpty())
+        <section class="mt-8">
+            <h2 class="font-semibold">Today's latest bills</h2>
+            <ul class="mt-3 divide-y divide-slate-200 rounded-lg border border-slate-200 bg-white">
+                @foreach ($recentBills as $bill)
+                    <li>
+                        <a href="{{ route('bills.show', $bill) }}" class="flex items-center justify-between gap-4 px-4 py-2.5 text-sm hover:bg-slate-50">
+                            <span>#{{ $bill->number }} · {{ $bill->buyer_name ?: 'Cash customer' }}</span>
+                            <span class="font-medium tabular-nums">Rs {{ number_format((float) $bill->total_amount, 2) }}</span>
+                        </a>
+                    </li>
+                @endforeach
+            </ul>
+        </section>
+    @endif
+
     <section class="mt-8">
-        <h2 class="font-semibold">Tools for a {{ strtolower($business->category->label()) }}</h2>
+        <h2 class="font-semibold">More tools for a {{ strtolower($business->category->label()) }}</h2>
         <p class="text-sm text-slate-600">Chosen from your business type. These screens are still being built.</p>
         <ul class="mt-3 grid gap-2 sm:grid-cols-3">
-            @foreach (['New bill', 'Credit / debit note', 'Purchases', ...$features] as $tool)
+            @foreach (['Credit / debit note', 'Purchases', ...$features] as $tool)
                 <li class="flex items-center justify-between rounded-md border border-dashed border-slate-300 bg-white px-3 py-2 text-sm">
                     {{ $tool }} <span class="text-xs text-slate-500">Coming soon</span>
                 </li>

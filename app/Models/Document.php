@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\DocumentType;
+use App\Support\Money;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -35,5 +36,11 @@ class Document extends Model
     public function reference(): BelongsTo
     {
         return $this->belongsTo(self::class, 'reference_document_id');
+    }
+
+    /** Exempt plus zero-rated sales, as a decimal string. */
+    public function nonTaxableAmount(): string
+    {
+        return Money::format(Money::toPaisa($this->exempt_amount) + Money::toPaisa($this->zero_rated_amount));
     }
 }

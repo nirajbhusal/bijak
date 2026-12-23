@@ -15,6 +15,9 @@ class CbmsSyncer
         if ($document->sync_status === 'synced') {
             return true;
         }
+        if ($this->gateway instanceof NullCbmsGateway) {
+            return false;
+        }
         $realtime = $document->sync_attempts === 0 && $document->issued_at->diffInMinutes(now()) < 5;
         $document->sync_attempts++;
 

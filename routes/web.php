@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BillController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\SetupController;
 use App\Http\Middleware\EnsureInstalled;
@@ -17,6 +18,11 @@ Route::middleware(EnsureInstalled::class)->group(function () {
 
     Route::middleware('auth')->group(function () {
         Route::get('/', DashboardController::class)->name('dashboard');
+        Route::get('/bills', [BillController::class, 'index'])->name('bills.index');
+        Route::get('/bills/new', [BillController::class, 'create'])->name('bills.create');
+        Route::post('/bills', [BillController::class, 'store'])->name('bills.store');
+        Route::get('/bills/{bill}', [BillController::class, 'show'])->name('bills.show')->whereNumber('bill');
+        Route::post('/bills/{bill}/print', [BillController::class, 'print'])->name('bills.print')->whereNumber('bill');
         Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     });
 });

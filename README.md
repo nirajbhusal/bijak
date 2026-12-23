@@ -3,7 +3,7 @@
 Free, open-source e-billing software for Nepali businesses, built to meet the
 Inland Revenue Department's विद्युतीय बीजक कार्यविधि. No subscription: install it and use it.
 
-**Status: early.** The compliance core, setup wizard, login and a starter dashboard work; billing screens are not built yet.
+**Status: early.** You can set up a business, issue bills and print them. Credit notes, purchases and the rest are not built yet.
 
 ## What exists
 
@@ -17,6 +17,7 @@ Inland Revenue Department's विद्युतीय बीजक कार�
 | CBMS sync with offline queue and retry | `app/Services/Cbms/` |
 | Bikram Sambat dates and fiscal year | `app/Support/FiscalYear.php` |
 | 20 business categories with feature flags | `app/Enums/BusinessCategory.php` |
+| New bill screen, printable bill with counted reprints, bill list | `app/Http/Controllers/BillController.php`, `resources/views/bills/` |
 | First-run setup wizard, login and category-based dashboard | `app/Http/Controllers/`, `resources/views/` |
 
 The CBMS adapter follows the API used under the 2074 procedure. It must be
@@ -24,7 +25,7 @@ re-checked against the specification published with the new procedure.
 
 ## Not built yet
 
-Billing screens, receipts and payments, purchase register, TDS certificates,
+Credit and debit note screens, saved items and customers, receipts and payments, purchase register, TDS certificates,
 challan and VCTS, UBL and iXBRL export, users and roles, print templates, installer.
 
 ## Run it
