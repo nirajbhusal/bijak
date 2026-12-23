@@ -1,8 +1,11 @@
 <?php
 
+use App\Services\Anchorer;
 use App\Services\AuditLogger;
 use App\Services\BackupService;
 use App\Services\Cbms\CbmsSyncer;
+use App\Services\Solana\SolanaClient;
+use App\Support\Base58;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Schedule;
@@ -29,6 +32,35 @@ Artisan::command('bijak:backup {--keep=30 : How many backups to keep}', function
     $this->info("Backup written to {$backups->directory()}/{$name}");
 })->purpose('Back up the database and activity log to storage/app/backups');
 
+Artisan::command('bijak:solana-key', function () {
+    $pair = sodium_crypto_sign_keypair();
+    $this->line('Wallet address (send it a little SOL for fees): '.Base58::encode(sodium_crypto_sign_publickey($pair)));
+    $this->line('SOLANA_SECRET_KEY='.Base58::encode(sodium_crypto_sign_secretkey($pair)));
+    $this->warn('Put the second line in your .env or bijak.env. Anyone who has it can spend from this wallet; it is not stored anywhere else.');
+})->purpose('Make a new Solana wallet key for sealing bills');
+
+Artisan::command('bijak:anchor {--verify : Check every seal against the records and the blockchain, and write nothing}', function (Anchorer $anchorer, SolanaClient $solana, AuditLogger $audit) {
+    if (! $solana->configured()) {
+        $this->line('Solana sealing is switched off. Set SOLANA_ANCHOR=true and SOLANA_SECRET_KEY to use it.');
+
+        return 0;
+    }
+    if ($this->option('verify')) {
+        $problems = $anchorer->verify(onChain: true);
+        $problems ? array_map($this->error(...), $problems) : $this->info('Every seal matches the records and the blockchain.');
+
+        return $problems ? 1 : 0;
+    }
+    $anchor = $anchorer->anchorPending();
+    if ($anchor) {
+        $audit->record('solana.sealed', null, ['bills' => $anchor->document_count, 'transaction' => $anchor->signature, 'cluster' => $anchor->cluster]);
+    }
+    $this->info($anchor ? "Sealed {$anchor->document_count} bill(s) in Solana transaction {$anchor->signature}" : 'Nothing new to seal.');
+
+    return 0;
+})->purpose('Seal new bills and the activity log on the Solana blockchain');
+
+Schedule::command('bijak:anchor')->hourly()->withoutOverlapping();
 Schedule::command('bijak:backup')->dailyAt('23:30')->withoutOverlapping();
 Schedule::command('bijak:sync')->everyFiveMinutes()->withoutOverlapping();
 

@@ -172,4 +172,26 @@
             · printed {{ $bill->print_count }} {{ Str::plural('time', $bill->print_count) }}
         </p>
     </article>
+
+    <section class="mx-auto mt-4 max-w-3xl rounded-lg border border-slate-200 bg-white p-4 text-sm print:hidden" aria-labelledby="seal-heading">
+        <h2 id="seal-heading" class="font-semibold">{{ __('Blockchain proof') }}</h2>
+        <p class="mt-1 text-slate-600">{{ __('Fingerprint') }}: <span class="break-all font-mono text-xs">{{ $seal['fingerprint'] }}</span></p>
+        @if (! $seal['anchor'])
+            <p class="mt-1 text-slate-600">{{ __('Not sealed on Solana yet. New bills are sealed every hour when sealing is switched on.') }}</p>
+        @elseif ($seal['matches'])
+            <p class="mt-1 text-teal-800">{{ __('Sealed on Solana (:cluster) on :date. This bill still matches its seal.', ['cluster' => $seal['anchor']->cluster, 'date' => $seal['anchor']->created_at->timezone(config('app.timezone'))->format('Y-m-d H:i')]) }}
+                <a href="{{ $seal['anchor']->explorerUrl() }}" target="_blank" rel="noopener" class="font-medium underline">{{ __('See the transaction') }}</a></p>
+            <details class="mt-2">
+                <summary class="cursor-pointer text-teal-700">{{ __('Proof details') }}</summary>
+                <p class="mt-2 text-slate-600">{{ __('Sealed root') }}: <span class="break-all font-mono text-xs">{{ $seal['anchor']->merkle_root }}</span></p>
+                <p class="mt-1 text-slate-600">{{ __('Memo in the transaction') }}: <span class="break-all font-mono text-xs">{{ $seal['anchor']->memo() }}</span></p>
+                @if ($seal['proof'])
+                    <p class="mt-1 text-slate-600">{{ __('Path from this bill to the root') }}:</p>
+                    <ol class="mt-1 list-decimal pl-5 font-mono text-xs break-all text-slate-600">@foreach ($seal['proof'] as [$side, $hash])<li>{{ $side }} {{ $hash }}</li>@endforeach</ol>
+                @endif
+            </details>
+        @else
+            <p role="alert" class="mt-1 font-medium text-red-800">{{ __('Warning: the bills in this seal no longer match what was written to Solana. A record has been changed outside Bijak.') }}</p>
+        @endif
+    </section>
 </x-layouts.app>

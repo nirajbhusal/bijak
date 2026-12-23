@@ -16,6 +16,7 @@ use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\PurchaseController;
 use App\Http\Controllers\SalesBookController;
 use App\Http\Controllers\SalesRegisterController;
+use App\Http\Controllers\SealController;
 use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\SetupController;
 use App\Http\Controllers\TdsCertificateController;
@@ -80,6 +81,7 @@ Route::middleware(EnsureInstalled::class)->group(function () {
 
         Route::middleware(EnsureOwner::class)->group(function () {
             Route::get('/reports/activity', ActivityLogController::class)->name('reports.activity');
+            Route::get('/reports/seals', SealController::class)->name('reports.seals');
             Route::get('/bills/{bill}/cancel', [BillCancellationController::class, 'create'])->name('bills.cancel.create')->whereNumber('bill');
             Route::post('/bills/{bill}/cancel', [BillCancellationController::class, 'store'])->name('bills.cancel.store')->whereNumber('bill');
             Route::get('/backups', [BackupController::class, 'index'])->name('backups.index');

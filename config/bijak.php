@@ -4,6 +4,28 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Solana seals
+    |--------------------------------------------------------------------------
+    |
+    | When switched on, Bijak writes a hash that covers every new bill and the
+    | activity log into a Solana transaction, so anyone can later prove the
+    | records were not rewritten. Only hashes are sent. The secret key is the
+    | wallet that pays the small network fee; keep it out of version control.
+    | Cluster is devnet, testnet or mainnet-beta and must match the RPC URL.
+    |
+    */
+
+    'solana' => [
+        'enabled' => (bool) env('SOLANA_ANCHOR', false),
+        'cluster' => env('SOLANA_CLUSTER', 'devnet'),
+        'rpc_url' => env('SOLANA_RPC_URL', 'https://api.devnet.solana.com'),
+        'secret_key' => env('SOLANA_SECRET_KEY'),
+        'confirm_tries' => 30,
+        'confirm_wait_ms' => 1000,
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Abbreviated tax invoice limit
     |--------------------------------------------------------------------------
     |

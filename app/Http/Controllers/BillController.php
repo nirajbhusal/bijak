@@ -9,6 +9,7 @@ use App\Models\Document;
 use App\Models\Item;
 use App\Models\Party;
 use App\Models\Payment;
+use App\Services\Anchorer;
 use App\Services\Cbms\CbmsSyncer;
 use App\Services\CreditNoteIssuer;
 use App\Services\DocumentIssuer;
@@ -93,7 +94,7 @@ class BillController extends Controller
         return response($exporter->export($bill), 200, ['Content-Type' => 'application/xml', 'Content-Disposition' => "attachment; filename=\"{$name}\""]);
     }
 
-    public function show(Request $request, Document $bill, CreditNoteIssuer $creditNotes, Ledger $ledger): View
+    public function show(Request $request, Document $bill, CreditNoteIssuer $creditNotes, Ledger $ledger, Anchorer $anchorer): View
     {
         $this->ensureOwned($request, $bill);
 
@@ -102,6 +103,7 @@ class BillController extends Controller
         return view('bills.show', [
             'bill' => $bill->load('lines', 'business', 'reference'),
             'printLabel' => $request->session()->get('printLabel'),
+            'seal' => $anchorer->status($bill),
             'creditNotes' => $isInvoice ? $bill->creditNotes()->oldest('id')->get() : collect(),
             'debitNotes' => $isInvoice ? Document::query()->where('reference_document_id', $bill->id)->where('type', DocumentType::DebitNote)->oldest('id')->get() : collect(),
             'payments' => $isInvoice ? Payment::query()->where('document_id', $bill->id)->whereNull('voided_at')->oldest('id')->get() : collect(),

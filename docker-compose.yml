@@ -27,6 +27,10 @@ services:
       CBMS_URL: ${CBMS_URL:-}
       CBMS_USERNAME: ${CBMS_USERNAME:-}
       CBMS_PASSWORD: ${CBMS_PASSWORD:-}
+      SOLANA_ANCHOR: ${SOLANA_ANCHOR:-false}
+      SOLANA_CLUSTER: ${SOLANA_CLUSTER:-devnet}
+      SOLANA_RPC_URL: ${SOLANA_RPC_URL:-https://api.devnet.solana.com}
+      SOLANA_SECRET_KEY: ${SOLANA_SECRET_KEY:-}
     volumes:
       - storage:/var/www/html/storage/app
 
