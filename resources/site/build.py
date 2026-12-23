@@ -14,7 +14,7 @@ import strings, guide
 OUT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else pathlib.Path(__file__).resolve().parents[2] / 'docs'
 REPO = 'https://github.com/nirajbhusal/bijak'
 SITE = 'https://nirajbhusal.github.io/bijak/'
-PAGES = ['', 'features', 'compliance', 'demo', 'contribute', 'guide']
+PAGES = ['', 'features', 'compliance', 'demo', 'contribute', 'guide', 'about']
 e = html.escape
 
 ICON = {
@@ -371,6 +371,39 @@ def contribute(L, X, lang):
   </section>'''
 
 
+def about(L, X, lang):
+    A = X['about']
+    facts = ''.join(f'<li><b>{n}</b><span>{t}</span></li>' for n, t in A['facts'])
+    faq = ''.join(f'<details class="faq"><summary>{q}</summary><p>{a}</p></details>' for q, a in A['faq'])
+    return f'''{page_hero(A['k'], A['h1'], A['lede'])}
+  <section>
+    <div class="wrap prose">
+      <h2>{A['story_h']}</h2>
+      {''.join(f'<p>{p}</p>' for p in A['story'])}
+    </div>
+  </section>
+  <section class="alt">
+    <div class="wrap">
+      <p class="kicker">{A['values_k']}</p>
+      <h2>{A['values_h']}</h2>
+      <div class="grid four">{cards(A['values'])}</div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <p class="kicker">{A['facts_k']}</p>
+      <h2>{A['facts_h']}</h2>
+      <ul class="stats flat">{facts}</ul>
+    </div>
+  </section>
+  <section class="alt">
+    <div class="wrap prose">
+      <h2>{A['faq_h']}</h2>
+      {faq}
+    </div>
+  </section>'''
+
+
 def guide_page(G, lang):
     toc = ''.join(f'<li><a href="#{sid}">{t}</a></li>' for sid, t, _ in G['sections'])
     secs = ''.join(f'''
@@ -387,7 +420,7 @@ def guide_page(G, lang):
 
 EXTRA = {
     'en': dict(
-        nav={'': 'Home', 'features': 'Features', 'compliance': 'Compliance', 'demo': 'Demo', 'contribute': 'Contribute', 'guide': 'Tax guide'},
+        nav={'': 'Home', 'features': 'Features', 'compliance': 'Compliance', 'demo': 'Demo', 'contribute': 'Contribute', 'guide': 'Tax guide', 'about': 'About'},
         stats=[('Rs 0', 'monthly fee, forever'), ('20', 'types of business supported'), ('13%', 'VAT worked out for you'), ('94', 'automated tests guarding the rules')],
         flow_k='How a bill travels', flow_h='From the counter to the tax office',
         flow_p='Every bill follows the same four steps, whether the internet is up or not.',
@@ -425,7 +458,7 @@ EXTRA = {
               ('Then', 'Testing with the IRD and listing', 'A run on the IRD test server, then the listing application.')],
     ),
     'ne': dict(
-        nav={'': 'गृहपृष्ठ', 'features': 'सुविधा', 'compliance': 'नियम पालना', 'demo': 'डेमो', 'contribute': 'योगदान', 'guide': 'कर मार्गदर्शन'},
+        nav={'': 'गृहपृष्ठ', 'features': 'सुविधा', 'compliance': 'नियम पालना', 'demo': 'डेमो', 'contribute': 'योगदान', 'guide': 'कर मार्गदर्शन', 'about': 'हाम्रो बारेमा'},
         stats=[('रु ०', 'मासिक शुल्क, सधैँका लागि'), ('२०', 'किसिमका व्यवसायका लागि'), ('१३%', 'भ्याट आफैँ हिसाब हुन्छ'), ('९४', 'स्वचालित परीक्षणले नियम जाँच्छन्')],
         flow_k='बिलको यात्रा', flow_h='काउन्टरदेखि कर कार्यालयसम्म',
         flow_p='इन्टरनेट भए पनि नभए पनि हरेक बिल यिनै चार चरण पार गर्छ।',
@@ -469,6 +502,49 @@ EXTRA['ne']['try'] = [('बिल काट्नुहोस्', '“+ New bil
                       ('दुई पटक प्रिन्ट गर्नुहोस्', 'दोस्रो प्रिन्टमा “Copy of Original (1)” लेखिन्छ।'),
                       ('नियम तोड्न खोज्नुहोस्', 'बेचेको भन्दा बढी फिर्ता गर्नुहोस् वा एउटै बिल दुई पटक रद्द गर्नुहोस्। बीजकले मान्दैन।')]
 
+EXTRA['en']['about'] = dict(
+    k='About', h1='A billing tool that belongs to <em>the shops that use it</em>',
+    lede='Bijak is a free, open-source e-billing project from Nepal. Nobody sells it, and nobody can take it away from the people who run it.',
+    story_h='Why Bijak exists',
+    story=['Nepal’s tax rules ask more and more businesses to issue bills from software that the Inland Revenue Department has listed, and to report those bills to its central system. For a large company that is a line in the budget. For a kirana shop, a tea stall or a small pharmacy, a yearly software fee is one more cost of simply following the law.',
+           'Bijak started in 2026 to remove that cost. बीजक is the Nepali word for an invoice, and the project is exactly that: the invoice, the records behind it and the reports the tax office asks for, built in the open so anyone can read how it works, run it on their own computer and improve it.',
+           'It is maintained by <a href="https://github.com/nirajbhusal">Niraj Bhusal</a>, a developer in Nepal, with help from anyone who wants to contribute. It is not a company, it has no investors, and it is not connected to the Inland Revenue Department.'],
+    values_k='What we hold to', values_h='Four promises',
+    values=[('coin', 'Free, and it stays free', 'The AGPL-3.0 licence means the code, and every improved version of it that someone offers as a service, stays open.'),
+            ('lock', 'The rules come first', 'Bills that cannot be edited, numbers that cannot skip and a log that cannot be rewritten are enforced by the database, not by good intentions.'),
+            ('box', 'Your records are yours', 'Bijak runs on your computer or your server. There is no account with us and we never see your data.'),
+            ('check', 'Honest about what works', 'The compliance page says “built” only for things that are working and tested, and it lists what is missing.')],
+    facts_k='The project today', facts_h='Bijak in numbers',
+    facts=[('6 of 8', 'required billing functions built'), ('94', 'automated tests'), ('2', 'languages on this site'), ('0', 'businesses using it for real bills yet')],
+    faq_h='Common questions',
+    faq=[('Can I use Bijak for my real bills today?', 'Not yet. Software must be listed by the Inland Revenue Department before its bills count, and Bijak has not been listed. You can try it with the demo.'),
+         ('Who pays for it?', 'Nobody. It is built in spare time. If you run it yourself, your only cost is the computer or hosting.'),
+         ('Is Bijak part of the government?', 'No. It is an independent community project. It follows the published e-billing procedure but has no official status.'),
+         ('How can I help?', 'Test it and report problems, check the tax rules if you are an accountant, improve the Nepali wording, or write code. The Contribute page explains how.'),
+         ('How do I get in touch?', f'Open an issue on <a href="{REPO}/issues">GitHub</a>. That keeps questions and answers public for the next person.')],
+)
+EXTRA['ne']['about'] = dict(
+    k='हाम्रो बारेमा', h1='प्रयोग गर्ने <em>पसलकै आफ्नो</em> बिलिङ सफ्टवेयर',
+    lede='बीजक नेपालमा बनेको निःशुल्क र खुला स्रोतको विद्युतीय बिलिङ परियोजना हो। यसलाई कसैले बेच्दैन, र चलाउनेबाट कसैले खोस्न सक्दैन।',
+    story_h='बीजक किन बन्यो',
+    story=['नेपालको कर नियमले झन् धेरै व्यवसायलाई आन्तरिक राजस्व विभागमा सूचीकृत सफ्टवेयरबाट बिल जारी गर्न र ती बिलको विवरण केन्द्रीय प्रणालीमा पठाउन भन्छ। ठूलो कम्पनीका लागि यो बजेटको एउटा शीर्षक मात्र हो। किराना पसल, चिया पसल वा सानो फार्मेसीका लागि भने वार्षिक सफ्टवेयर शुल्क कानुन पालना गर्नकै लागि थपिएको खर्च हो।',
+           'त्यही खर्च हटाउन २०२६ मा बीजक सुरु भयो। बीजक भनेकै बिल हो, र यो परियोजना पनि त्यही हो: बिल, त्यसका रेकर्ड र कर कार्यालयले माग्ने प्रतिवेदन। यो खुला रूपमा बनेको छ, त्यसैले जो कोहीले यसले कसरी काम गर्छ भनेर पढ्न, आफ्नै कम्प्युटरमा चलाउन र सुधार्न सक्छ।',
+           'यसको रेखदेख नेपालका डेभलपर <a href="https://github.com/nirajbhusal">निरज भुसाल</a>ले गर्छन्, र योगदान गर्न चाहने जो कोहीको सहयोग लिइन्छ। यो कम्पनी होइन, यसमा लगानीकर्ता छैनन्, र यो आन्तरिक राजस्व विभागसँग आबद्ध छैन।'],
+    values_k='हाम्रा आधार', values_h='चार प्रतिबद्धता',
+    values=[('coin', 'निःशुल्क, र सधैँ निःशुल्क', 'AGPL-3.0 इजाजतपत्रका कारण यो कोड, र कसैले सेवाका रूपमा दिने यसको सुधारिएको संस्करण पनि, खुला नै रहन्छ।'),
+            ('lock', 'नियम पहिले', 'सच्याउन नमिल्ने बिल, नछुट्ने नम्बर र फेर्न नमिल्ने लग डाटाबेसले नै लागू गर्छ।'),
+            ('box', 'रेकर्ड तपाईंकै', 'बीजक तपाईंकै कम्प्युटर वा सर्भरमा चल्छ। हामीसँग खाता खोल्नु पर्दैन र तपाईंको डाटा हामी कहिल्यै देख्दैनौँ।'),
+            ('check', 'के चल्छ भन्नेमा इमानदार', 'नियम पालना पृष्ठमा चलेको र परीक्षण भएको कुरालाई मात्र “बनेको” भनिएको छ, र के बाँकी छ त्यो पनि लेखिएको छ।')],
+    facts_k='अहिलेको अवस्था', facts_h='अङ्कमा बीजक',
+    facts=[('८ मध्ये ६', 'अनिवार्य बिलिङ काम बनिसकेका'), ('९४', 'स्वचालित परीक्षण'), ('२', 'भाषामा यो साइट'), ('०', 'व्यवसायले अहिलेसम्म वास्तविक बिलमा प्रयोग गरेका')],
+    faq_h='धेरै सोधिने प्रश्न',
+    faq=[('के म आजै बीजकबाट वास्तविक बिल काट्न सक्छु?', 'अहिले सक्नुहुन्न। बिल मान्य हुन सफ्टवेयर आन्तरिक राजस्व विभागमा सूचीकृत हुनुपर्छ, र बीजक सूचीकृत भएको छैन। डेमोबाट चलाएर हेर्न सक्नुहुन्छ।'),
+         ('यसको खर्च कसले बेहोर्छ?', 'कसैले पनि होइन। यो फुर्सदको समयमा बनेको हो। आफैँ चलाउँदा कम्प्युटर वा होस्टिङको खर्च मात्र लाग्छ।'),
+         ('के बीजक सरकारको हो?', 'होइन। यो स्वतन्त्र सामुदायिक परियोजना हो। यसले प्रकाशित विद्युतीय बिलिङ कार्यविधि पछ्याउँछ तर यसको कुनै आधिकारिक हैसियत छैन।'),
+         ('म कसरी सघाउन सक्छु?', 'चलाएर समस्या बताउनुहोस्, लेखापाल हुनुहुन्छ भने कर नियम जाँच्नुहोस्, नेपाली शब्द सुधार्नुहोस्, वा कोड लेख्नुहोस्। योगदान पृष्ठमा तरिका छ।'),
+         ('सम्पर्क कसरी गर्ने?', f'<a href="{REPO}/issues">GitHub</a> मा issue खोल्नुहोस्। यसले प्रश्न र उत्तर अरूका लागि पनि सार्वजनिक राख्छ।')],
+)
+
 for lang, L, G in (('en', strings.EN, guide.en()), ('ne', strings.NE, guide.ne())):
     X = EXTRA[lang]
     brand = 'Bijak (बीजक)' if lang == 'en' else 'बीजक (Bijak)'
@@ -479,6 +555,7 @@ for lang, L, G in (('en', strings.EN, guide.en()), ('ne', strings.NE, guide.ne()
         'demo': (f"{X['nav']['demo']} — {brand}", L['demo_p'], demo(L, X, lang)),
         'contribute': (f"{X['nav']['contribute']} — {brand}", L['con_p'], contribute(L, X, lang)),
         'guide': (G['title'], G['desc'], guide_page(G, lang)),
+        'about': (f"{X['nav']['about']} — {brand}", X['about']['lede'], about(L, X, lang)),
     }
     for page, (title, desc, body) in bodies.items():
         folder = OUT / ('ne' if lang == 'ne' else '') / page

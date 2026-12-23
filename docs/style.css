@@ -239,3 +239,8 @@ a.card.link h3 { color: var(--teal-d); }
 :lang(ne) .road .when { letter-spacing: 0; font-size: .92rem; }
 .road p { margin: 0; color: var(--muted); font-size: .97rem; }
 h2.h3 { font-size: 1.25rem; letter-spacing: 0; }
+.stats.flat { transform: none; margin-top: 30px; box-shadow: none; }
+.faq { border-bottom: 1px solid var(--line); padding: 14px 0; }
+.faq summary { cursor: pointer; font-weight: 600; font-size: 1.05rem; }
+.faq p { margin: 10px 0 0; color: var(--muted); }
+.grid.four { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
