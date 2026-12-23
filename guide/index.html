@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tax guide for Nepali shops: PAN, VAT, bills and IRD rules — Bijak</title>
 <meta name="description" content="A plain-language guide for Nepali shop owners: PAN and VAT, do&#x27;s and don&#x27;ts for bills, e-billing, the IRD bill prize scheme and recent changes.">
+<meta property="og:title" content="Tax guide for Nepali shops: PAN, VAT, bills and IRD rules — Bijak">
+<meta property="og:description" content="A plain-language guide for Nepali shop owners: PAN and VAT, do&#x27;s and don&#x27;ts for bills, e-billing, the IRD bill prize scheme and recent changes.">
+<meta property="og:image" content="https://nirajbhusal.github.io/bijak/img/dashboard.png">
+<meta property="og:type" content="website">
 <meta name="theme-color" content="#042f2e">
 <link rel="icon" type="image/svg+xml" href="../logo.svg">
 <link rel="stylesheet" href="../style.css">
@@ -16,13 +20,11 @@
 <header class="site">
   <div class="wrap">
     <a class="brand" href="../"><img src="../logo.svg" width="32" height="32" alt=""><b lang="ne">बीजक</b> <span>Bijak</span></a>
-    <nav aria-label="Site">
-      <ul>
-        <li><a href="../">Bijak home</a></li>
-        <li><a class="lang" href="../ne/guide/" lang="ne" hreflang="ne">नेपाली</a></li>
-        <li><a class="gh" href="https://github.com/nirajbhusal/bijak">GitHub</a></li>
-      </ul>
-    </nav>
+    <div class="tools">
+      <a class="lang" href="../ne/guide/" lang="ne" hreflang="ne">नेपाली</a>
+      <a class="gh" href="https://github.com/nirajbhusal/bijak">GitHub</a>
+    </div>
+    <nav class="main" aria-label="Sections"><ul><li><a href="../">Home</a></li><li><a href="../features/">Features</a></li><li><a href="../compliance/">Compliance</a></li><li><a href="../demo/">Demo</a></li><li><a href="../contribute/">Contribute</a></li><li><a href="../guide/" aria-current="page">Tax guide</a></li></ul></nav>
   </div>
 </header>
 <main id="main">
@@ -35,7 +37,6 @@
   </div>
   <div class="notice"><div class="wrap"><p><strong>Not official, and not tax advice.</strong> This guide was put together from news reports and published tax guides, not from the IRD directly, and some of those sources disagree. Confirm anything important with the IRD or an accountant before acting on it.</p></div></div>
   <div class="wrap"><nav class="toc" aria-label="On this page"><ol><li><a href="#basics">PAN and VAT: the basics</a></li><li><a href="#vat">VAT essentials</a></li><li><a href="#dos">Do's and don'ts for shops</a></li><li><a href="#sample">A sample bill, piece by piece</a></li><li><a href="#ebilling">Electronic billing and CBMS</a></li><li><a href="#prize">The bill prize scheme for customers</a></li><li><a href="#updates">Recent changes (fiscal year 2083/84)</a></li><li><a href="#penalties">Penalties</a></li><li><a href="#verify">Where to confirm</a></li></ol></nav></div>
-
   <section id="basics">
     <div class="wrap prose">
       <h2>PAN and VAT: the basics</h2>
@@ -97,7 +98,7 @@
         <li><b>CBMS.</b> The Central Billing Monitoring System receives bill details from the software as they are issued. An IRD notice reportedly makes this compulsory above Rs 20 crore yearly turnover; other guides give different figures, so check the current notice.</li>
         <li><b>A revision is coming.</b> In December 2026 the IRD was reported to be revising the procedure: simpler online approval, rules for cloud (SaaS) software, a defined minimum feature list, and re-listing of existing software within six months.</li>
       </ul>
-      <p class="note">Bijak is not yet listed. See <a href="../#compliance">where Bijak stands</a>.</p>
+      <p class="note">Bijak is not yet listed. See <a href="../compliance/">where Bijak stands</a>.</p>
     </div>
   </section>
   <section id="prize" class="alt">
@@ -145,12 +146,22 @@
       <p class="note">Last reviewed: 23 December 2026 (8 Poush 2083). Spotted something wrong or out of date? <a href="https://github.com/nirajbhusal/bijak/issues">Tell us on GitHub</a>.</p>
     </div>
   </section>
+  <section class="cta">
+    <div class="wrap">
+      <h2>Free billing software only happens if people build it together.</h2>
+      <p>Open an issue with an idea, a correction or a question. Every one of them helps.</p>
+      <div class="actions">
+        <a class="btn light" href="https://github.com/nirajbhusal/bijak/issues">Open an issue</a>
+        <a class="btn outline" href="../contribute/">Contribute</a>
+      </div>
+    </div>
+  </section>
 </main>
 <footer>
   <div class="wrap">
-    <span class="brand"><img src="../logo.svg" width="24" height="24" alt="">बीजक (Bijak)</span>
+    <span class="brand"><img src="../logo.svg" width="24" height="24" alt="">बीजक (Bijak) · AGPL-3.0-or-later</span>
     <span>Not affiliated with the Inland Revenue Department of Nepal.</span>
-    <a href="https://github.com/nirajbhusal/bijak/issues">Report a correction</a>
+    <a href="https://github.com/nirajbhusal/bijak">github.com/nirajbhusal/bijak</a>
   </div>
 </footer>
 </body>

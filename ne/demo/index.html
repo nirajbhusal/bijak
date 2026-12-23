@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>डेमो — बीजक (Bijak)</title>
+<meta name="description" content="डेमोमा एउटा नमुना क्याफे छ, जसमा छ वटा बिल र एउटा फिर्ता पहिल्यै जारी गरिएका छन्। अनलाइन डेमो अहिले छैन, त्यसैले यो तपाईंकै कम्प्युटर वा सर्भरमा चलाउनुपर्छ।">
+<meta property="og:title" content="डेमो — बीजक (Bijak)">
+<meta property="og:description" content="डेमोमा एउटा नमुना क्याफे छ, जसमा छ वटा बिल र एउटा फिर्ता पहिल्यै जारी गरिएका छन्। अनलाइन डेमो अहिले छैन, त्यसैले यो तपाईंकै कम्प्युटर वा सर्भरमा चलाउनुपर्छ।">
+<meta property="og:image" content="https://nirajbhusal.github.io/bijak/img/dashboard.png">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#042f2e">
+<link rel="icon" type="image/svg+xml" href="../../logo.svg">
+<link rel="stylesheet" href="../../style.css">
+<link rel="alternate" hreflang="ne" href="https://nirajbhusal.github.io/bijak/ne/demo/">
+<link rel="alternate" hreflang="en" href="https://nirajbhusal.github.io/bijak/demo/">
+</head>
+<body>
+<a class="skip" href="#main">मुख्य सामग्रीमा जानुहोस्</a>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../../ne/"><img src="../../logo.svg" width="32" height="32" alt=""><b lang="ne">बीजक</b> <span>Bijak</span></a>
+    <div class="tools">
+      <a class="lang" href="../../demo/" lang="en" hreflang="en">English</a>
+      <a class="gh" href="https://github.com/nirajbhusal/bijak">GitHub</a>
+    </div>
+    <nav class="main" aria-label="खण्डहरू"><ul><li><a href="../../ne/">गृहपृष्ठ</a></li><li><a href="../../ne/features/">सुविधा</a></li><li><a href="../../ne/compliance/">नियम पालना</a></li><li><a href="../../ne/demo/" aria-current="page">डेमो</a></li><li><a href="../../ne/contribute/">योगदान</a></li><li><a href="../../ne/guide/">कर मार्गदर्शन</a></li></ul></nav>
+  </div>
+</header>
+<main id="main">
+  <div class="hero slim">
+    <div class="wrap">
+      <p class="eyebrow">डेमो</p>
+      <h1>पाँच मिनेटमा चलाएर हेर्नुहोस्</h1>
+      <p class="lede">डेमोमा एउटा नमुना क्याफे छ, जसमा छ वटा बिल र एउटा फिर्ता पहिल्यै जारी गरिएका छन्। अनलाइन डेमो अहिले छैन, त्यसैले यो तपाईंकै कम्प्युटर वा सर्भरमा चलाउनुपर्छ।</p>
+    </div>
+  </div>
+  <section class="dark">
+    <div class="wrap">
+      <div class="demo">
+        <div>
+          <h2 class="h3">Docker बाट (एउटै कमाण्ड)</h2>
+          <p class="note">Docker मात्र चाहिन्छ। डाटाबेस सँगै आउँछ।</p>
+<pre tabindex="0" lang="en" aria-label="Docker बाट (एउटै कमाण्ड)"><code>git clone https://github.com/nirajbhusal/bijak
+cd bijak
+APP_DEMO=true docker compose up -d</code></pre>
+          <p class="note"><code>http://localhost:8080</code> खोल्नुहोस्। डेमोको डाटा हरेक राति आफैँ रिसेट हुन्छ। आफ्नै व्यवसायबाट सुरु गर्न <code>APP_DEMO=true</code> नलेख्नुहोस्।</p>
+          <details>
+            <summary>Docker बिना</summary>
+            <p class="note">PHP 8.3+, Composer, Node.js र PostgreSQL 14+ चाहिन्छ।</p>
+<pre tabindex="0" lang="en" aria-label="Docker बिना"><code>composer install
+npm install &amp;&amp; npm run build
+cp .env.example .env
+php artisan key:generate
+<span class="c"># set your PostgreSQL details (DB_*) in .env, then:</span>
+php artisan migrate
+php artisan bijak:demo
+php artisan serve</code></pre>
+          </details>
+        </div>
+        <div class="login-card">
+          <h2 class="h3">डेमो लगइन</h2>
+          <dl class="creds">
+            <dt>इमेल</dt><dd lang="en">demo@bijak.test</dd>
+            <dt>पासवर्ड</dt><dd lang="en">bijak-demo</dd>
+          </dl>
+          <p class="note">यो लगइन डेमो इन्स्टलमा मात्र हुन्छ। साधारण इन्स्टलमा पहिल्यै बनेको कुनै खाता हुँदैन; सेटअप स्क्रिनमा तपाईंले आफ्नै खाता बनाउनुहुन्छ।</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <p class="kicker">चलेपछि</p>
+      <h2>डेमोमा गरेर हेर्ने तीन कुरा</h2>
+      <ol class="steps"><li><span class="num">1</span><h3>बिल काट्नुहोस्</h3><p>“+ New bill” थिच्नुहोस्, दुई सामान थप्नुहोस् र भ्याट तथा जम्मा रकम फेरिएको हेर्नुहोस्।</p></li><li><span class="num">2</span><h3>दुई पटक प्रिन्ट गर्नुहोस्</h3><p>दोस्रो प्रिन्टमा “Copy of Original (1)” लेखिन्छ।</p></li><li><span class="num">3</span><h3>नियम तोड्न खोज्नुहोस्</h3><p>बेचेको भन्दा बढी फिर्ता गर्नुहोस् वा एउटै बिल दुई पटक रद्द गर्नुहोस्। बीजकले मान्दैन।</p></li></ol>
+    </div>
+  </section>
+  <section class="cta">
+    <div class="wrap">
+      <h2>निःशुल्क बिलिङ सफ्टवेयर सबै मिलेर बनाए मात्र सम्भव हुन्छ।</h2>
+      <p>सुझाव, सच्याउनुपर्ने कुरा वा प्रश्न भए लेख्नुहोस्। हरेक कुराले सहयोग पुग्छ।</p>
+      <div class="actions">
+        <a class="btn light" href="https://github.com/nirajbhusal/bijak/issues">सुझाव वा समस्या लेख्नुहोस्</a>
+        <a class="btn outline" href="../../ne/contribute/">योगदान</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <span class="brand"><img src="../../logo.svg" width="24" height="24" alt="">बीजक (Bijak) · AGPL-3.0-or-later</span>
+    <span>यो आन्तरिक राजस्व विभागसँग आबद्ध छैन।</span>
+    <a href="https://github.com/nirajbhusal/bijak">github.com/nirajbhusal/bijak</a>
+  </div>
+</footer>
+</body>
+</html>

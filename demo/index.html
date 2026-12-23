@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo — Bijak (बीजक)</title>
+<meta name="description" content="The demo is a sample cafe with six bills and one return already issued. There is no hosted demo yet, so for now it runs on your own computer or server.">
+<meta property="og:title" content="Demo — Bijak (बीजक)">
+<meta property="og:description" content="The demo is a sample cafe with six bills and one return already issued. There is no hosted demo yet, so for now it runs on your own computer or server.">
+<meta property="og:image" content="https://nirajbhusal.github.io/bijak/img/dashboard.png">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#042f2e">
+<link rel="icon" type="image/svg+xml" href="../logo.svg">
+<link rel="stylesheet" href="../style.css">
+<link rel="alternate" hreflang="ne" href="https://nirajbhusal.github.io/bijak/ne/demo/">
+<link rel="alternate" hreflang="en" href="https://nirajbhusal.github.io/bijak/demo/">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../logo.svg" width="32" height="32" alt=""><b lang="ne">बीजक</b> <span>Bijak</span></a>
+    <div class="tools">
+      <a class="lang" href="../ne/demo/" lang="ne" hreflang="ne">नेपाली</a>
+      <a class="gh" href="https://github.com/nirajbhusal/bijak">GitHub</a>
+    </div>
+    <nav class="main" aria-label="Sections"><ul><li><a href="../">Home</a></li><li><a href="../features/">Features</a></li><li><a href="../compliance/">Compliance</a></li><li><a href="../demo/" aria-current="page">Demo</a></li><li><a href="../contribute/">Contribute</a></li><li><a href="../guide/">Tax guide</a></li></ul></nav>
+  </div>
+</header>
+<main id="main">
+  <div class="hero slim">
+    <div class="wrap">
+      <p class="eyebrow">Demo</p>
+      <h1>Try it in five minutes</h1>
+      <p class="lede">The demo is a sample cafe with six bills and one return already issued. There is no hosted demo yet, so for now it runs on your own computer or server.</p>
+    </div>
+  </div>
+  <section class="dark">
+    <div class="wrap">
+      <div class="demo">
+        <div>
+          <h2 class="h3">With Docker (one command)</h2>
+          <p class="note">Needs only Docker. The database is included.</p>
+<pre tabindex="0" lang="en" aria-label="With Docker (one command)"><code>git clone https://github.com/nirajbhusal/bijak
+cd bijak
+APP_DEMO=true docker compose up -d</code></pre>
+          <p class="note">Open <code>http://localhost:8080</code>. The demo data resets itself every night. Leave out <code>APP_DEMO=true</code> to start with your own business instead.</p>
+          <details>
+            <summary>Without Docker</summary>
+            <p class="note">Needs PHP 8.3+, Composer, Node.js and PostgreSQL 14+.</p>
+<pre tabindex="0" lang="en" aria-label="Without Docker"><code>composer install
+npm install &amp;&amp; npm run build
+cp .env.example .env
+php artisan key:generate
+<span class="c"># set your PostgreSQL details (DB_*) in .env, then:</span>
+php artisan migrate
+php artisan bijak:demo
+php artisan serve</code></pre>
+          </details>
+        </div>
+        <div class="login-card">
+          <h2 class="h3">Demo login</h2>
+          <dl class="creds">
+            <dt>Email</dt><dd lang="en">demo@bijak.test</dd>
+            <dt>Password</dt><dd lang="en">bijak-demo</dd>
+          </dl>
+          <p class="note">This login exists only on a demo install. A normal install has no built-in account: the setup screen asks you to create your own.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <p class="kicker">Once it is running</p>
+      <h2>Three things to try in the demo</h2>
+      <ol class="steps"><li><span class="num">1</span><h3>Issue a bill</h3><p>Press “+ New bill”, add two items and watch the VAT and total update.</p></li><li><span class="num">2</span><h3>Print it twice</h3><p>The second print is marked “Copy of Original (1)”.</p></li><li><span class="num">3</span><h3>Try to break the rules</h3><p>Return more than was sold, or cancel a bill twice. Bijak refuses.</p></li></ol>
+    </div>
+  </section>
+  <section class="cta">
+    <div class="wrap">
+      <h2>Free billing software only happens if people build it together.</h2>
+      <p>Open an issue with an idea, a correction or a question. Every one of them helps.</p>
+      <div class="actions">
+        <a class="btn light" href="https://github.com/nirajbhusal/bijak/issues">Open an issue</a>
+        <a class="btn outline" href="../contribute/">Contribute</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <span class="brand"><img src="../logo.svg" width="24" height="24" alt="">बीजक (Bijak) · AGPL-3.0-or-later</span>
+    <span>Not affiliated with the Inland Revenue Department of Nepal.</span>
+    <a href="https://github.com/nirajbhusal/bijak">github.com/nirajbhusal/bijak</a>
+  </div>
+</footer>
+</body>
+</html>
