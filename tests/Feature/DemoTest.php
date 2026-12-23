@@ -42,4 +42,13 @@ class DemoTest extends TestCase
         config(['app.demo' => true]);
         $this->get(route('login'))->assertOk()->assertSee(SeedDemo::EMAIL)->assertSee(SeedDemo::PASSWORD);
     }
+
+    public function test_reset_is_refused_outside_demo_mode(): void
+    {
+        Business::create(['name' => 'Real Shop', 'pan' => '123456789', 'category' => 'retail']);
+
+        $this->artisan('bijak:demo --reset')->assertFailed();
+
+        $this->assertDatabaseHas('businesses', ['name' => 'Real Shop']);
+    }
 }

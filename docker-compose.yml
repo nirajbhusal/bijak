@@ -1,0 +1,45 @@
+# Run Bijak with one command:  docker compose up -d
+# Then open http://localhost:8080 and complete the setup screen.
+#
+# Public demo:  APP_DEMO=true docker compose up -d
+#
+# On a public server, put it behind an HTTPS reverse proxy (Caddy, nginx, Cloudflare), set APP_URL
+# to the https address and TRUSTED_PROXIES to the proxy's address so links and logins use HTTPS.
+
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      - db
+    ports:
+      - "${BIJAK_PORT:-8080}:8080"
+    environment:
+      APP_URL: ${APP_URL:-http://localhost:8080}
+      APP_DEMO: ${APP_DEMO:-false}
+      TRUSTED_PROXIES: ${TRUSTED_PROXIES:-}
+      DB_CONNECTION: pgsql
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_DATABASE: bijak
+      DB_USERNAME: bijak
+      DB_PASSWORD: ${DB_PASSWORD:-bijak}
+      CBMS_URL: ${CBMS_URL:-}
+      CBMS_USERNAME: ${CBMS_USERNAME:-}
+      CBMS_PASSWORD: ${CBMS_PASSWORD:-}
+    volumes:
+      - storage:/var/www/html/storage/app
+
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: bijak
+      POSTGRES_USER: bijak
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-bijak}
+    volumes:
+      - database:/var/lib/postgresql/data
+
+volumes:
+  storage:
+  database:

@@ -22,3 +22,8 @@ Artisan::command('bijak:verify-audit', function (AuditLogger $audit) {
 })->purpose('Verify the audit log hash chain');
 
 Schedule::command('bijak:sync')->everyFiveMinutes()->withoutOverlapping();
+
+// A public demo install starts clean every night (Nepal time).
+if (config('app.demo')) {
+    Schedule::command('bijak:demo --reset')->dailyAt('00:00')->withoutOverlapping();
+}

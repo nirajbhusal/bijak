@@ -175,14 +175,18 @@
   <section id="demo">
     <div class="wrap">
       <h2>Try the demo</h2>
-      <p class="intro">The demo is a sample cafe with six bills and one return already issued. There is no hosted demo yet, so for now it runs on your own computer.</p>
+      <p class="intro">The demo is a sample cafe with six bills and one return already issued. There is no hosted demo yet, so for now it runs on your own computer or server.</p>
       <div class="demo">
         <div>
-          <h3>Run it locally</h3>
-          <p class="note">Needs PHP 8.3+, Composer, Node.js and PostgreSQL 14+.</p>
-<pre tabindex="0" aria-label="Commands to run the demo"><code>git clone https://github.com/nirajbhusal/bijak
+          <h3>With Docker (one command)</h3>
+          <p class="note">Needs only Docker. The database is included.</p>
+<pre tabindex="0" aria-label="Commands to run the demo with Docker"><code>git clone https://github.com/nirajbhusal/bijak
 cd bijak
-composer install
+APP_DEMO=true docker compose up -d</code></pre>
+          <p class="note">Open <code>http://localhost:8080</code>. The demo data resets itself every night. Leave out <code>APP_DEMO=true</code> to start with your own business instead.</p>
+          <h3 style="margin-top:1.75rem">Without Docker</h3>
+          <p class="note">Needs PHP 8.3+, Composer, Node.js and PostgreSQL 14+.</p>
+<pre tabindex="0" aria-label="Commands to run the demo without Docker"><code>composer install
 npm install &amp;&amp; npm run build
 cp .env.example .env
 php artisan key:generate
@@ -190,7 +194,6 @@ php artisan key:generate
 php artisan migrate
 php artisan bijak:demo
 php artisan serve</code></pre>
-          <p class="note">Open the address that the last command prints.</p>
         </div>
         <div class="card">
           <h3>Demo login</h3>
@@ -199,7 +202,7 @@ php artisan serve</code></pre>
             <dt>Password</dt><dd>bijak-demo</dd>
           </dl>
           <img loading="lazy" src="img/login.png" width="750" height="630" alt="Login screen showing the demo email and password." style="margin-top:1rem;border:1px solid var(--line);border-radius:0.5rem">
-          <p class="note">This login exists only after you run <code>php artisan bijak:demo</code> on an empty install. To start with your own business instead, skip that command and the setup screen appears.</p>
+          <p class="note">This login exists only on a demo install. A normal install has no built-in account: the setup screen asks you to create your own.</p>
         </div>
       </div>
     </div>

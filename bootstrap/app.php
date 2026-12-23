@@ -14,6 +14,10 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // Behind an HTTPS reverse proxy, name it here so that links and secure cookies use https.
+        if ($proxies = env('TRUSTED_PROXIES')) {
+            $middleware->trustProxies(at: $proxies === '*' ? '*' : explode(',', $proxies));
+        }
         $middleware->prependToPriorityList(
             before: AuthenticatesRequests::class,
             prepend: EnsureInstalled::class,

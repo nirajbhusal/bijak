@@ -29,7 +29,18 @@ re-checked against the specification published with the new procedure.
 Debit note screen, saved items and customers, receipts and payments, purchase register, TDS certificates,
 challan and VCTS, UBL and iXBRL export, users and roles, print templates, installer.
 
-## Run it
+## Run it with Docker
+
+```bash
+docker compose up -d                  # your own business: open http://localhost:8080 and complete setup
+APP_DEMO=true docker compose up -d    # or a demo with sample data and a visible demo login
+```
+
+The database is included and data is kept in Docker volumes. A demo install wipes and
+reloads its sample data every night; a normal install never does. On a public server, put
+it behind an HTTPS reverse proxy and set `APP_URL` and `TRUSTED_PROXIES`.
+
+## Run it without Docker
 
 Requires PHP 8.3+, Composer and PostgreSQL 14+.
 

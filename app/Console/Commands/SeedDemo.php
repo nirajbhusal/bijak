@@ -10,7 +10,7 @@ use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 
-#[Signature('bijak:demo')]
+#[Signature('bijak:demo {--reset : Wipe the whole database first. Only allowed when APP_DEMO=true}')]
 #[Description('Fill an empty install with a demo cafe, a demo login and sample bills')]
 class SeedDemo extends Command
 {
@@ -20,6 +20,15 @@ class SeedDemo extends Command
 
     public function handle(DocumentIssuer $bills, CreditNoteIssuer $creditNotes): int
     {
+        if ($this->option('reset')) {
+            if (! config('app.demo')) {
+                $this->error('Refusing to wipe the database: --reset only works on a demo install (APP_DEMO=true).');
+
+                return self::FAILURE;
+            }
+            $this->call('migrate:fresh', ['--force' => true]);
+        }
+
         if (Business::query()->exists()) {
             $this->error('This install already has a business. The demo only loads into an empty database (php artisan migrate:fresh).');
 
