@@ -31,7 +31,9 @@
         <a href="{{ route('reports.sales-book') }}" class="rounded-md border border-slate-300 bg-white px-5 py-3 text-base font-medium hover:bg-slate-100">{{ __('Sales book') }}</a>
         @if (auth()->user()->isOwner())
             <a href="{{ route('reports.activity') }}" class="rounded-md border border-slate-300 bg-white px-5 py-3 text-base font-medium hover:bg-slate-100">{{ __('Activity log') }}</a>
+            @if (config('bijak.solana.enabled'))
             <a href="{{ route('reports.seals') }}" class="rounded-md border border-slate-300 bg-white px-5 py-3 text-base font-medium hover:bg-slate-100">{{ __('Blockchain seals') }}</a>
+            @endif
         @endif
         <a href="{{ route('reports.cancelled-bills') }}" class="rounded-md border border-slate-300 bg-white px-5 py-3 text-base font-medium hover:bg-slate-100">{{ __('Cancelled bills') }}</a>
         @if (auth()->user()->isOwner())

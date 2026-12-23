@@ -141,6 +141,8 @@ class SolanaSealTest extends TestCase
         config(['bijak.solana.enabled' => false]);
         $this->bill();
         $this->artisan('bijak:anchor')->expectsOutputToContain('switched off')->assertSuccessful();
+        $this->actingAs($this->owner)->get(route('bills.show', Document::first()))->assertDontSee('Blockchain proof');
+        $this->get(route('dashboard'))->assertDontSee('Blockchain seals');
         $this->assertSame(0, Anchor::count());
         Http::assertNothingSent();
     }

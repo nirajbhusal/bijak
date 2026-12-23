@@ -173,6 +173,7 @@
         </p>
     </article>
 
+    @if ($seal)
     <section class="mx-auto mt-4 max-w-3xl rounded-lg border border-slate-200 bg-white p-4 text-sm print:hidden" aria-labelledby="seal-heading">
         <h2 id="seal-heading" class="font-semibold">{{ __('Blockchain proof') }}</h2>
         <p class="mt-1 text-slate-600">{{ __('Fingerprint') }}: <span class="break-all font-mono text-xs">{{ $seal['fingerprint'] }}</span></p>
@@ -194,4 +195,5 @@
             <p role="alert" class="mt-1 font-medium text-red-800">{{ __('Warning: the bills in this seal no longer match what was written to Solana. A record has been changed outside Bijak.') }}</p>
         @endif
     </section>
+    @endif
 </x-layouts.app>

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Enums\DocumentType;
 use App\Enums\TaxCategory;
 use App\Http\Requests\StoreBillRequest;
+use App\Models\Anchor;
 use App\Models\Document;
 use App\Models\Item;
 use App\Models\Party;
@@ -103,7 +104,7 @@ class BillController extends Controller
         return view('bills.show', [
             'bill' => $bill->load('lines', 'business', 'reference'),
             'printLabel' => $request->session()->get('printLabel'),
-            'seal' => $anchorer->status($bill),
+            'seal' => config('bijak.solana.enabled') || Anchor::query()->exists() ? $anchorer->status($bill) : null,
             'creditNotes' => $isInvoice ? $bill->creditNotes()->oldest('id')->get() : collect(),
             'debitNotes' => $isInvoice ? Document::query()->where('reference_document_id', $bill->id)->where('type', DocumentType::DebitNote)->oldest('id')->get() : collect(),
             'payments' => $isInvoice ? Payment::query()->where('document_id', $bill->id)->whereNull('voided_at')->oldest('id')->get() : collect(),
