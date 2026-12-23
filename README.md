@@ -64,6 +64,8 @@ only on a public demo install.
 
 Project page: https://nirajbhusal.github.io/bijak/
 
+The site in `docs/` is generated. To change its text or layout, edit the files in `resources/site/` and run `python3 resources/site/build.py` (Python 3, no packages needed). Styles and images are edited directly in `docs/`. The live site is served from the `gh-pages` branch, a copy of `docs/`: after a change, run `git subtree split --prefix docs -b gh-pages` and push that branch.
+
 Useful commands: `php artisan bijak:sync` (push pending bills to CBMS) and
 `php artisan bijak:verify-audit` (check the audit log has not been altered).
 
