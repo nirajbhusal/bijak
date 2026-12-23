@@ -28,7 +28,7 @@ Inland Revenue Department's विद्युतीय बीजक कार�
 The CBMS adapter follows the API used under the 2074 procedure. It must be
 re-checked against the specification published with the new procedure.
 
-## Blockchain proof (Solana)
+## Optional: blockchain proof (Solana)
 
 Every bill has a fingerprint (a SHA-256 hash of its contents). Every hour the fingerprints of the new bills are combined into a Merkle root and written, with the latest activity-log hash, into one Solana memo transaction. Each bill shows its fingerprint, its seal and the path from one to the other, so anyone can check that a bill was not rewritten after it was sealed. Only hashes leave the server. The blockchain is used as a public record book; there are no coins, payments or trading in Bijak.
 

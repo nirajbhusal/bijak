@@ -208,7 +208,7 @@ def home(L, X, lang):
       <p class="kicker">{L['why_k']}</p>
       <h2>{L['why_h']}</h2>
       <p class="intro">{L['why_p']}</p>
-      <div class="grid four">{cards(L['why'])}</div>
+      <div class="grid three">{cards(L['why'])}</div>
     </div>
   </section>
   <section class="alt">
@@ -439,7 +439,8 @@ EXTRA = {
         works_more=[('x', 'Cancel a bill properly', 'A wrong bill is cancelled with a reason and stays on record, reversed by a credit note.'),
                     ('save', 'Backups built in', 'One press or every night. A backup restores into a fresh install and is checked for tampering.'),
                     ('down', 'Export anything', 'Every report downloads as CSV, Excel, XML or PDF.'),
-                    ('book', 'Manual inside the app', 'A printable user manual sits behind the Help link.')],
+                    ('book', 'Manual inside the app', 'A printable user manual sits behind the Help link.'),
+                    ('lock', 'Optional blockchain proof', 'Switched off by default. When on, a fingerprint of each bill is sealed on the Solana blockchain so a later change shows. Only hashes are sent.')],
         guard_k='The safety net', guard_h='What the database will never allow',
         guard_p='These rules are written into the database itself, so they hold even if the application has a bug or someone opens the database directly.',
         never_h='Never possible', never=['Editing a bill after it is issued', 'Deleting a bill or a credit note', 'Skipping or reusing a bill number', 'Changing the activity log or undoing a cancellation'],
@@ -477,7 +478,8 @@ EXTRA = {
         works_more=[('x', 'बिल विधिवत् रद्द', 'गलत बिल कारण जनाएर रद्द हुन्छ, रेकर्डमै रहन्छ, र क्रेडिट नोटले उल्ट्याउँछ।'),
                     ('save', 'ब्याकअप सँगै', 'एक थिचाइमा वा हरेक राति। ब्याकअप नयाँ इन्स्टलमा फर्काउन मिल्छ र छेडछाड जाँचिन्छ।'),
                     ('down', 'जे पनि निर्यात', 'हरेक प्रतिवेदन CSV, Excel, XML वा PDF मा डाउनलोड हुन्छ।'),
-                    ('book', 'सफ्टवेयरभित्रै निर्देशिका', 'हेल्प लिंकमा छाप्न मिल्ने प्रयोगकर्ता निर्देशिका छ।')],
+                    ('book', 'सफ्टवेयरभित्रै निर्देशिका', 'हेल्प लिंकमा छाप्न मिल्ने प्रयोगकर्ता निर्देशिका छ।'),
+                    ('lock', 'ऐच्छिक ब्लकचेन प्रमाण', 'सुरुमा बन्द हुन्छ। खोलेपछि हरेक बिलको फिंगरप्रिन्ट सोलाना ब्लकचेनमा छाप लाग्छ, र पछि फेरिएमा देखिन्छ। ह्यास मात्र पठाइन्छ।')],
         guard_k='सुरक्षा कवच', guard_h='डाटाबेसले कहिल्यै नदिने कुरा',
         guard_p='यी नियम डाटाबेसमै लेखिएका छन्। त्यसैले एप्लिकेसनमा त्रुटि भए पनि वा कसैले डाटाबेस सिधै खोले पनि यी कायम रहन्छन्।',
         never_h='कहिल्यै सम्भव छैन', never=['जारी भइसकेको बिल सच्याउन', 'बिल वा क्रेडिट नोट मेटाउन', 'बिल नम्बर छुटाउन वा दोहोर्‍याउन', 'गतिविधि लग फेर्न वा रद्द गरिएको बिल फर्काउन'],
