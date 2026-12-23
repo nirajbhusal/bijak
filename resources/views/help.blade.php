@@ -14,8 +14,10 @@
         'backup' => 'Backup and restore',
         'rules' => 'What Bijak will not let you do',
         'trouble' => 'Common problems',
-        'seals' => 'Blockchain seals (Solana)',
     ];
+    if (config('bijak.solana.enabled')) {
+        $sections['seals'] = 'Blockchain seals (Solana)';
+    }
 @endphp
 <x-layouts.app title="Help — Bijak">
     <div class="flex flex-wrap items-end justify-between gap-3">
@@ -178,6 +180,7 @@ php artisan bijak:restore path/to/bijak-backup.json.gz</code></pre>
             </ul>
         </section>
 
+        @if (config('bijak.solana.enabled'))
         <section id="seals">
             <h2>15. {{ $sections['seals'] }}</h2>
             <p>Bijak gives every bill a fingerprint: a hash worked out from the bill's contents. Every hour it combines the fingerprints of the new bills and the activity log into one hash and writes it into a transaction on the Solana blockchain. Nobody can change that record, so anyone can check that the bills were not rewritten afterwards. Only hashes are sent; no bill or customer details leave your computer. No coins, payments or trading are involved; the blockchain is used only as a public record book.</p>
@@ -189,5 +192,6 @@ php artisan bijak:restore path/to/bijak-backup.json.gz</code></pre>
                 <li>The IRD procedure does not ask for this; it is extra protection. Sending bills to the IRD works as before.</li>
             </ul>
         </section>
+        @endif
     </div>
 </x-layouts.app>
