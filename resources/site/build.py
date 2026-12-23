@@ -208,7 +208,7 @@ def home(L, X, lang):
       <p class="kicker">{L['why_k']}</p>
       <h2>{L['why_h']}</h2>
       <p class="intro">{L['why_p']}</p>
-      <div class="grid three">{cards(L['why'])}</div>
+      <div class="grid four">{cards(L['why'])}</div>
     </div>
   </section>
   <section class="alt">
@@ -421,7 +421,7 @@ def guide_page(G, lang):
 EXTRA = {
     'en': dict(
         nav={'': 'Home', 'features': 'Features', 'compliance': 'Compliance', 'demo': 'Demo', 'contribute': 'Contribute', 'guide': 'Tax guide', 'about': 'About'},
-        stats=[('Rs 0', 'monthly fee, forever'), ('20', 'types of business supported'), ('13%', 'VAT worked out for you'), ('110', 'automated tests guarding the rules')],
+        stats=[('Rs 0', 'monthly fee, forever'), ('20', 'types of business supported'), ('13%', 'VAT worked out for you'), ('116', 'automated tests guarding the rules')],
         flow_k='How a bill travels', flow_h='From the counter to the tax office',
         flow_p='Every bill follows the same four steps, whether the internet is up or not.',
         flow=[('At the counter', 'The shopkeeper types the items; VAT and the total are worked out.'),
@@ -459,7 +459,7 @@ EXTRA = {
     ),
     'ne': dict(
         nav={'': 'गृहपृष्ठ', 'features': 'सुविधा', 'compliance': 'नियम पालना', 'demo': 'डेमो', 'contribute': 'योगदान', 'guide': 'कर मार्गदर्शन', 'about': 'हाम्रो बारेमा'},
-        stats=[('रु ०', 'मासिक शुल्क, सधैँका लागि'), ('२०', 'किसिमका व्यवसायका लागि'), ('१३%', 'भ्याट आफैँ हिसाब हुन्छ'), ('११०', 'स्वचालित परीक्षणले नियम जाँच्छन्')],
+        stats=[('रु ०', 'मासिक शुल्क, सधैँका लागि'), ('२०', 'किसिमका व्यवसायका लागि'), ('१३%', 'भ्याट आफैँ हिसाब हुन्छ'), ('११६', 'स्वचालित परीक्षणले नियम जाँच्छन्')],
         flow_k='बिलको यात्रा', flow_h='काउन्टरदेखि कर कार्यालयसम्म',
         flow_p='इन्टरनेट भए पनि नभए पनि हरेक बिल यिनै चार चरण पार गर्छ।',
         flow=[('काउन्टरमा', 'पसलेले सामान टाइप गर्छन्; भ्याट र जम्मा रकम आफैँ हिसाब हुन्छ।'),
@@ -515,7 +515,7 @@ EXTRA['en']['about'] = dict(
             ('box', 'Your records are yours', 'Bijak runs on your computer or your server. There is no account with us and we never see your data.'),
             ('check', 'Honest about what works', 'The compliance page says “built” only for things that are working and tested, and it lists what is missing.')],
     facts_k='The project today', facts_h='Bijak in numbers',
-    facts=[('8 of 8', 'required billing functions built'), ('110', 'automated tests'), ('2', 'languages on this site'), ('0', 'businesses using it for real bills yet')],
+    facts=[('8 of 8', 'required billing functions built'), ('116', 'automated tests'), ('2', 'languages on this site'), ('0', 'businesses using it for real bills yet')],
     faq_h='Common questions',
     faq=[('Can I use Bijak for my real bills today?', 'Not yet. Software must be listed by the Inland Revenue Department before its bills count, and Bijak has not been listed. You can try it with the demo.'),
          ('Who pays for it?', 'Nobody. It is built in spare time. If you run it yourself, your only cost is the computer or hosting.'),
@@ -536,7 +536,7 @@ EXTRA['ne']['about'] = dict(
             ('box', 'रेकर्ड तपाईंकै', 'बीजक तपाईंकै कम्प्युटर वा सर्भरमा चल्छ। हामीसँग खाता खोल्नु पर्दैन र तपाईंको डाटा हामी कहिल्यै देख्दैनौँ।'),
             ('check', 'के चल्छ भन्नेमा इमानदार', 'नियम पालना पृष्ठमा चलेको र परीक्षण भएको कुरालाई मात्र “बनेको” भनिएको छ, र के बाँकी छ त्यो पनि लेखिएको छ।')],
     facts_k='अहिलेको अवस्था', facts_h='अङ्कमा बीजक',
-    facts=[('८ मध्ये ८', 'अनिवार्य बिलिङ काम बनिसकेका'), ('११०', 'स्वचालित परीक्षण'), ('२', 'भाषामा यो साइट'), ('०', 'व्यवसायले अहिलेसम्म वास्तविक बिलमा प्रयोग गरेका')],
+    facts=[('८ मध्ये ८', 'अनिवार्य बिलिङ काम बनिसकेका'), ('११६', 'स्वचालित परीक्षण'), ('२', 'भाषामा यो साइट'), ('०', 'व्यवसायले अहिलेसम्म वास्तविक बिलमा प्रयोग गरेका')],
     faq_h='धेरै सोधिने प्रश्न',
     faq=[('के म आजै बीजकबाट वास्तविक बिल काट्न सक्छु?', 'अहिले सक्नुहुन्न। बिल मान्य हुन सफ्टवेयर आन्तरिक राजस्व विभागमा सूचीकृत हुनुपर्छ, र बीजक सूचीकृत भएको छैन। डेमोबाट चलाएर हेर्न सक्नुहुन्छ।'),
          ('यसको खर्च कसले बेहोर्छ?', 'कसैले पनि होइन। यो फुर्सदको समयमा बनेको हो। आफैँ चलाउँदा कम्प्युटर वा होस्टिङको खर्च मात्र लाग्छ।'),

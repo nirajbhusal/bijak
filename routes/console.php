@@ -51,7 +51,13 @@ Artisan::command('bijak:anchor {--verify : Check every seal against the records 
 
         return $problems ? 1 : 0;
     }
-    $anchor = $anchorer->anchorPending();
+    try {
+        $anchor = $anchorer->anchorPending();
+    } catch (Throwable $e) {
+        $this->error('Could not seal: '.$e->getMessage().' Nothing was stored; the next run will try again.');
+
+        return 1;
+    }
     if ($anchor) {
         $audit->record('solana.sealed', null, ['bills' => $anchor->document_count, 'transaction' => $anchor->signature, 'cluster' => $anchor->cluster]);
     }

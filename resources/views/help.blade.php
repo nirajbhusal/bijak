@@ -14,6 +14,7 @@
         'backup' => 'Backup and restore',
         'rules' => 'What Bijak will not let you do',
         'trouble' => 'Common problems',
+        'seals' => 'Blockchain seals (Solana)',
     ];
 @endphp
 <x-layouts.app title="Help — Bijak">
@@ -174,6 +175,18 @@ php artisan bijak:restore path/to/bijak-backup.json.gz</code></pre>
                 <li><strong>A bill has a mistake.</strong> Cancel it and issue a new one, or return the wrong items with a credit note.</li>
                 <li><strong>The date looks wrong.</strong> Bijak uses Nepal time and the Bikram Sambat calendar. Check the clock on the computer or server.</li>
                 <li><strong>Forgotten password.</strong> An owner can set a new one on the Users screen. If the only owner has forgotten theirs, ask your installer.</li>
+            </ul>
+        </section>
+
+        <section id="seals">
+            <h2>15. {{ $sections['seals'] }}</h2>
+            <p>Bijak gives every bill a fingerprint: a hash worked out from the bill's contents. Every hour it combines the fingerprints of the new bills and the activity log into one hash and writes it into a transaction on the Solana blockchain. Nobody can change that record, so anyone can check that the bills were not rewritten afterwards. Only hashes are sent; no bill or customer details leave your computer. No coins, payments or trading are involved; the blockchain is used only as a public record book.</p>
+            <ul>
+                <li><strong>Where to see it</strong>: under every bill, <strong>Blockchain proof</strong> shows the fingerprint, the seal and a link to the Solana transaction. <strong>Blockchain seals</strong> on the dashboard lists every seal (owner only) and warns if any record no longer matches.</li>
+                <li><strong>Switching it on</strong> (for the person who installs Bijak): run <code>php artisan bijak:solana-key</code> to make a wallet, then put <code>SOLANA_ANCHOR=true</code> and the <code>SOLANA_SECRET_KEY</code> line in the settings file. It starts on the test network (devnet), which is free but is not a permanent record; get test funds for the wallet at faucet.solana.com.</li>
+                <li><strong>Main network</strong>: for a permanent record set <code>SOLANA_CLUSTER=mainnet-beta</code> and a mainnet <code>SOLANA_RPC_URL</code>. Each transaction there costs a very small fee paid in SOL. Check Nepal Rastra Bank's rules on cryptocurrency before obtaining any.</li>
+                <li><strong>Checking</strong>: <code>php artisan bijak:anchor --verify</code> compares every seal with the records and with the blockchain itself.</li>
+                <li>The IRD procedure does not ask for this; it is extra protection. Sending bills to the IRD works as before.</li>
             </ul>
         </section>
     </div>
