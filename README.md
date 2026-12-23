@@ -41,6 +41,15 @@ It is off by default. Run `php artisan bijak:solana-key`, set `SOLANA_ANCHOR=tru
 A run against the IRD test server, sending digital payment data to payment providers, VCTS for challans,
 iXBRL export, Nepali on printed bills and in error messages.
 
+## Try the demo on GitHub
+
+Open the repository in a GitHub Codespace: **Code → Codespaces → Create codespace on main**, or go to
+https://codespaces.new/nirajbhusal/bijak. The demo builds and starts by itself (a few minutes the first time)
+and opens in the browser. Log in with `demo@bijak.test` / `bijak-demo`. It runs in your own GitHub account's
+free Codespaces hours and stops when you close it.
+
+Every push also runs the tests and starts the Docker demo in GitHub Actions (see the Actions tab).
+
 ## Run it with Docker
 
 The quickest way, on Linux or macOS with Docker installed: `sh install.sh` (or `sh install.sh --demo`).

@@ -1,0 +1,63 @@
+name: Tests and demo
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: bijak_test
+          POSTGRES_USER: bijak
+          POSTGRES_PASSWORD: bijak
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U bijak" --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_pgsql, gd, sodium, mbstring
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: composer install --no-interaction --prefer-dist
+      - run: npm ci && npm run build
+      - run: cp .env.example .env && php artisan key:generate
+      - run: php artisan test --compact
+
+  demo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the image and start the demo
+        run: APP_DEMO=true docker compose up -d --build
+      - name: Wait until it answers
+        run: |
+          for i in $(seq 1 60); do
+            curl -fs http://localhost:8080/up >/dev/null && exit 0
+            sleep 3
+          done
+          docker compose logs app
+          exit 1
+      - name: Log in to the demo and export a PDF
+        run: |
+          set -e
+          curl -fs -c jar http://localhost:8080/login -o login.html
+          grep -q 'demo@bijak.test' login.html
+          token=$(grep -o 'name="_token" value="[^"]*"' login.html | head -1 | sed 's/.*value="//; s/"//')
+          curl -fs -b jar -c jar -L -o home.html --data-urlencode "_token=$token" --data-urlencode 'email=demo@bijak.test' --data-urlencode 'password=bijak-demo' http://localhost:8080/login
+          grep -q 'Namaste Cafe' home.html
+          curl -fs -b jar -o book.pdf 'http://localhost:8080/reports/sales-book?format=pdf'
+          head -c 5 book.pdf | grep -q '%PDF-'
+      - if: failure()
+        run: docker compose logs app | tail -100
