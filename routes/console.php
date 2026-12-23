@@ -10,8 +10,8 @@ Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote');
 
-Artisan::command('bijak:sync', function (CbmsSyncer $syncer) {
-    $this->info($syncer->syncPending().' document(s) delivered to CBMS.');
+Artisan::command('bijak:sync {--resend-uncertain : Also resend credit notes whose earlier outcome is unknown, after checking CBMS by hand}', function (CbmsSyncer $syncer) {
+    $this->info($syncer->syncPending(resendUncertain: (bool) $this->option('resend-uncertain')).' document(s) delivered to CBMS.');
 })->purpose('Push pending documents to IRD CBMS');
 
 Artisan::command('bijak:verify-audit', function (AuditLogger $audit) {

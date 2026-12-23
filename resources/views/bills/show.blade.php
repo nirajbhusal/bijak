@@ -106,6 +106,8 @@
             IRD status:
             @if ($bill->sync_status === 'synced')
                 sent {{ $bill->synced_at?->format('Y-m-d H:i') }}
+            @elseif ($bill->sync_status === 'uncertain')
+                needs checking — the IRD may or may not have recorded this credit note
             @else
                 waiting to be sent
             @endif

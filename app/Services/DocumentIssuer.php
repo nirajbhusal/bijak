@@ -94,6 +94,12 @@ class DocumentIssuer
         }
         $total = array_sum($totals) + $vat;
 
+        $limit = config('bijak.buyer_name_required_above');
+        if ($type === DocumentType::Invoice && $business->vat_registered && $limit !== null
+            && $total > Money::toPaisa((string) $limit) && blank($input['buyer_name'] ?? null)) {
+            throw new InvalidArgumentException("A bill above Rs {$limit} must carry the buyer's name.");
+        }
+
         return DB::transaction(function () use ($business, $input, $type, $reference, $rows, $totals, $discountTotal, $vat, $total) {
             $now = now();
             $fiscalYear = FiscalYear::for($now);
@@ -145,9 +151,9 @@ class DocumentIssuer
     {
         return DB::transaction(function () use ($document, $userId) {
             $count = DB::table('documents')->where('id', $document->id)->lockForUpdate()->value('print_count') + 1;
-            DB::table('documents')->where('id', $document->id)->update(['print_count' => $count]);
-            $document->print_count = $count;
-            $document->syncOriginalAttribute('print_count');
+            $printed = ['print_count' => $count, 'printed_at' => now(), 'printed_by' => $userId];
+            DB::table('documents')->where('id', $document->id)->update($printed);
+            $document->forceFill($printed)->syncOriginal();
             $this->audit->record('document.printed', $document, ['copy' => $count], $document->business_id, $userId);
 
             return $count === 1 ? 'original' : 'Copy of Original ('.($count - 1).')';

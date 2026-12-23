@@ -2,6 +2,7 @@
 
 namespace App\Services\Cbms;
 
+use App\Enums\DocumentType;
 use App\Models\Document;
 use App\Services\AuditLogger;
 
@@ -25,7 +26,9 @@ class CbmsSyncer
             $this->gateway->submit($document, $realtime);
             $document->fill(['sync_status' => 'synced', 'synced_realtime' => $realtime, 'synced_at' => now(), 'sync_error' => null]);
         } catch (CbmsException $e) {
-            $document->fill(['sync_status' => 'failed', 'sync_error' => $e->getMessage()]);
+            // CBMS does not reject a repeated credit note, so one with an unknown outcome is never resent automatically.
+            $uncertain = $e->outcomeUnknown && $document->type === DocumentType::CreditNote;
+            $document->fill(['sync_status' => $uncertain ? 'uncertain' : 'failed', 'sync_error' => $e->getMessage()]);
         }
         $document->save();
         $this->audit->record("cbms.{$document->sync_status}", $document, ['attempt' => $document->sync_attempts], $document->business_id);
@@ -34,10 +37,10 @@ class CbmsSyncer
     }
 
     /** Retry everything not yet delivered, oldest first so CBMS sees numbers in order. */
-    public function syncPending(int $limit = 200): int
+    public function syncPending(int $limit = 200, bool $resendUncertain = false): int
     {
         $done = 0;
-        Document::query()->whereIn('sync_status', ['pending', 'failed'])->orderBy('id')->limit($limit)->get()
+        Document::query()->whereIn('sync_status', $resendUncertain ? ['pending', 'failed', 'uncertain'] : ['pending', 'failed'])->orderBy('id')->limit($limit)->get()
             ->each(function (Document $d) use (&$done) {
                 $done += (int) $this->sync($d);
             });

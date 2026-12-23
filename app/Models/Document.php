@@ -20,6 +20,7 @@ class Document extends Model
         'issued_on' => 'date',
         'issued_at' => 'datetime',
         'synced_at' => 'datetime',
+        'printed_at' => 'datetime',
         'synced_realtime' => 'boolean',
     ];
 
@@ -48,5 +49,17 @@ class Document extends Model
     public function creditNotes(): HasMany
     {
         return $this->hasMany(self::class, 'reference_document_id')->where('type', DocumentType::CreditNote);
+    }
+
+    /** The user who issued the document. */
+    public function issuer(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'issued_by');
+    }
+
+    /** The user who last printed the document. */
+    public function printer(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'printed_by');
     }
 }
