@@ -35,6 +35,9 @@
         </dl>
         <p class="mt-12 ml-auto w-48 border-t border-slate-400 pt-1 text-center text-sm text-slate-600">Authorized Signature</p>
     </article>
+    @if (! $received && ! $payment->voided_at)
+        <p class="mx-auto mt-6 max-w-2xl text-sm print:hidden"><a href="{{ route('tds.create', ['payment' => $payment->id]) }}" class="font-medium text-teal-700 hover:underline">Issue a TDS certificate for this payment</a></p>
+    @endif
     @unless ($payment->voided_at)
         <details class="mx-auto mt-6 max-w-2xl text-sm print:hidden">
             <summary class="cursor-pointer text-red-800">Void this {{ $received ? 'receipt' : 'payment' }}</summary>

@@ -36,7 +36,7 @@
 
     <h2 class="mt-8 text-base font-semibold">Money in and out</h2>
     <div class="mt-3 flex flex-wrap gap-3">
-        @foreach ([['payments.index', ['direction' => 'received'], 'Payments received'], ['purchases.index', [], 'Purchases'], ['payments.index', ['direction' => 'made'], 'Payments made'], ['reports.purchase-book', [], 'Purchase book']] as [$name, $params, $label])
+        @foreach ([['payments.index', ['direction' => 'received'], 'Payments received'], ['purchases.index', [], 'Purchases'], ['payments.index', ['direction' => 'made'], 'Payments made'], ['reports.purchase-book', [], 'Purchase book'], ['tds.index', [], 'TDS certificates'], ['challans.index', [], 'Challans']] as [$name, $params, $label])
             <a href="{{ route($name, $params) }}" class="rounded-md border border-slate-300 bg-white px-5 py-3 text-base font-medium hover:bg-slate-100">{{ $label }}</a>
         @endforeach
     </div>

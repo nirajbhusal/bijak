@@ -28,4 +28,26 @@ return [
 
     'abbreviated_invoice_up_to' => env('BIJAK_ABBREVIATED_INVOICE_UP_TO', 10000),
 
+    /*
+    |--------------------------------------------------------------------------
+    | TDS payment types
+    |--------------------------------------------------------------------------
+    |
+    | Kinds of payment offered on a TDS certificate, each with the rate the
+    | form starts with. The rates are starting points only and have not been
+    | checked against the current Finance Act: the user can change the rate
+    | on every certificate.
+    |
+    */
+
+    'tds_payment_types' => [
+        'rent' => ['label' => 'Rent', 'rate' => '10'],
+        'service_vat' => ['label' => 'Service fee (payee is VAT registered)', 'rate' => '1.5'],
+        'service' => ['label' => 'Service fee (payee is not VAT registered)', 'rate' => '15'],
+        'contract' => ['label' => 'Contract payment', 'rate' => '1.5'],
+        'commission' => ['label' => 'Commission', 'rate' => '15'],
+        'interest' => ['label' => 'Interest', 'rate' => '15'],
+        'other' => ['label' => 'Other', 'rate' => '15'],
+    ],
+
 ];

@@ -7,6 +7,7 @@
         'cancel' => 'Cancelling a bill',
         'debit' => 'Charging more on a bill (debit notes)',
         'money' => 'Payments and purchases',
+        'tds' => 'TDS certificates and challans',
         'reports' => 'Reports',
         'ird' => 'Sending bills to the IRD',
         'backup' => 'Backup and restore',
@@ -100,8 +101,17 @@
             <p>Dates are entered in Bikram Sambat as year-month-day, for example 2083-09-08. A payment or purchase cannot be edited or deleted. If one is wrong, void it with a reason and enter it again.</p>
         </section>
 
+        <section id="tds">
+            <h2>8. {{ $sections['tds'] }}</h2>
+            <ul>
+                <li><strong>TDS certificate</strong>: when you hold back tax from a payment such as rent or a service fee, open TDS certificates and press <strong>New certificate</strong>. Enter who was paid, their PAN, the kind of payment, the amount before TDS and the rate. Bijak works out the tax and makes a numbered certificate to print for the payee. The rate offered is only a starting point; check it against the current rules.</li>
+                <li><strong>Challan</strong>: when goods leave before their bill is issued, open Challans and press <strong>New challan</strong>. List the goods, the delivery address and the vehicle. The printed challan travels with the goods. It carries no prices and is not a bill.</li>
+            </ul>
+            <p>Like payments, a certificate or challan cannot be edited. Void it with a reason and issue a new one.</p>
+        </section>
+
         <section id="reports">
-            <h2>8. {{ $sections['reports'] }}</h2>
+            <h2>9. {{ $sections['reports'] }}</h2>
             <ul>
                 <li><strong>All bills</strong>: every bill and credit note, newest first.</li>
                 <li><strong>Sales register</strong>: one row per bill in the layout the IRD prescribes, by fiscal year, in the layout the procedure sets out.</li>
@@ -113,13 +123,13 @@
         </section>
 
         <section id="ird">
-            <h2>9. {{ $sections['ird'] }}</h2>
+            <h2>10. {{ $sections['ird'] }}</h2>
             <p>When the IRD connection is set up by whoever installed Bijak, each bill and credit note is sent to the IRD’s central billing system as it is issued. If the internet is down the bill is still issued, and Bijak keeps trying every five minutes. The dashboard shows how many are still waiting, and each bill shows its own status at the bottom.</p>
             <p>A credit note marked “needs checking” was sent but no clear answer came back. Ask your installer to confirm with the IRD before it is sent again.</p>
         </section>
 
         <section id="backup">
-            <h2>10. {{ $sections['backup'] }}</h2>
+            <h2>11. {{ $sections['backup'] }}</h2>
             <p>Bijak makes a backup every night and keeps the latest thirty. To make one yourself, open <strong>Backups</strong> on the dashboard and press <strong>Back up now</strong>.</p>
             <ul>
                 <li>Download a backup regularly and keep it on another device or drive. A backup that lives only on the billing computer is lost with it.</li>
@@ -133,7 +143,7 @@ php artisan bijak:restore path/to/bijak-backup.json.gz</code></pre>
         </section>
 
         <section id="rules">
-            <h2>11. {{ $sections['rules'] }}</h2>
+            <h2>12. {{ $sections['rules'] }}</h2>
             <ul>
                 <li>Edit or delete a bill or credit note after it is issued.</li>
                 <li>Skip or reuse a bill number.</li>
@@ -144,7 +154,7 @@ php artisan bijak:restore path/to/bijak-backup.json.gz</code></pre>
         </section>
 
         <section id="trouble">
-            <h2>12. {{ $sections['trouble'] }}</h2>
+            <h2>13. {{ $sections['trouble'] }}</h2>
             <ul>
                 <li><strong>“Waiting to reach IRD” keeps growing.</strong> Check the internet connection. If it is fine, the IRD login may be wrong or not set up; ask your installer.</li>
                 <li><strong>A bill has a mistake.</strong> Cancel it and issue a new one, or return the wrong items with a credit note.</li>

@@ -9,6 +9,7 @@ use App\Models\Payment;
 use App\Models\Purchase;
 use App\Support\FiscalYear;
 use App\Support\Money;
+use App\Support\Sequence;
 use Illuminate\Support\Facades\DB;
 use InvalidArgumentException;
 
@@ -62,16 +63,12 @@ class PaymentRecorder
             }
 
             $fiscalYear = FiscalYear::for($date);
-            $key = ['business_id' => $business->id, 'fiscal_year' => $fiscalYear, 'type' => 'payment_'.$direction];
-            DB::table('document_sequences')->insertOrIgnore($key);
-            $sequence = DB::table('document_sequences')->where($key)->lockForUpdate()->first();
-            DB::table('document_sequences')->where('id', $sequence->id)->update(['last_number' => $sequence->last_number + 1]);
 
             $payment = Payment::create([
                 'business_id' => $business->id,
                 'direction' => $direction,
                 'fiscal_year' => $fiscalYear,
-                'number' => $sequence->last_number + 1,
+                'number' => Sequence::next($business->id, $fiscalYear, 'payment_'.$direction),
                 'party_name' => $party,
                 'party_pan' => $bill?->buyer_pan ?: $purchase?->supplier_pan ?: ($input['party_pan'] ?? null ?: null),
                 'document_id' => $bill?->id,
