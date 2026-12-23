@@ -23,6 +23,7 @@ class Document extends Model
         'printed_at' => 'datetime',
         'cancelled_at' => 'datetime',
         'synced_realtime' => 'boolean',
+        'abbreviated' => 'boolean',
     ];
 
     public function business(): BelongsTo

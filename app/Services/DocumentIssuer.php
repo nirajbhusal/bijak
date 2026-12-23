@@ -100,7 +100,14 @@ class DocumentIssuer
             throw new InvalidArgumentException("A bill above Rs {$limit} must carry the buyer's name.");
         }
 
-        return DB::transaction(function () use ($business, $input, $type, $reference, $rows, $totals, $discountTotal, $vat, $total) {
+        $abbreviated = (bool) ($input['abbreviated'] ?? false);
+        $abbreviatedLimit = config('bijak.abbreviated_invoice_up_to');
+        if ($abbreviated && ! ($type === DocumentType::Invoice && $business->vat_registered && blank($input['buyer_pan'] ?? null)
+            && $abbreviatedLimit !== null && $total <= Money::toPaisa((string) $abbreviatedLimit))) {
+            throw new InvalidArgumentException("An abbreviated tax invoice is only for a VAT bill of up to Rs {$abbreviatedLimit} to a buyer without a PAN.");
+        }
+
+        return DB::transaction(function () use ($business, $input, $type, $reference, $rows, $totals, $discountTotal, $vat, $total, $abbreviated) {
             $now = now();
             $fiscalYear = FiscalYear::for($now);
 
@@ -124,6 +131,8 @@ class DocumentIssuer
                 'party_id' => $input['party_id'] ?? null,
                 'buyer_name' => $input['buyer_name'] ?? null,
                 'buyer_pan' => $input['buyer_pan'] ?? null,
+                'buyer_address' => $input['buyer_address'] ?? null,
+                'abbreviated' => $abbreviated,
                 'issued_on' => $now->toDateString(),
                 'issued_on_bs' => FiscalYear::toBs($now),
                 'taxable_amount' => Money::format($totals['taxable']),

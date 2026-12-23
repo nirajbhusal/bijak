@@ -1,7 +1,7 @@
 @php
     $money = fn (string $amount): string => number_format((float) $amount, 2);
     $isCreditNote = $bill->type === \App\Enums\DocumentType::CreditNote;
-    $heading = $isCreditNote ? 'Credit Note' : ($bill->business->vat_registered ? 'Tax Invoice' : 'Invoice');
+    $heading = $isCreditNote ? 'Credit Note' : ($bill->abbreviated ? 'Abbreviated Tax Invoice' : ($bill->business->vat_registered ? 'Tax Invoice' : 'Invoice'));
     $noun = $isCreditNote ? 'Credit note' : 'Bill';
 @endphp
 <x-layouts.app title="{{ $noun }} #{{ $bill->number }} — Bijak">
@@ -52,6 +52,9 @@
                 <div><dt class="inline text-slate-600">Against bill no:</dt> <dd class="inline font-medium">{{ $bill->reference->number }}</dd> <span class="text-slate-500">({{ $bill->reference->issued_on_bs }} BS)</span></div>
                 <div class="text-right"><dt class="inline text-slate-600">Reason:</dt> <dd class="inline">{{ $bill->reason }}</dd></div>
             @endif
+            @if ($bill->buyer_address)
+                <div class="col-span-2"><dt class="inline text-slate-600">Customer address:</dt> <dd class="inline">{{ $bill->buyer_address }}</dd></div>
+            @endif
             @if ($bill->buyer_pan)
                 <div><dt class="inline text-slate-600">Customer PAN:</dt> <dd class="inline">{{ $bill->buyer_pan }}</dd></div>
             @endif
@@ -88,9 +91,11 @@
             @if ($bill->business->vat_registered)
                 <div class="flex justify-between"><dt class="text-slate-600">Taxable amount</dt><dd class="tabular-nums">{{ $money($bill->taxable_amount) }}</dd></div>
                 <div class="flex justify-between"><dt class="text-slate-600">Non-taxable amount</dt><dd class="tabular-nums">{{ $money($bill->nonTaxableAmount()) }}</dd></div>
-                <div class="flex justify-between"><dt class="text-slate-600">VAT 13%</dt><dd class="tabular-nums">{{ $money($bill->vat_amount) }}</dd></div>
+                @unless ($bill->abbreviated)
+                    <div class="flex justify-between"><dt class="text-slate-600">VAT 13%</dt><dd class="tabular-nums">{{ $money($bill->vat_amount) }}</dd></div>
+                @endunless
             @endif
-            <div class="flex justify-between text-base font-semibold"><dt>Total Rs</dt><dd class="tabular-nums">{{ $money($bill->total_amount) }}</dd></div>
+            <div class="flex justify-between text-base font-semibold"><dt>Total Rs @if ($bill->abbreviated)<span class="text-xs font-normal text-slate-600">(including 13% VAT)</span>@endif</dt><dd class="tabular-nums">{{ $money($bill->total_amount) }}</dd></div>
         </dl>
 
         <p class="mt-4 text-sm"><span class="text-slate-600">In words:</span> {{ \App\Support\Money::inWords(\App\Support\Money::toPaisa($bill->total_amount)) }}</p>

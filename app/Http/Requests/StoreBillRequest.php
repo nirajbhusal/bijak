@@ -19,6 +19,8 @@ class StoreBillRequest extends FormRequest
         return [
             'buyer_name' => ['nullable', 'string', 'max:255'],
             'buyer_pan' => ['nullable', 'digits:9'],
+            'buyer_address' => ['nullable', 'string', 'max:255'],
+            'abbreviated' => ['nullable', 'boolean'],
             'payment_mode' => ['required', Rule::in(['cash', 'card', 'wallet', 'bank', 'credit'])],
             'lines' => ['required', 'array', 'min:1', 'max:100'],
             'lines.*.description' => ['required', 'string', 'max:255'],

@@ -107,6 +107,7 @@ class CreditNoteIssuer
                 'party_id' => $bill->party_id,
                 'buyer_name' => $bill->buyer_name,
                 'buyer_pan' => $bill->buyer_pan,
+                'buyer_address' => $bill->buyer_address,
                 'payment_mode' => $bill->payment_mode,
                 'issued_by' => $userId,
                 'lines' => $lines,

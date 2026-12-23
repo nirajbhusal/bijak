@@ -51,6 +51,16 @@
                 <div class="mt-3 flex flex-col gap-4">
                     <x-field name="buyer_name" label="Name" />
                     <x-field name="buyer_pan" label="PAN" hint="9 digits, if the customer wants it on the bill" inputmode="numeric" maxlength="9" />
+                    <x-field name="buyer_address" label="Address" autocomplete="off" />
+                    @if ($vatRegistered && $abbreviatedLimit !== null)
+                        <div>
+                            <label class="flex items-start gap-2 text-sm">
+                                <input type="checkbox" name="abbreviated" value="1" @checked(old('abbreviated')) class="mt-1 size-4 rounded border-slate-400 text-teal-700"
+                                    @error('abbreviated') aria-invalid="true" @enderror>
+                                <span><span class="font-medium text-slate-700">Abbreviated tax invoice</span><br><span class="text-xs text-slate-500">For a retail sale of up to Rs {{ number_format((float) $abbreviatedLimit) }} to a customer without a PAN. VAT is included in the total, not shown separately.</span></span>
+                            </label>
+                        </div>
+                    @endif
                     <div>
                         <label for="payment_mode" class="block text-sm font-medium text-slate-700">Payment</label>
                         <select id="payment_mode" name="payment_mode" class="{{ $input }} mt-1">

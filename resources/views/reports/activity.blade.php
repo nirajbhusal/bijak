@@ -5,7 +5,8 @@
             <h1 class="mt-2 text-2xl font-semibold">Activity log <span class="text-base font-normal text-slate-500">· Audit trail</span></h1>
             <p class="mt-1 text-sm text-slate-600">Every login, bill, print, return and IRD delivery, newest first. Entries cannot be changed or removed.</p>
         </div>
-        <button type="button" onclick="window.print()" class="rounded-md bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800 print:hidden">Print</button>
+        <div class="flex flex-wrap items-center gap-2"><x-export-links route="reports.activity" />
+        <button type="button" onclick="window.print()" class="rounded-md bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800 print:hidden">Print</button></div>
     </div>
 
     <div class="mt-6 overflow-x-auto rounded-lg border border-slate-200 bg-white" tabindex="0" role="region" aria-label="Activity log table">
@@ -26,7 +27,7 @@
                         <td class="px-3 py-2">{{ $log->user?->name ?? 'System' }}</td>
                         <td class="px-3 py-2 font-medium">{{ $log->action }}</td>
                         <td class="whitespace-nowrap px-3 py-2">{{ $log->subject_type ? class_basename($log->subject_type).' #'.$log->subject_id : '' }}</td>
-                        <td class="px-3 py-2 text-slate-600">{{ collect($log->data)->map(fn ($value, $key) => $key.': '.(is_scalar($value) ? $value : json_encode($value)))->implode(', ') }}</td>
+                        <td class="px-3 py-2 text-slate-600">{{ $log->details() }}</td>
                     </tr>
                 @empty
                     <tr><td colspan="5" class="px-3 py-8 text-center text-slate-600">Nothing recorded yet.</td></tr>

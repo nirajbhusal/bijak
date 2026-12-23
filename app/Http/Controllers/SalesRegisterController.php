@@ -6,7 +6,9 @@ use App\Enums\DocumentType;
 use App\Models\Document;
 use App\Support\FiscalYear;
 use App\Support\Money;
+use App\Support\TableExport;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\View\View;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
@@ -16,7 +18,7 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
  */
 class SalesRegisterController extends Controller
 {
-    public function __invoke(Request $request): View|StreamedResponse
+    public function __invoke(Request $request): View|Response|StreamedResponse
     {
         $businessId = $request->user()->business_id;
         $years = Document::query()->where('business_id', $businessId)->distinct()->orderByDesc('fiscal_year')->pluck('fiscal_year');
@@ -31,13 +33,11 @@ class SalesRegisterController extends Controller
             ->withSum('creditNotes as credited_amount', 'total_amount')
             ->orderBy('number');
 
-        if ($request->query('format') === 'csv') {
-            return response()->streamDownload(function () use ($bills): void {
-                $out = fopen('php://output', 'w');
-                fputcsv($out, array_keys(self::row(new Document(['total_amount' => '0', 'taxable_amount' => '0', 'exempt_amount' => '0', 'zero_rated_amount' => '0', 'discount_amount' => '0', 'vat_amount' => '0']))));
-                $bills->lazy()->each(fn (Document $bill) => fputcsv($out, self::row($bill)));
-                fclose($out);
-            }, "sales-register-{$year}.csv", ['Content-Type' => 'text/csv; charset=UTF-8']);
+        if (array_key_exists((string) $request->query('format'), TableExport::FORMATS)) {
+            $blank = new Document(['total_amount' => '0', 'taxable_amount' => '0', 'exempt_amount' => '0', 'zero_rated_amount' => '0', 'discount_amount' => '0', 'vat_amount' => '0']);
+
+            return TableExport::download($request->query('format'), "sales-register-{$year}", "Sales register {$year}", array_keys(self::row($blank)),
+                $bills->lazy()->map(fn (Document $bill): array => self::row($bill)));
         }
 
         $page = $bills->simplePaginate(100)->withQueryString();

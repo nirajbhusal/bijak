@@ -18,4 +18,12 @@ class AuditLog extends Model
     {
         return $this->belongsTo(User::class);
     }
+
+    /** The recorded details as one readable line. */
+    public function details(): string
+    {
+        return collect($this->data)
+            ->map(fn (mixed $value, string $key): string => $key.': '.(is_scalar($value) ? $value : json_encode($value)))
+            ->implode(', ');
+    }
 }

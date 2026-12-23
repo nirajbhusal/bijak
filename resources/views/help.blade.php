@@ -49,9 +49,10 @@
                 <li>On the dashboard press <strong>+ New bill</strong>.</li>
                 <li>Type each item: description, quantity and rate. Add a discount on the line if there is one. Use <strong>Add item</strong> for more lines.</li>
                 <li>For each item choose whether it is taxable, exempt or zero rated (VAT-registered businesses only).</li>
-                <li>Enter the customer’s name, and their PAN if they are a registered business. A bill above Rs {{ number_format((float) config('bijak.buyer_name_required_above')) }} must carry the customer’s name.</li>
+                <li>Enter the customer’s name and address, and their PAN if they are a registered business. A bill above Rs {{ number_format((float) config('bijak.buyer_name_required_above')) }} must carry the customer’s name.</li>
                 <li>Choose how the customer paid, check the total, and press <strong>Issue bill</strong>.</li>
             </ol>
+            <p>For a small retail sale to a customer without a PAN you may tick <strong>Abbreviated tax invoice</strong>, if your tax office allows you to issue them. The bill is then titled “Abbreviated Tax Invoice” and shows the total with VAT included.</p>
             <p>The bill gets the next number for the fiscal year. Numbers start again from 1 on Shrawan 1 and never skip.</p>
         </section>
 
@@ -85,12 +86,12 @@
             <h2>6. {{ $sections['reports'] }}</h2>
             <ul>
                 <li><strong>All bills</strong>: every bill and credit note, newest first.</li>
-                <li><strong>Sales register</strong>: one row per bill in the layout the IRD prescribes, by fiscal year, with a CSV download that opens in Excel.</li>
+                <li><strong>Sales register</strong>: one row per bill in the layout the IRD prescribes, by fiscal year, in the layout the procedure sets out.</li>
                 <li><strong>Sales book</strong>: the month’s sales with totals. Enter the month as year-month in Bikram Sambat, for example 2083-09.</li>
                 <li><strong>Cancelled bills</strong>: every cancelled bill with the reason, time and user.</li>
                 <li><strong>Activity log</strong>: every login, bill, print, return, cancellation, backup and IRD delivery.</li>
             </ul>
-            <p>Each report has a Print button. To save one as a PDF, choose “Save as PDF” in the print window.</p>
+            <p>Every report can be downloaded as CSV, Excel, XML or PDF, and the Sales book, Cancelled bills and Activity log also have a Print button. The downloaded PDF shows English letters and numbers only; if your customer names are in Nepali, print the report or use the Excel file instead.</p>
         </section>
 
         <section id="ird">

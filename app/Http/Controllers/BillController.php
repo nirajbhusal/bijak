@@ -35,7 +35,10 @@ class BillController extends Controller
 
     public function create(Request $request): View
     {
-        return view('bills.create', ['vatRegistered' => $request->user()->business->vat_registered]);
+        return view('bills.create', [
+            'vatRegistered' => $request->user()->business->vat_registered,
+            'abbreviatedLimit' => config('bijak.abbreviated_invoice_up_to'),
+        ]);
     }
 
     public function store(StoreBillRequest $request, DocumentIssuer $issuer, CbmsSyncer $syncer): RedirectResponse
@@ -53,6 +56,8 @@ class BillController extends Controller
             $bill = $issuer->issue($request->user()->business, [
                 'buyer_name' => $data['buyer_name'] ?? null,
                 'buyer_pan' => $data['buyer_pan'] ?? null,
+                'buyer_address' => $data['buyer_address'] ?? null,
+                'abbreviated' => (bool) ($data['abbreviated'] ?? false),
                 'payment_mode' => $data['payment_mode'],
                 'issued_by' => $request->user()->id,
                 'lines' => $lines,

@@ -17,7 +17,7 @@
                 </div>
                 <button class="rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium hover:bg-slate-100">Show</button>
             </form>
-            <a href="{{ route('reports.sales-register', ['fiscal_year' => $year, 'format' => 'csv']) }}" class="rounded-md bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800">Download CSV</a>
+            <x-export-links route="reports.sales-register" :params="['fiscal_year' => $year]" />
         </div>
     </div>
 

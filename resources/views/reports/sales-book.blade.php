@@ -2,7 +2,7 @@
 <x-layouts.app title="Sales book — Bijak">
     <div class="flex flex-wrap items-end justify-between gap-3 print:hidden">
         <a href="{{ route('dashboard') }}" class="text-sm text-teal-700 hover:underline">← Dashboard</a>
-        <div class="flex items-end gap-2">
+        <div class="flex flex-wrap items-end gap-2">
             <form method="GET" action="{{ route('reports.sales-book') }}" class="flex items-end gap-2">
                 <div>
                     <label for="month" class="block text-sm font-medium text-slate-700">Month (BS, year-month)</label>
@@ -10,6 +10,7 @@
                 </div>
                 <button class="rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium hover:bg-slate-100">Show</button>
             </form>
+            <x-export-links route="reports.sales-book" :params="['month' => $month]" />
             <button type="button" onclick="window.print()" class="rounded-md bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800">Print</button>
         </div>
     </div>
