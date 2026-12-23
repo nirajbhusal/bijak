@@ -157,8 +157,9 @@
             <tr><th scope="row">Bill and Sales Book formats (Annex 6)</th><td><span class="pill part">Partly</span></td><td>Amount in words, signature line and the monthly Sales Book are built. Buyer address and the abbreviated tax invoice title are not.</td></tr>
             <tr><th scope="row">Activity log report on screen and in print</th><td><span class="pill ok">Built</span></td><td></td></tr>
             <tr><th scope="row">Export to Excel, XML and PDF</th><td><span class="pill part">Partly</span></td><td>CSV download and browser print only.</td></tr>
-            <tr><th scope="row">Backup and restore from inside the software</th><td><span class="pill no">Not yet</span></td><td>Backups are taken with database tools for now.</td></tr>
-            <tr><th scope="row">User manual and built-in help</th><td><span class="pill no">Not yet</span></td><td></td></tr>
+            <tr><th scope="row">Cancel a bill with a reason, with a report</th><td><span class="pill ok">Built</span></td><td>The bill stays on record, marked cancelled, and a full credit note reverses it.</td></tr>
+            <tr><th scope="row">Backup and restore</th><td><span class="pill ok">Built</span></td><td>One-press and nightly backups with download. Restore is a command run on a fresh install.</td></tr>
+            <tr><th scope="row">User manual and built-in help</th><td><span class="pill ok">Built</span></td><td>In English, printable from the Help screen. A Nepali version is not written yet.</td></tr>
             <tr><th scope="row">Digital payment VAT refund data (Annex 8)</th><td><span class="pill no">Not yet</span></td><td></td></tr>
             <tr><th scope="row">Automatic reporting to CBMS</th><td><span class="pill part">Partly</span></td><td>Queue, retry and offline handling are built. Not yet run against the IRD test server.</td></tr>
             <tr><th scope="row">Reporting to VCTS</th><td><span class="pill no">Not yet</span></td><td></td></tr>
@@ -218,6 +219,7 @@ php artisan serve</code></pre>
             <li>Invoices and credit notes</li>
             <li>Immutable records, gapless numbering, activity log</li>
             <li>Sales register, monthly Sales Book and activity log report</li>
+            <li>Bill cancellation, backups and a user manual</li>
             <li>Offline queue for the central billing system</li>
             <li>Setup by business type, login, dashboard</li>
             <li>One-command Docker install and demo mode</li>
