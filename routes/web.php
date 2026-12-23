@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BillController;
+use App\Http\Controllers\CreditNoteController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\SetupController;
 use App\Http\Middleware\EnsureInstalled;
@@ -23,6 +24,8 @@ Route::middleware(EnsureInstalled::class)->group(function () {
         Route::post('/bills', [BillController::class, 'store'])->name('bills.store');
         Route::get('/bills/{bill}', [BillController::class, 'show'])->name('bills.show')->whereNumber('bill');
         Route::post('/bills/{bill}/print', [BillController::class, 'print'])->name('bills.print')->whereNumber('bill');
+        Route::get('/bills/{bill}/credit-note', [CreditNoteController::class, 'create'])->name('credit-notes.create')->whereNumber('bill');
+        Route::post('/bills/{bill}/credit-note', [CreditNoteController::class, 'store'])->name('credit-notes.store')->whereNumber('bill');
         Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     });
 });

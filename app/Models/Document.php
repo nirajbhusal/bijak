@@ -43,4 +43,10 @@ class Document extends Model
     {
         return Money::format(Money::toPaisa($this->exempt_amount) + Money::toPaisa($this->zero_rated_amount));
     }
+
+    /** Credit notes issued against this invoice. */
+    public function creditNotes(): HasMany
+    {
+        return $this->hasMany(self::class, 'reference_document_id')->where('type', DocumentType::CreditNote);
+    }
 }

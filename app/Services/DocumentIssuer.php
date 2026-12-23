@@ -25,8 +25,9 @@ class DocumentIssuer
      * @param array{
      *   type?: DocumentType, reference_document_id?: int, reason?: string,
      *   party_id?: int, buyer_name?: string, buyer_pan?: string, payment_mode?: string, issued_by?: int,
+     *   vat_exact?: int, vat_max?: int,
      *   lines: list<array{description: string, quantity: string, rate: string, discount?: string,
-     *                     unit?: string, item_id?: int, tax_category?: TaxCategory}>
+     *                     unit?: string, item_id?: int, tax_category?: TaxCategory, reference_line_id?: int}>
      * } $input
      */
     public function issue(Business $business, array $input): Document
@@ -74,6 +75,7 @@ class DocumentIssuer
             $discountTotal += $discount;
             $rows[] = [
                 'item_id' => $line['item_id'] ?? null,
+                'reference_line_id' => $line['reference_line_id'] ?? null,
                 'description' => $line['description'],
                 'unit' => $line['unit'] ?? 'pcs',
                 'quantity' => $line['quantity'],
@@ -84,6 +86,12 @@ class DocumentIssuer
             ];
         }
         $vat = Money::divRound($totals['taxable'] * self::VAT_PERCENT, 100);
+        // Credit notes pass these so that VAT returned across several notes adds up exactly to the VAT on the bill.
+        if (isset($input['vat_exact'])) {
+            $vat = $input['vat_exact'];
+        } elseif (isset($input['vat_max'])) {
+            $vat = min($vat, $input['vat_max']);
+        }
         $total = array_sum($totals) + $vat;
 
         return DB::transaction(function () use ($business, $input, $type, $reference, $rows, $totals, $discountTotal, $vat, $total) {

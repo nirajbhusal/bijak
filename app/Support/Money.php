@@ -38,4 +38,10 @@ final class Money
     {
         return intdiv(2 * $numerator + $denominator, 2 * $denominator);
     }
+
+    /** Thousandths back to a quantity string: 1250 -> "1.250" */
+    public static function formatQuantity(int $thousandths): string
+    {
+        return sprintf('%d.%03d', intdiv($thousandths, 1000), $thousandths % 1000);
+    }
 }

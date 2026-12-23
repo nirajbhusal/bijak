@@ -68,3 +68,10 @@ if (form) {
 if (document.querySelector('[data-print-now]')) {
     window.addEventListener('load', () => window.print());
 }
+
+// Credit note form: fill every line with the quantity that can still be returned.
+document.querySelector('[data-return-all]')?.addEventListener('click', (event) => {
+    event.target.closest('form').querySelectorAll('[data-max]').forEach((field) => {
+        field.value = field.dataset.max;
+    });
+});

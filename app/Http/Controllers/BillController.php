@@ -7,6 +7,7 @@ use App\Enums\TaxCategory;
 use App\Http\Requests\StoreBillRequest;
 use App\Models\Document;
 use App\Services\Cbms\CbmsSyncer;
+use App\Services\CreditNoteIssuer;
 use App\Services\DocumentIssuer;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -18,12 +19,17 @@ class BillController extends Controller
 {
     public function index(Request $request): View
     {
+        $type = $request->query('type') === DocumentType::CreditNote->value ? DocumentType::CreditNote : DocumentType::Invoice;
+
         return view('bills.index', [
+            'type' => $type,
             'bills' => Document::query()
                 ->where('business_id', $request->user()->business_id)
-                ->where('type', DocumentType::Invoice)
+                ->where('type', $type)
+                ->with('reference:id,number')
                 ->latest('id')
-                ->simplePaginate(50),
+                ->simplePaginate(50)
+                ->withQueryString(),
         ]);
     }
 
@@ -60,13 +66,17 @@ class BillController extends Controller
         return redirect()->route('bills.show', $bill)->with('status', 'Bill issued.');
     }
 
-    public function show(Request $request, Document $bill): View
+    public function show(Request $request, Document $bill, CreditNoteIssuer $creditNotes): View
     {
         $this->ensureOwned($request, $bill);
 
+        $isInvoice = $bill->type === DocumentType::Invoice;
+
         return view('bills.show', [
-            'bill' => $bill->load('lines', 'business'),
+            'bill' => $bill->load('lines', 'business', 'reference'),
             'printLabel' => $request->session()->get('printLabel'),
+            'creditNotes' => $isInvoice ? $bill->creditNotes()->oldest('id')->get() : collect(),
+            'canReturn' => $isInvoice && collect($creditNotes->returnable($bill))->contains(fn (array $state): bool => $state['remaining'] > 0),
         ]);
     }
 

@@ -11,7 +11,7 @@
 
     <dl class="mt-6 grid gap-4 sm:grid-cols-3">
         <div class="rounded-lg border border-slate-200 bg-white p-4">
-            <dt class="text-sm text-slate-600">Sales today</dt>
+            <dt class="text-sm text-slate-600">Sales today <span class="text-xs">(after returns)</span></dt>
             <dd class="mt-1 text-2xl font-semibold tabular-nums">Rs {{ number_format((float) $salesToday, 2) }}</dd>
         </div>
         <div class="rounded-lg border border-slate-200 bg-white p-4">
@@ -49,7 +49,7 @@
         <h2 class="font-semibold">More tools for a {{ strtolower($business->category->label()) }}</h2>
         <p class="text-sm text-slate-600">Chosen from your business type. These screens are still being built.</p>
         <ul class="mt-3 grid gap-2 sm:grid-cols-3">
-            @foreach (['Credit / debit note', 'Purchases', ...$features] as $tool)
+            @foreach (['Debit note', 'Purchases', ...$features] as $tool)
                 <li class="flex items-center justify-between rounded-md border border-dashed border-slate-300 bg-white px-3 py-2 text-sm">
                     {{ $tool }} <span class="text-xs text-slate-500">Coming soon</span>
                 </li>

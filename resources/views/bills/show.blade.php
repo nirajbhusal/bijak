@@ -1,8 +1,10 @@
 @php
     $money = fn (string $amount): string => number_format((float) $amount, 2);
-    $heading = $bill->business->vat_registered ? 'Tax Invoice' : 'Invoice';
+    $isCreditNote = $bill->type === \App\Enums\DocumentType::CreditNote;
+    $heading = $isCreditNote ? 'Credit Note' : ($bill->business->vat_registered ? 'Tax Invoice' : 'Invoice');
+    $noun = $isCreditNote ? 'Credit note' : 'Bill';
 @endphp
-<x-layouts.app title="Bill #{{ $bill->number }} — Bijak">
+<x-layouts.app title="{{ $noun }} #{{ $bill->number }} — Bijak">
     <div class="flex flex-wrap items-center justify-between gap-3 print:hidden">
         <div class="flex items-center gap-3">
             <a href="{{ route('dashboard') }}" class="text-sm text-teal-700 hover:underline">← Dashboard</a>
@@ -17,6 +19,9 @@
                     {{ $bill->print_count ? 'Print a copy' : 'Print' }}
                 </button>
             </form>
+            @if ($canReturn)
+                <a href="{{ route('credit-notes.create', $bill) }}" class="rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium hover:bg-slate-100">Return items</a>
+            @endif
             <a href="{{ route('bills.create') }}" class="rounded-md bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800">+ New bill</a>
         </div>
     </div>
@@ -33,10 +38,14 @@
         </header>
 
         <dl class="mt-6 grid grid-cols-2 gap-x-6 gap-y-1 text-sm">
-            <div><dt class="inline text-slate-600">Bill no:</dt> <dd class="inline font-medium">{{ $bill->number }}</dd></div>
+            <div><dt class="inline text-slate-600">{{ $noun }} no:</dt> <dd class="inline font-medium">{{ $bill->number }}</dd></div>
             <div class="text-right"><dt class="inline text-slate-600">Date:</dt> <dd class="inline font-medium">{{ $bill->issued_on_bs }} BS</dd> <span class="text-slate-500">({{ $bill->issued_on->format('Y-m-d') }})</span></div>
             <div><dt class="inline text-slate-600">Customer:</dt> <dd class="inline">{{ $bill->buyer_name ?: 'Cash customer' }}</dd></div>
             <div class="text-right"><dt class="inline text-slate-600">Fiscal year:</dt> <dd class="inline">{{ $bill->fiscal_year }}</dd></div>
+            @if ($isCreditNote)
+                <div><dt class="inline text-slate-600">Against bill no:</dt> <dd class="inline font-medium">{{ $bill->reference->number }}</dd> <span class="text-slate-500">({{ $bill->reference->issued_on_bs }} BS)</span></div>
+                <div class="text-right"><dt class="inline text-slate-600">Reason:</dt> <dd class="inline">{{ $bill->reason }}</dd></div>
+            @endif
             @if ($bill->buyer_pan)
                 <div><dt class="inline text-slate-600">Customer PAN:</dt> <dd class="inline">{{ $bill->buyer_pan }}</dd></div>
             @endif
@@ -76,6 +85,22 @@
             @endif
             <div class="flex justify-between text-base font-semibold"><dt>Total Rs</dt><dd class="tabular-nums">{{ $money($bill->total_amount) }}</dd></div>
         </dl>
+
+        @if ($isCreditNote)
+            <p class="mt-6 text-sm print:hidden"><a href="{{ route('bills.show', $bill->reference) }}" class="text-teal-700 hover:underline">View original bill #{{ $bill->reference->number }}</a></p>
+        @elseif ($creditNotes->isNotEmpty())
+            <section class="mt-6 rounded-md bg-amber-50 px-4 py-3 text-sm print:hidden">
+                <h2 class="font-medium">Returns on this bill</h2>
+                <ul class="mt-1 flex flex-col gap-1">
+                    @foreach ($creditNotes as $note)
+                        <li class="flex justify-between gap-4">
+                            <a href="{{ route('bills.show', $note) }}" class="text-teal-700 hover:underline">Credit note #{{ $note->number }} · {{ $note->issued_on_bs }} · {{ $note->reason }}</a>
+                            <span class="tabular-nums">− Rs {{ $money($note->total_amount) }}</span>
+                        </li>
+                    @endforeach
+                </ul>
+            </section>
+        @endif
 
         <p class="mt-6 text-xs text-slate-500 print:hidden">
             IRD status:
