@@ -160,6 +160,9 @@ class CancelAndBackupTest extends TestCase
     public function test_help_page_needs_a_login_and_explains_the_main_tasks(): void
     {
         $this->get(route('help'))->assertRedirect(route('login'));
+        $this->get(route('help.ne'))->assertRedirect(route('login'));
+        $this->actingAs($this->owner)->get(route('help.ne'))->assertOk()->assertSee('बीजक प्रयोगकर्ता निर्देशिका')->assertSee('करकट्टी प्रमाणपत्र')->assertSee('१४.');
+        auth()->logout();
 
         $this->actingAs($this->owner)->get(route('help'))->assertOk()
             ->assertSee('Issuing a bill')->assertSee('Cancelling a bill')->assertSee('Backup and restore');

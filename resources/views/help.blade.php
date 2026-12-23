@@ -8,6 +8,7 @@
         'debit' => 'Charging more on a bill (debit notes)',
         'money' => 'Payments and purchases',
         'tds' => 'TDS certificates and challans',
+        'lists' => 'Saved items, customers, users and settings',
         'reports' => 'Reports',
         'ird' => 'Sending bills to the IRD',
         'backup' => 'Backup and restore',
@@ -17,11 +18,12 @@
 @endphp
 <x-layouts.app title="Help — Bijak">
     <div class="flex flex-wrap items-end justify-between gap-3">
-        <div>
+        <div class="grow">
             <a href="{{ route('dashboard') }}" class="text-sm text-teal-700 hover:underline print:hidden">← Dashboard</a>
             <h1 class="mt-2 text-2xl font-semibold">Bijak user manual <span class="text-base font-normal text-slate-500">· प्रयोगकर्ता निर्देशिका</span></h1>
             <p class="mt-1 text-sm text-slate-600">How to use Bijak day to day. Press Print to keep a paper copy.</p>
         </div>
+        <a href="{{ route('help.ne') }}" lang="ne" class="rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium hover:bg-slate-100 print:hidden">नेपालीमा पढ्नुहोस्</a>
         <button type="button" onclick="window.print()" class="rounded-md bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800 print:hidden">Print</button>
     </div>
 
@@ -110,8 +112,19 @@
             <p>Like payments, a certificate or challan cannot be edited. Void it with a reason and issue a new one.</p>
         </section>
 
+        <section id="lists">
+            <h2>9. {{ $sections['lists'] }}</h2>
+            <ul>
+                <li><strong>Items</strong>: save each thing you sell with its price and tax. On a new bill, type the start of the name and pick it, or type or scan its code, and the price and tax fill in. Changing a saved price does not change bills already issued.</li>
+                <li><strong>Customers</strong>: save regular customers. Typing the name on a new bill fills in the PAN and address.</li>
+                <li><strong>Users</strong>: the owner gives each person their own login. A cashier can issue bills, returns, receipts, purchases and challans. Only an owner can cancel bills, void records, make backups, see the activity log, and change users or settings. To stop someone using Bijak, switch their login off; they are never deleted, because their name stays on the records they made.</li>
+                <li><strong>Settings</strong>: the owner can change the address and phone printed on bills, and choose the bill paper: an A4 or A5 sheet, or an 80 mm thermal roll.</li>
+                <li><strong>Digital payments</strong>: when a bill is paid by wallet, QR or card, enter the transaction number from the slip. The Digital payments report lists these bills with the VAT refund figure, ready to export.</li>
+            </ul>
+        </section>
+
         <section id="reports">
-            <h2>9. {{ $sections['reports'] }}</h2>
+            <h2>10. {{ $sections['reports'] }}</h2>
             <ul>
                 <li><strong>All bills</strong>: every bill and credit note, newest first.</li>
                 <li><strong>Sales register</strong>: one row per bill in the layout the IRD prescribes, by fiscal year, in the layout the procedure sets out.</li>
@@ -123,13 +136,13 @@
         </section>
 
         <section id="ird">
-            <h2>10. {{ $sections['ird'] }}</h2>
+            <h2>11. {{ $sections['ird'] }}</h2>
             <p>When the IRD connection is set up by whoever installed Bijak, each bill and credit note is sent to the IRD’s central billing system as it is issued. If the internet is down the bill is still issued, and Bijak keeps trying every five minutes. The dashboard shows how many are still waiting, and each bill shows its own status at the bottom.</p>
             <p>A credit note marked “needs checking” was sent but no clear answer came back. Ask your installer to confirm with the IRD before it is sent again.</p>
         </section>
 
         <section id="backup">
-            <h2>11. {{ $sections['backup'] }}</h2>
+            <h2>12. {{ $sections['backup'] }}</h2>
             <p>Bijak makes a backup every night and keeps the latest thirty. To make one yourself, open <strong>Backups</strong> on the dashboard and press <strong>Back up now</strong>.</p>
             <ul>
                 <li>Download a backup regularly and keep it on another device or drive. A backup that lives only on the billing computer is lost with it.</li>
@@ -143,7 +156,7 @@ php artisan bijak:restore path/to/bijak-backup.json.gz</code></pre>
         </section>
 
         <section id="rules">
-            <h2>12. {{ $sections['rules'] }}</h2>
+            <h2>13. {{ $sections['rules'] }}</h2>
             <ul>
                 <li>Edit or delete a bill or credit note after it is issued.</li>
                 <li>Skip or reuse a bill number.</li>
@@ -154,12 +167,12 @@ php artisan bijak:restore path/to/bijak-backup.json.gz</code></pre>
         </section>
 
         <section id="trouble">
-            <h2>13. {{ $sections['trouble'] }}</h2>
+            <h2>14. {{ $sections['trouble'] }}</h2>
             <ul>
                 <li><strong>“Waiting to reach IRD” keeps growing.</strong> Check the internet connection. If it is fine, the IRD login may be wrong or not set up; ask your installer.</li>
                 <li><strong>A bill has a mistake.</strong> Cancel it and issue a new one, or return the wrong items with a credit note.</li>
                 <li><strong>The date looks wrong.</strong> Bijak uses Nepal time and the Bikram Sambat calendar. Check the clock on the computer or server.</li>
-                <li><strong>Forgotten password.</strong> There is no reset screen yet; ask your installer to set a new one.</li>
+                <li><strong>Forgotten password.</strong> An owner can set a new one on the Users screen. If the only owner has forgotten theirs, ask your installer.</li>
             </ul>
         </section>
     </div>

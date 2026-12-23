@@ -46,6 +46,7 @@ Route::middleware(EnsureInstalled::class)->group(function () {
         Route::get('/reports/sales-book', SalesBookController::class)->name('reports.sales-book');
         Route::get('/reports/cancelled-bills', [BillCancellationController::class, 'index'])->name('reports.cancelled-bills');
         Route::view('/help', 'help')->name('help');
+        Route::view('/help/ne', 'help-ne')->name('help.ne');
         Route::get('/bills/{bill}/debit-note', [DebitNoteController::class, 'create'])->name('debit-notes.create')->whereNumber('bill');
         Route::post('/bills/{bill}/debit-note', [DebitNoteController::class, 'store'])->name('debit-notes.store')->whereNumber('bill');
         Route::get('/purchases', [PurchaseController::class, 'index'])->name('purchases.index');

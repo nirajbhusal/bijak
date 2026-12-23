@@ -351,7 +351,7 @@ php artisan serve</code></pre>
 def contribute(L, X, lang):
     done = ''.join(f'<li>{x}</li>' for x in L['done'] + X['done_more'])
     todo = ''.join(f'<li>{x}</li>' for x in L['todo'])
-    road = ''.join(f'<li class="{c}"><span class="when">{w}</span><h3>{t}</h3><p>{d}</p></li>' for c, (w, t, d) in zip(['past', 'past', 'now', 'next'], X['road']))
+    road = ''.join(f'<li class="{c}"><span class="when">{w}</span><h3>{t}</h3><p>{d}</p></li>' for c, (w, t, d) in zip(['past', 'past', 'past', 'now'], X['road']))
     return f'''{page_hero(L['con_k'], L['con_h'], L['con_p'])}
   <section>
     <div class="wrap">
@@ -421,7 +421,7 @@ def guide_page(G, lang):
 EXTRA = {
     'en': dict(
         nav={'': 'Home', 'features': 'Features', 'compliance': 'Compliance', 'demo': 'Demo', 'contribute': 'Contribute', 'guide': 'Tax guide', 'about': 'About'},
-        stats=[('Rs 0', 'monthly fee, forever'), ('20', 'types of business supported'), ('13%', 'VAT worked out for you'), ('94', 'automated tests guarding the rules')],
+        stats=[('Rs 0', 'monthly fee, forever'), ('20', 'types of business supported'), ('13%', 'VAT worked out for you'), ('107', 'automated tests guarding the rules')],
         flow_k='How a bill travels', flow_h='From the counter to the tax office',
         flow_p='Every bill follows the same four steps, whether the internet is up or not.',
         flow=[('At the counter', 'The shopkeeper types the items; VAT and the total are worked out.'),
@@ -447,19 +447,19 @@ EXTRA = {
         donut_h='The whole checklist at a glance', donut_label='{yes} of {total} requirements built, {part} partly built, {no} not yet built',
         donut_note='Counted across every row of the table below: the eight functions in the new draft plus the standards of the 2074 procedure.',
         eight_k='The new draft', eight_h='The eight functions billing software must have',
-        eight_p='The revised procedure names these eight. Six are built so far.',
+        eight_p='The revised procedure names these eight. All eight are built.',
         table_k='Clause by clause', table_h='The full checklist',
         try_k='Once it is running', try_h='Three things to try in the demo',
         try_=None,
-        done_more=['Bill cancellation, backups, exports and a user manual', 'Debit notes, payments received and made, purchases and the purchase book'],
+        done_more=['Bill cancellation, backups, exports and a user manual', 'Debit notes, payments received and made, purchases and the purchase book', 'TDS certificates and delivery challans', 'Saved items and customers, users and roles, receipt-printer layout', 'User manual in Nepali'],
         road=[('Done', 'The compliance core', 'Invoices, credit notes, locked records, gapless numbers and the activity log.'),
               ('Done', 'The 2074 standards', 'Reports, exports, cancellation, backups and the user manual.'),
-              ('Next', 'The remaining two functions', 'TDS certificates and challans.'),
-              ('Then', 'Testing with the IRD and listing', 'A run on the IRD test server, then the listing application.')],
+              ('Done', 'All eight functions', 'Debit notes, payments, purchases, TDS certificates and challans, plus users and saved lists.'),
+              ('Next', 'Testing with the IRD and listing', 'A run on the IRD test server, then the listing application.')],
     ),
     'ne': dict(
         nav={'': 'गृहपृष्ठ', 'features': 'सुविधा', 'compliance': 'नियम पालना', 'demo': 'डेमो', 'contribute': 'योगदान', 'guide': 'कर मार्गदर्शन', 'about': 'हाम्रो बारेमा'},
-        stats=[('रु ०', 'मासिक शुल्क, सधैँका लागि'), ('२०', 'किसिमका व्यवसायका लागि'), ('१३%', 'भ्याट आफैँ हिसाब हुन्छ'), ('९४', 'स्वचालित परीक्षणले नियम जाँच्छन्')],
+        stats=[('रु ०', 'मासिक शुल्क, सधैँका लागि'), ('२०', 'किसिमका व्यवसायका लागि'), ('१३%', 'भ्याट आफैँ हिसाब हुन्छ'), ('१०७', 'स्वचालित परीक्षणले नियम जाँच्छन्')],
         flow_k='बिलको यात्रा', flow_h='काउन्टरदेखि कर कार्यालयसम्म',
         flow_p='इन्टरनेट भए पनि नभए पनि हरेक बिल यिनै चार चरण पार गर्छ।',
         flow=[('काउन्टरमा', 'पसलेले सामान टाइप गर्छन्; भ्याट र जम्मा रकम आफैँ हिसाब हुन्छ।'),
@@ -485,14 +485,14 @@ EXTRA = {
         donut_h='सम्पूर्ण सूची एकै नजरमा', donut_label='{total} मध्ये {yes} आवश्यकता बनिसकेका, {part} आंशिक, {no} बाँकी',
         donut_note='तलको तालिकाका सबै लहर गनिएका छन्: नयाँ मस्यौदाका आठ काम र २०७४ को कार्यविधिका मापदण्ड।',
         eight_k='नयाँ मस्यौदा', eight_h='बिलिङ सफ्टवेयरमा हुनुपर्ने आठ काम',
-        eight_p='परिमार्जित कार्यविधिले यी आठ काम तोकेको छ। अहिलेसम्म छ वटा बनेका छन्।',
+        eight_p='परिमार्जित कार्यविधिले यी आठ काम तोकेको छ। आठै वटा बनिसकेका छन्।',
         table_k='दफा-दफा', table_h='पूरा सूची',
         try_k='चलेपछि', try_h='डेमोमा गरेर हेर्ने तीन कुरा',
-        done_more=['बिल रद्द, ब्याकअप, निर्यात र प्रयोगकर्ता निर्देशिका', 'डेबिट नोट, भुक्तानी प्राप्ति र भुक्तानी, खरिद र खरिद खाता'],
+        done_more=['बिल रद्द, ब्याकअप, निर्यात र प्रयोगकर्ता निर्देशिका', 'डेबिट नोट, भुक्तानी प्राप्ति र भुक्तानी, खरिद र खरिद खाता', 'करकट्टी प्रमाणपत्र र चलान', 'सामान र ग्राहकको सूची, प्रयोगकर्ता र भूमिका, रसिद प्रिन्टरको ढाँचा', 'नेपालीमा प्रयोगकर्ता निर्देशिका'],
         road=[('सकियो', 'नियम पालनाको जग', 'बीजक, क्रेडिट नोट, फेर्न नमिल्ने रेकर्ड, नछुट्ने नम्बर र गतिविधि लग।'),
               ('सकियो', '२०७४ का मापदण्ड', 'प्रतिवेदन, निर्यात, बिल रद्द, ब्याकअप र प्रयोगकर्ता निर्देशिका।'),
-              ('अब', 'बाँकी दुई काम', 'करकट्टी प्रमाणपत्र र चलान।'),
-              ('त्यसपछि', 'विभागसँग परीक्षण र सूचीकरण', 'विभागको परीक्षण सर्भरमा चलाउने, अनि सूचीकरणको निवेदन।')],
+              ('सकियो', 'आठै वटा काम', 'डेबिट नोट, भुक्तानी, खरिद, करकट्टी प्रमाणपत्र र चलान, साथै प्रयोगकर्ता र सूची।'),
+              ('अब', 'विभागसँग परीक्षण र सूचीकरण', 'विभागको परीक्षण सर्भरमा चलाउने, अनि सूचीकरणको निवेदन।')],
     ),
 }
 EXTRA['en']['try'] = [('Issue a bill', 'Press “+ New bill”, add two items and watch the VAT and total update.'),
@@ -515,7 +515,7 @@ EXTRA['en']['about'] = dict(
             ('box', 'Your records are yours', 'Bijak runs on your computer or your server. There is no account with us and we never see your data.'),
             ('check', 'Honest about what works', 'The compliance page says “built” only for things that are working and tested, and it lists what is missing.')],
     facts_k='The project today', facts_h='Bijak in numbers',
-    facts=[('6 of 8', 'required billing functions built'), ('94', 'automated tests'), ('2', 'languages on this site'), ('0', 'businesses using it for real bills yet')],
+    facts=[('8 of 8', 'required billing functions built'), ('107', 'automated tests'), ('2', 'languages on this site'), ('0', 'businesses using it for real bills yet')],
     faq_h='Common questions',
     faq=[('Can I use Bijak for my real bills today?', 'Not yet. Software must be listed by the Inland Revenue Department before its bills count, and Bijak has not been listed. You can try it with the demo.'),
          ('Who pays for it?', 'Nobody. It is built in spare time. If you run it yourself, your only cost is the computer or hosting.'),
@@ -536,7 +536,7 @@ EXTRA['ne']['about'] = dict(
             ('box', 'रेकर्ड तपाईंकै', 'बीजक तपाईंकै कम्प्युटर वा सर्भरमा चल्छ। हामीसँग खाता खोल्नु पर्दैन र तपाईंको डाटा हामी कहिल्यै देख्दैनौँ।'),
             ('check', 'के चल्छ भन्नेमा इमानदार', 'नियम पालना पृष्ठमा चलेको र परीक्षण भएको कुरालाई मात्र “बनेको” भनिएको छ, र के बाँकी छ त्यो पनि लेखिएको छ।')],
     facts_k='अहिलेको अवस्था', facts_h='अङ्कमा बीजक',
-    facts=[('८ मध्ये ६', 'अनिवार्य बिलिङ काम बनिसकेका'), ('९४', 'स्वचालित परीक्षण'), ('२', 'भाषामा यो साइट'), ('०', 'व्यवसायले अहिलेसम्म वास्तविक बिलमा प्रयोग गरेका')],
+    facts=[('८ मध्ये ८', 'अनिवार्य बिलिङ काम बनिसकेका'), ('१०७', 'स्वचालित परीक्षण'), ('२', 'भाषामा यो साइट'), ('०', 'व्यवसायले अहिलेसम्म वास्तविक बिलमा प्रयोग गरेका')],
     faq_h='धेरै सोधिने प्रश्न',
     faq=[('के म आजै बीजकबाट वास्तविक बिल काट्न सक्छु?', 'अहिले सक्नुहुन्न। बिल मान्य हुन सफ्टवेयर आन्तरिक राजस्व विभागमा सूचीकृत हुनुपर्छ, र बीजक सूचीकृत भएको छैन। डेमोबाट चलाएर हेर्न सक्नुहुन्छ।'),
          ('यसको खर्च कसले बेहोर्छ?', 'कसैले पनि होइन। यो फुर्सदको समयमा बनेको हो। आफैँ चलाउँदा कम्प्युटर वा होस्टिङको खर्च मात्र लाग्छ।'),

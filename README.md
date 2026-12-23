@@ -3,7 +3,7 @@
 Free, open-source e-billing software for Nepali businesses, built to meet the
 Inland Revenue Department's विद्युतीय बीजक कार्यविधि. No subscription: install it and use it.
 
-**Status: early.** You can set up a business, issue and print bills, issue credit and debit notes, record payments in and out, and enter purchases. TDS certificates and challans are not built yet.
+**Status: early.** You can set up a business, issue and print bills, issue credit and debit notes, record payments in and out, enter purchases, and issue TDS certificates and delivery challans. All eight functions the draft procedure names are built; none of it has been run against the IRD's test server, and Bijak is not listed.
 
 ## What exists
 
@@ -30,8 +30,8 @@ re-checked against the specification published with the new procedure.
 
 ## Not built yet
 
-Saved items and customers, TDS certificates,
-challan and VCTS, UBL and iXBRL export, users and roles, print templates, installer.
+A run against the IRD test server, sending digital payment data to payment providers, VCTS for challans,
+UBL and iXBRL export, Nepali text in PDF downloads, Nepali screens, stock tracking, installer.
 
 ## Run it with Docker
 
